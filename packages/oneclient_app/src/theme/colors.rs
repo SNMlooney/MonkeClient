@@ -253,7 +253,7 @@ pub fn shade() -> Color {
 const ON_LIGHT_BG: Rgb = (22, 30, 54);
 const ON_DARK_BG: Rgb = (213, 219, 255);
 
-const MIN_LIGHT_TEXT_CONTRAST: f32 = 3.;
+const MIN_LIGHT_TEXT_CONTRAST: f32 = 4.5;
 
 fn luminance((r, g, b): Rgb) -> f32 {
     let linear = |channel: u8| {
@@ -277,10 +277,20 @@ fn needs_dark_text(background: Rgb) -> bool {
 }
 
 fn text_on(background: Rgb) -> Rgb {
-    if needs_dark_text(background) {
+    let candidate = if needs_dark_text(background) {
         dark_text_rgb()
     } else {
         light_text_rgb()
+    };
+    if contrast(candidate, background) >= MIN_LIGHT_TEXT_CONTRAST {
+        return candidate;
+    }
+    // Custom theme text may be unsuitable for its accent. Black/white always
+    // provide a readable fallback for normal-sized action text.
+    if contrast((0, 0, 0), background) > contrast((255, 255, 255), background) {
+        (0, 0, 0)
+    } else {
+        (255, 255, 255)
     }
 }
 
@@ -293,11 +303,7 @@ pub fn on_brand() -> Color {
 }
 
 pub fn on_brand_strong() -> Color {
-    if needs_dark_text(brand_rgb()) {
-        color(dark_text_rgb())
-    } else {
-        Color::WHITE
-    }
+    color(text_on(brand_rgb()))
 }
 
 pub fn on_brand_disabled() -> Color {
@@ -314,7 +320,11 @@ pub fn brand() -> Color {
 }
 
 pub fn brand_hover() -> Color {
-    color(mix(brand_rgb(), (0, 0, 0), 0.13))
+    if !is_light() && brand_rgb() == (139, 92, 246) {
+        Color::from_rgb(167, 139, 250)
+    } else {
+        color(mix(brand_rgb(), (0, 0, 0), 0.13))
+    }
 }
 
 pub fn brand_pressed() -> Color {
@@ -405,7 +415,7 @@ pub fn control_border() -> Color {
 }
 
 pub fn danger() -> Color {
-    Color::from_rgb(255, 68, 68)
+    Color::from_rgb(248, 113, 113)
 }
 
 pub fn danger_hover() -> Color {
@@ -421,7 +431,11 @@ pub fn danger_disabled() -> Color {
 }
 
 pub fn success() -> Color {
-    Color::from_rgb(35, 154, 96)
+    if is_light() {
+        Color::from_rgb(22, 101, 52)
+    } else {
+        Color::from_rgb(74, 222, 128)
+    }
 }
 
 fn code(dark: Rgb, light: Rgb) -> Color {
@@ -458,4 +472,24 @@ pub fn selection_bg() -> Color {
 
 pub fn toast_action() -> Color {
     Color::from_rgb(155, 161, 166)
+}
+
+#[cfg(test)]
+mod contrast_tests {
+    use super::*;
+
+    #[test]
+    fn normal_action_text_is_readable_on_purple_and_custom_accents() {
+        apply("dark", None);
+        for r in [0, 64, 128, 192, 255] {
+            for g in [0, 64, 128, 192, 255] {
+                for b in [0, 64, 128, 192, 255] {
+                    assert!(contrast(text_on((r, g, b)), (r, g, b)) >= 4.5);
+                }
+            }
+        }
+        let purple = (139, 92, 246);
+        assert!(contrast(text_on(purple), purple) >= 4.5);
+        assert_eq!(brand_hover(), Color::from_rgb(167, 139, 250));
+    }
 }

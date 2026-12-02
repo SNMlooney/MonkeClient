@@ -4,6 +4,7 @@ description = "The OneClient event bus: notifications, progress, prompts and sig
 version.workspace = true
 license.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 repository.workspace = true
 documentation.workspace = true
 readme.workspace = true

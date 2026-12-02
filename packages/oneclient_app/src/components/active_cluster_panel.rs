@@ -14,7 +14,10 @@ use crate::i18n::t;
 use crate::routes::Route;
 use crate::theme::{colors, text_size};
 use crate::utils::sort_clusters_for_home;
-use crate::view::app::{launch_button_state, launch_syncing, shared_dir_taken};
+use crate::view::app::{
+    account_launch_state, launch_button_state, launch_syncing, shared_dir_taken,
+    use_launch_account_ready,
+};
 
 #[derive(PartialEq)]
 pub struct ActiveClusterPanel;
@@ -26,6 +29,7 @@ impl Component for ActiveClusterPanel {
         let dispatch = use_dispatch();
         let game = use_game_snapshot();
         let launcher = use_launcher();
+        let account_ready = use_launch_account_ready();
 
         let clusters = settled_or_loading(&clusters_query).unwrap_or_default();
 
@@ -129,7 +133,13 @@ impl Component for ActiveClusterPanel {
                     .child(launch_button(
                         cluster_id,
                         dispatch,
-                        launch_button_state(&game, cluster_id, syncing, shared_dir_taken),
+                        account_launch_state(
+                            launch_button_state(&game, cluster_id, syncing, shared_dir_taken),
+                            account_ready,
+                            !oneclient_common::constants::MICROSOFT_CLIENT_ID
+                                .trim()
+                                .is_empty(),
+                        ),
                     ))
                     .child(cluster_settings_button(cluster_id)),
             )

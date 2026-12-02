@@ -4,6 +4,7 @@ description = "OneClient HTTP transport: retries, throttling, ETag caching and v
 version.workspace = true
 license.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 repository.workspace = true
 documentation.workspace = true
 readme.workspace = true

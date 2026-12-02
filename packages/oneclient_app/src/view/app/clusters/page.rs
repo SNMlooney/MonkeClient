@@ -28,7 +28,10 @@ use crate::utils::{
     format_duration, line_title, resolve_cluster, sort_clusters_for_home, split_clusters,
 };
 use crate::view::app::clusters::CreateInstanceModal;
-use crate::view::app::{launch_button_state, launch_syncing, use_shared_dir_taken};
+use crate::view::app::{
+    account_launch_state, launch_button_state, launch_syncing, use_launch_account_ready,
+    use_shared_dir_taken,
+};
 
 const PAGE_PADDING: Gaps = Gaps::new(12., 28., 28., 28.);
 const COLUMN_GAP_PX: f32 = 24.;
@@ -50,21 +53,23 @@ const ART_MIN_SIDEBAR_PX: f32 = 420.;
 #[derive(Clone, Copy, PartialEq)]
 pub(crate) enum Filter {
     All,
+    Favorites,
     OneClient,
     Custom,
     Modpacks,
 }
 
 impl Filter {
-    pub(crate) const ALL: [Filter; 4] = [
+    pub(crate) const ALL: [Filter; 5] = [
         Filter::All,
+        Filter::Favorites,
         Filter::OneClient,
         Filter::Custom,
         Filter::Modpacks,
     ];
 
     pub(crate) fn shows(self, section: Filter) -> bool {
-        self == Filter::All || self == section
+        matches!(self, Filter::All | Filter::Favorites) || self == section
     }
 
     pub(crate) fn of(cluster: &Cluster) -> Self {
@@ -80,6 +85,7 @@ impl Filter {
     pub(crate) fn label(self) -> &'static str {
         match self {
             Filter::All => t("oneclient.clusters.page.filter.all"),
+            Filter::Favorites => "Favorites",
             Filter::OneClient => "OneClient",
             Filter::Custom => t("oneclient.clusters.page.filter.custom"),
             Filter::Modpacks => t("oneclient.clusters.page.filter.modpacks"),
@@ -147,6 +153,8 @@ pub struct Clusters;
 impl Component for Clusters {
     fn render(&self) -> impl IntoElement {
         let clusters_query = use_clusters();
+        let launcher = use_launcher();
+        let favorites = crate::use_settings_snapshot().settings.favorite_instances;
         let active_id = use_active_cluster_id();
         let show_create = use_state(|| false);
         let mut selected = use_state(|| None::<GridSelection>);
@@ -181,7 +189,11 @@ impl Component for Clusters {
                         .main_align(Alignment::Center)
                         .child(
                             label()
-                                .text(t("oneclient.clusters.page.syncing"))
+                                .text(if launcher.fetching || launcher.syncing_bundles {
+                                    t("oneclient.clusters.page.syncing")
+                                } else {
+                                    "No instances yet. Create or import an instance to get started."
+                                })
                                 .font_size(text_size(16.))
                                 .color(colors::fg_secondary()),
                         ),
@@ -275,11 +287,14 @@ impl Component for Clusters {
         let active_filter = *filter.read();
         let needle = query.read().trim().to_lowercase();
         let picked_loaders = loaders.read().clone();
-        let matches = |c: &Cluster| cluster_matches(c, &picked_loaders, &needle);
+        let matches = |c: &Cluster| {
+            cluster_matches(c, &picked_loaders, &needle)
+                && (active_filter != Filter::Favorites || favorites.contains(&c.id))
+        };
         let sort_by = *sort.read();
 
         let line_heads = recent_line_heads(&groups);
-        let shown_lines: Vec<ReleaseLine> =
+        let mut shown_lines: Vec<ReleaseLine> =
             shown(&line_heads.iter().collect::<Vec<_>>(), sort_by, |c| {
                 active_filter.shows(Filter::OneClient)
                     && ReleaseLine::for_cluster(c).is_some_and(|l| groups[&l].iter().any(matches))
@@ -287,13 +302,21 @@ impl Component for Clusters {
             .into_iter()
             .filter_map(ReleaseLine::for_cluster)
             .collect();
-        let shown_custom = shown(&custom, sort_by, |c| {
+        let mut shown_custom = shown(&custom, sort_by, |c| {
             active_filter.shows(Filter::Custom) && matches(c)
         });
-        let shown_packs = shown(&packs, sort_by, |c| {
+        let mut shown_packs = shown(&packs, sort_by, |c| {
             active_filter.shows(Filter::Modpacks) && matches(c)
         });
 
+        // Stable partition keeps the selected sort order within favorite/nonfavorite groups.
+        shown_custom.sort_by_key(|cluster| !favorites.contains(&cluster.id));
+        shown_packs.sort_by_key(|cluster| !favorites.contains(&cluster.id));
+        shown_lines.sort_by_key(|line| {
+            !groups[line]
+                .iter()
+                .any(|cluster| favorites.contains(&cluster.id))
+        });
         let available_loaders = loader_options(&clusters);
         let filters = rect()
             .horizontal()
@@ -804,6 +827,7 @@ impl Component for Sidebar {
         let dispatch = use_dispatch();
         let game = use_game_snapshot();
         let launcher = use_launcher();
+        let account_ready = use_launch_account_ready();
 
         let cluster_id = self.cluster_id;
         let syncing = launch_syncing(&launcher, self.uses_bundles);
@@ -882,7 +906,18 @@ impl Component for Sidebar {
                             .child(play_button(
                                 cluster_id,
                                 dispatch,
-                                launch_button_state(&game, cluster_id, syncing, shared_dir_taken),
+                                account_launch_state(
+                                    launch_button_state(
+                                        &game,
+                                        cluster_id,
+                                        syncing,
+                                        shared_dir_taken,
+                                    ),
+                                    account_ready,
+                                    !oneclient_common::constants::MICROSOFT_CLIENT_ID
+                                        .trim()
+                                        .is_empty(),
+                                ),
                             ))
                             .child(
                                 Button::new()

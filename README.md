@@ -1,108 +1,81 @@
 <div align="center">
+<img src="packages/oneclient_app/assets/monke-mark.svg" width="112" alt="MonkeClient monkey logo" />
 
-<img src=".github/media/RepoBanner.png" alt="Repository Banner" />
+# MonkeClient
 
-# OneClient  |  OneLauncher
-The monorepo containing the code for OneLauncher, OneClient, and their core backend.
+Maintained and customized by WOWStudio, with original Polyfrost launcher and design credits preserved.
 
-OneClient is a Minecraft client featuring fully 100% open-source components, offering many packaged and pre-configured mods in one click.
+**Free, open-source Minecraft launcher · 0.1.0 Alpha**
 
+A native Rust launcher built on Polyfrost OneLauncher / OneClient, with independent branding and a purple-and-black interface.
 </div>
 
-## Installing
+MonkeClient is under active development. It is **not ready for a public alpha release** until independent Microsoft authentication is configured and real Minecraft launches have been verified. No Microsoft, Mojang or Polyfrost partnership is implied.
 
-You can install the latest release of OneClient from our website: [https://polyfrost.org/projects/oneclient](https://polyfrost.org/projects/oneclient)
-as well as our [GitHub releases](https://github.com/Polyfrost/OneLauncher/releases/latest).
+## Features
 
-| Windows (x86_64 & ARM64) | macOS (Intel & Apple Silicon) | Linux (x86_64)                                          |
-|--------------------------|-------------------------------|---------------------------------------------------------|
-| Installer 🔄      | DMG 🔄                        | AppImage 🔄                                             |
-|                  | App Bundle 🔄                 | DEB                                                     |
-|                  |                               | RPM                                                     |
-|                  |                               | *[RPM (COPR)](https://copr.fedorainfracloud.org/coprs/polyfrost/OneClient/) 🔄 |
-|                  |                               | [AUR](https://aur.archlinux.org/packages/oneclient-bin)|
-|                  |                               | Flatpak|
+- Original monkey logo and Monke Dark theme; existing theme editor, light mode and accessibility controls retained.
+- Separate launcher data, URL handlers and desktop identity from upstream OneClient.
+- Persistent instance favorites, a Favorites filter, and favorites-first ordering within instance groups.
+- Existing instance creation, editing, copying, deletion confirmation, import/export, Java selection, named settings profiles, repair, mods, resource packs, shaders and logs.
+- Existing Modrinth browsing and installation architecture; CurseForge requires your authorized API configuration in Settings → APIs.
+- Reusable Monke Profiles save current defaults through the existing named-profile store and can be applied to global defaults or selected in instance settings.
+- Performance center with memory presets, validated custom heap and desktop memory headroom. Streaming preset can hide the launcher during gameplay.
+- Streamer Mode for account details in launcher menus and account management; does not hide logs, paths, chat, server addresses or Minecraft itself.
+- Downloads & activity page backed by real launcher events and transfer measurements.
+- Existing local playtime statistics record actual sessions, rather than fabricated historical playtime.
+- About page and bundled alpha changelog; automatic launcher updating disabled until an independent signed update service exists.
 
-> 🔄 = Has support for autoupdating built-in
+Existing launcher features are inherited implementations, not claims that all provider, game-version and platform combinations have been verified. See [development report](DEVELOPMENT_REPORT.md) for actual results.
 
-<details>
+## Build and run on Linux
 
-<summary><h3>Flatpak Installation</h3></summary>
-
-On most big distros, you can just double-click the .flatpak file to install it. You can also:
-1. First, navigate to the folder the .flatpak was downloaded in: (e.g. Downloads)
-```
-cd Downloads
-```
-2. You can then install the package: (change filename with the one you downloaded)
-```
-flatpak install ./OneClient_2.11.0_linux_x86_64.flatpak 
-```
-</details>
-<details>
-
-<summary><h3>COPR Installation</h3></summary>
-
-On supported distributions (RHEL, Fedora, etc.), you can make use of the Fedora COPR instead of using the AppImage or manually installing the RPM file.
-1. First, you have to enable the repository:
-```
-sudo dnf copr enable polyfrost/OneClient
-```
-2. You can then install the package:
-```
-sudo dnf install oneclient-bin
-```
-
-</details>
-
-## Contributing
-
-We welcome contributions! Please read our [contributing guidelines](CONTRIBUTING.md) before getting started.
-
-
-### Requirements
-
-The project targets **Rust 1.97** or later. You can install Rust via [rustup](https://rustup.rs/).
-
-
-### Building & Running
+Requires Rust **1.97 or later**, a C/C++ toolchain, CMake, Clang, pkg-config, Python and native graphics libraries. There is no JavaScript frontend build. Full package prerequisites and troubleshooting are in [docs/BUILDING.md](docs/BUILDING.md).
 
 ```sh
-# Run the app
-cargo run -p oneclient_app
+# From this repository:
+./scripts/dev.sh
+# Equivalent:
+cargo run --locked -p oneclient_app
 
-# Build a release binary
-cargo build -p oneclient_app --release
+# Optimized native build:
+./scripts/build-linux.sh
+# Equivalent:
+cargo build --locked --release -p oneclient_app
+
+# Checks and tests:
+./scripts/check.sh
+
+# Host-library Linux archive (builds release first):
+./scripts/package-linux.sh
 ```
 
+The internal executable and Cargo crate remain `oneclient_app` to preserve upstream integration. The packaged local archive calls its executable `monkeclient`. No binary downloads or official MonkeClient release URLs exist yet.
 
-### Packaging / Releasing
+## Microsoft accounts
 
-Installers are produced with [**cargo-packager**](https://github.com/crabnebula-dev/cargo-packager)
-(the standalone bundler spun out of the Tauri bundler). Config lives in
-[`packages/oneclient_app/Cargo.toml`](./packages/oneclient_app/Cargo.toml) under
-`[package.metadata.packager]`.
+The legitimate Microsoft/Xbox/Minecraft authentication and ownership checks are preserved. The upstream public application ID has been removed; authorization to reuse it has not been established. The project owner has supplied a public application ID in `.cargo/config.toml`. Its Minecraft API approval and live sign-in remain unverified. You can override it at compile time:
 
 ```sh
-cargo install cargo-packager --locked
-
-# Build the binary, then bundle it for the current OS:
-cargo build --release -p oneclient_app
-cargo packager --release -p oneclient_app --formats <targets>
-#   Windows: nsis      macOS: app,dmg      Linux: deb,appimage
+MONKECLIENT_MICROSOFT_CLIENT_ID='<your-approved-public-application-id>' cargo run --locked -p oneclient_app
 ```
 
+No application secret belongs in a native launcher. Supplying an ID alone does not establish Minecraft API approval or prove the sign-in flow works. Missing configuration produces an explicit error. See [service configuration](docs/SERVICES.md).
 
-### Versioning
+## Data safety and privacy
 
-The workspace shares a single version, defined in the root [`Cargo.toml`](./Cargo.toml) under `[workspace.package]`.
+Linux debug data defaults to `$XDG_DATA_HOME/MonkeClient/MonkeClient-dev` (normally `~/.local/share/MonkeClient/MonkeClient-dev`), and release data to `MonkeClient/MonkeClient`. Accounts and settings use private atomic files. No upstream data is automatically adopted. Existing user-selected game directories and Minecraft installations must not be pointed at for destructive tests.
 
-Versions and release notes come from [Knope](https://knope.tech) change files in [`.changeset/`](./.changeset).
-Add one per user-facing change with `knope document-change` (installed via `cargo install knope`). The
-`OneClient Release Build` workflow consumes them, bumps the version, writes [`CHANGELOG.md`](./CHANGELOG.md),
-and uses the new entry as the GitHub release body, which is what the launcher's changelog page shows.
+Crash reporting is off by default and has no default destination. Optional retained Polyfrost integrations still depend on Polyfrost services and their terms. Do not enable or distribute a service configuration without authorization. Settings may be overridden with `MONKECLIENT_SETTING_<KEY>`; overrides do not overwrite saved preferences.
 
+## Platforms and limitations
 
-## Code signing
+CachyOS/Arch Linux and KDE Wayland are the primary target. Native build results, GUI evidence and unverified areas are recorded in [DEVELOPMENT_REPORT.md](DEVELOPMENT_REPORT.md). Windows/macOS checks are configured in CI, but local Linux development does not verify installers on those systems.
 
-This program uses free code signing provided by [SignPath.io](https://signpath.io?utm_source=foundation&utm_medium=github&utm_campaign=0install), and a certificate by the [SignPath Foundation](https://signpath.org?utm_source=foundation&utm_medium=github&utm_campaign=0install). We thank them very much to their contributions to OSS software!
+A personal server-list manager, verified optimization-mod recommendations, companion HUD mod, independent cloud services, signed updates and full cross-platform release packaging remain future work. Downloads & activity is session history, not a durable queue with cancel/retry controls. Do not expect measured FPS claims or bundled performance mods.
+
+## Contributing and license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [development plan](DEVELOPMENT_PLAN.md) and [progress](PROGRESS.md).
+
+Licensed **GPL-3.0-only**; [LICENSE](LICENSE) remains unchanged. MonkeClient is independently maintained from [Polyfrost OneLauncher / OneClient](https://github.com/Polyfrost/OneLauncher), baseline commit `55be479a44232d9576619f9203e803b9bf4a0bb8`. Preserve [ATTRIBUTION.md](ATTRIBUTION.md), upstream source notices and third-party licenses. The original release history remains in [CHANGELOG.md](CHANGELOG.md); fork changes are tracked separately at its beginning. Upstream signing, trademarks and service credentials are not assumed to transfer.

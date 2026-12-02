@@ -46,16 +46,16 @@ use tokio::sync::mpsc;
 use crate::components::IconType;
 use crate::hooks::{GraphicsBackendQuery, PackageUpdatesQuery};
 use crate::i18n::{t, tf};
+use crate::install::IncompatibleMode;
 use crate::launcher::off_ui;
 use crate::notifications::{
     BundleChoices, ClusterUpdateSummary, NotificationAction, NotificationSpec, OptionalModRef,
     OptionalModsGroup, OptionalModsOutcome, PackageUpdateGroup, PendingPrompt,
 };
 use crate::state::{
-    AppChannel, AppState, AsyncStatus, FlaggedInstallPrompt, IncompatibleInstallPrompt, MissingModInstall,
-    RelocationState,
+    AppChannel, AppState, AsyncStatus, FlaggedInstallPrompt, IncompatibleInstallPrompt,
+    MissingModInstall, RelocationState,
 };
-use crate::install::IncompatibleMode;
 use crate::{invalidate_java_queries, launcher};
 
 pub static COPIES_REQUEST: Mutex<Option<(i64, Vec<String>)>> = Mutex::new(None);
@@ -314,7 +314,10 @@ impl Actions {
 
     /// Applies the net config before resyncing so the sync fetches the new channel
     pub fn set_nightly_bundles(&self, enabled: bool) {
-        if self.mutate_settings(|s| s.nightly_bundles = enabled).is_none() {
+        if self
+            .mutate_settings(|s| s.nightly_bundles = enabled)
+            .is_none()
+        {
             return;
         }
         let actions = self.clone();
@@ -458,6 +461,11 @@ impl Actions {
             let Ok(state) = launcher::state() else { return };
             if let Err(err) = save_global_profile(&state.settings, profile).await {
                 tracing::error!("failed to save the global profile: {err:#}");
+                actions
+                    .notify("Unable to save game defaults")
+                    .body(err.to_string())
+                    .error()
+                    .send();
                 return;
             }
             actions.mutate_settings(|_| {});
@@ -505,6 +513,7 @@ impl Actions {
         force_fullscreen: Option<bool>,
     ) {
         let name = name.into();
+        let actions = self.clone();
         spawn_global(async move {
             let Ok(state) = launcher::state() else { return };
             let global = state.settings.read().global_game_settings.clone();
@@ -518,7 +527,14 @@ impl Actions {
             .await
             {
                 Ok(_) => super::invalidate_profile_queries().await,
-                Err(err) => tracing::error!("failed to create profile: {err:#}"),
+                Err(err) => {
+                    tracing::error!("failed to create profile: {err:#}");
+                    actions
+                        .notify("Unable to save profile")
+                        .body(err.to_string())
+                        .error()
+                        .send();
+                }
             }
         });
     }
@@ -1636,12 +1652,18 @@ impl Actions {
                         report.imported.iter().map(|row| row.hash.clone()).collect();
                     let duplicates = off_ui({
                         let state = state.clone();
-                        async move { oneclient_core::game::shadowed_bundle_mods(&state, cluster_id).await }
+                        async move {
+                            oneclient_core::game::shadowed_bundle_mods(&state, cluster_id).await
+                        }
                     })
                     .await;
                     let copied = imported.iter().any(|hash| {
                         duplicates.copies.contains_key(hash)
-                            || duplicates.copies.values().flatten().any(|copy| copy == hash)
+                            || duplicates
+                                .copies
+                                .values()
+                                .flatten()
+                                .any(|copy| copy == hash)
                     });
                     // Set before the refetch so the mods list sees it when the new copies arrive
                     if copied {

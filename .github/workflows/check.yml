@@ -1,0 +1,32 @@
+name: MonkeClient checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-rust
+      - name: Native dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config clang python3 libfontconfig-dev libfreetype-dev libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libdbus-1-dev
+      - run: cargo fmt --all -- --check
+      - run: cargo check --locked --workspace
+      - run: cargo clippy --locked --workspace --all-targets
+      - run: cargo test --locked --workspace --no-fail-fast -j 2
+      - run: cargo build --locked -p oneclient_app
+  desktop-check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-rust
+      - run: cargo check --locked -p oneclient_app

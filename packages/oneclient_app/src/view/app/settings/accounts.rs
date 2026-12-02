@@ -105,6 +105,11 @@ impl Component for SettingsAccounts {
             rows.push(empty_state());
         }
 
+        let private = crate::use_settings_snapshot().settings.streamer_mode;
+        if private {
+            return settings_page().child(label().text("Account details are hidden by Streamer Mode. Turn off account privacy in Launcher settings to manage accounts.")
+                .color(colors::fg_secondary())).into_element();
+        }
         settings_page()
             .child(hero(
                 default_account,
@@ -212,7 +217,7 @@ fn hero(
                                 .child(
                                     Button::new()
                                         .primary()
-                                        .enabled(!microsoft_pending)
+                                        .enabled(!microsoft_pending && MicrosoftLogin::available())
                                         .on_press(on_add_microsoft)
                                         .child(Icon::new(IconType::Globe01).size(16.))
                                         .text(if microsoft_pending {
@@ -559,7 +564,7 @@ impl Component for AccountRow {
                 let pending = sign_in.pending;
                 Button::new()
                     .secondary()
-                    .enabled(!pending)
+                    .enabled(!pending && MicrosoftLogin::available())
                     .tooltip(t("oneclient.settings.accounts.sign_in_again"))
                     .on_press(move |e: Event<PressEventData>| {
                         e.stop_propagation();

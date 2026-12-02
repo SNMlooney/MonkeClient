@@ -1,3 +1,7 @@
+mod about;
+mod performance;
+pub use about::SettingsAbout;
+pub use performance::SettingsPerformance;
 mod accounts;
 mod appearance;
 pub(crate) mod appearance_picker;

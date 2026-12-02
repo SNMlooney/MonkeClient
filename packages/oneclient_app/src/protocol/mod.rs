@@ -19,9 +19,9 @@ use std::path::Path;
 use percent_encoding::{AsciiSet, NON_ALPHANUMERIC, percent_decode_str, utf8_percent_encode};
 
 #[cfg(debug_assertions)]
-pub const SCHEME: &str = "oneclient-dev";
+pub const SCHEME: &str = "monkeclient-dev";
 #[cfg(not(debug_assertions))]
-pub const SCHEME: &str = "oneclient";
+pub const SCHEME: &str = "monkeclient";
 
 const LAUNCH_HOST: &str = "launch";
 
@@ -130,7 +130,14 @@ mod tests {
 
     #[test]
     fn a_folder_that_could_leave_the_clusters_folder_is_refused() {
-        for bad in ["..", "../..", "..%2F..%2Fx", "a%2Fb", "a%5Cb", "%2E%2E%2Fetc"] {
+        for bad in [
+            "..",
+            "../..",
+            "..%2F..%2Fx",
+            "a%2Fb",
+            "a%5Cb",
+            "%2E%2E%2Fetc",
+        ] {
             assert_eq!(
                 parse_launch_url(&format!("{SCHEME}://launch/{bad}")),
                 None,

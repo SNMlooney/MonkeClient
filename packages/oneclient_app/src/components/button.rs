@@ -299,7 +299,13 @@ impl Component for Button {
         };
 
         let foreground = if enabled() {
-            self.foreground.unwrap_or(palette.foreground)
+            self.foreground.unwrap_or_else(|| {
+                if matches!(self.variant, ButtonVariant::Primary | ButtonVariant::Danger) {
+                    colors::on_color(background)
+                } else {
+                    palette.foreground
+                }
+            })
         } else {
             palette.disabled_foreground
         };

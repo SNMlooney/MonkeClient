@@ -1,0 +1,1952 @@
+warning: unused workspace dependency `byteorder`
+   --> Cargo.toml:100:1
+    |
+100 | byteorder = {version = "=1.5.0"}
+    | ^^^^^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `byteorder`
+warning: unused workspace dependency `p256`
+   --> Cargo.toml:103:1
+    |
+103 | p256 = {version = "=0.14.0", features = ["ecdsa", "pkcs8"]}
+    | ^^^^
+    |
+help: consider removing the workspace dependency `p256`
+warning: workspace (manifest) generated 2 warnings
+    Blocking waiting for file lock on build directory
+   Compiling oneclient_net v0.1.0-alpha (<workspace>/packages/oneclient_net)
+   Compiling oneclient_auth v0.1.0-alpha (<workspace>/packages/oneclient_auth)
+   Compiling oneclient_java v0.1.0-alpha (<workspace>/packages/oneclient_java)
+   Compiling oneclient_content v0.1.0-alpha (<workspace>/packages/oneclient_content)
+   Compiling oneclient_polyplus v0.1.0-alpha (<workspace>/packages/oneclient_polyplus)
+   Compiling oneclient_cluster v0.1.0-alpha (<workspace>/packages/oneclient_cluster)
+   Compiling oneclient_mc v0.1.0-alpha (<workspace>/packages/oneclient_mc)
+   Compiling oneclient_core v0.1.0-alpha (<workspace>/packages/oneclient_core)
+   Compiling oneclient_app v0.1.0-alpha (<workspace>/packages/oneclient_app)
+warning: unreachable call
+  --> packages/oneclient_app/src/routes.rs:34:10
+   |
+34 | #[derive(Routable, Debug, Clone, PartialEq)]
+   |          ^^^^^^^^
+   |          |
+   |          unreachable call
+   |          any code following this expression is unreachable
+   |
+   = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+   = note: this warning originates in the derive macro `Routable` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `oneclient_app` (lib test) generated 1 warning (1 duplicate)
+warning: `oneclient_app` (lib) generated 1 warning
+warning: unused dependency `rand`
+  --> packages/oneclient_auth/Cargo.toml:31:1
+   |
+31 | rand.workspace = true
+   | ^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `rand`
+warning: `oneclient_auth` (manifest) generated 1 warning
+warning: unused dependency `async-stream`
+  --> packages/oneclient_core/Cargo.toml:54:1
+   |
+54 | async-stream.workspace = true
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `async-stream`
+warning: unused dependency `tracing-futures`
+  --> packages/oneclient_core/Cargo.toml:42:1
+   |
+42 | tracing-futures.workspace = true
+   | ^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `tracing-futures`
+warning: `oneclient_core` (manifest) generated 2 warnings
+warning: unused dependency `tokio`
+  --> packages/oneclient_discord/Cargo.toml:22:1
+   |
+22 | tokio.workspace = true
+   | ^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `tokio`
+warning: `oneclient_discord` (manifest) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5m 57s
+     Running unittests src/lib.rs (target/debug/build/oneclient_app/aa88f9d7d25d34d7/out/oneclient_app-aa88f9d7d25d34d7)
+
+running 410 tests
+test chat::tests::a_failed_send_is_kept_so_it_can_be_retried ... ok
+test chat::tests::a_resent_message_replaces_rather_than_duplicates ... ok
+test chat::tests::a_confirmed_send_drops_its_optimistic_row ... ok
+test chat::tests::a_friend_request_from_an_existing_friend_is_hidden ... ok
+test chat::tests::a_fresh_roster_overrides_old_presence ... ok
+test chat::tests::a_failed_load_is_reported_on_the_thread_not_the_inbox ... ok
+test chat::tests::a_group_that_leaves_the_list_is_forgotten ... ok
+test chat::tests::a_message_out_of_view_toasts_and_counts_as_unread ... ok
+test chat::tests::a_message_in_the_open_thread_is_read_without_a_toast ... ok
+test chat::tests::a_failed_first_load_is_not_reported_as_loading ... ok
+test chat::tests::a_later_list_drops_threads_it_does_not_contain ... ok
+test chat::tests::a_dismissed_invite_leaves_the_list ... ok
+test chat::tests::an_edit_without_a_status_keeps_the_invite_as_it_was ... ok
+test chat::tests::a_roster_reload_keeps_the_presence_of_non_friends ... ok
+test chat::tests::a_selected_group_not_listed_yet_survives_a_refresh ... ok
+test chat::tests::a_thread_behind_the_party_tab_is_not_in_view ... ok
+test chat::tests::a_failed_decline_brings_the_invite_back ... ok
+test chat::tests::an_own_message_never_toasts_and_an_unlisted_group_is_flagged ... ok
+test chat::tests::an_invite_status_change_is_not_an_edit ... ok
+test chat::tests::exhausted_history_latches_per_conversation ... ok
+test chat::tests::blocked_senders_raise_no_toast ... ok
+test chat::tests::editing_an_invite_message_updates_its_status ... ok
+test chat::tests::conversations_page_in_and_a_refresh_keeps_scrolled_pages ... ok
+test chat::tests::group_members_are_watched_but_not_you_or_direct_messages ... ok
+test chat::tests::only_unknown_players_need_their_names_resolved ... ok
+test chat::tests::opening_a_conversation_clears_its_badge ... ok
+test chat::tests::rechecking_the_same_account_is_not_a_switch ... ok
+test chat::tests::retrying_clears_the_failed_marker_so_discard_is_out_of_reach ... ok
+test chat::tests::switching_accounts_drops_the_previous_inbox ... ok
+test chat::tests::switching_owner_closes_the_open_thread ... ok
+test chat::tests::the_inbox_is_loading_until_its_first_list_arrives ... ok
+test chat::tests::the_online_count_includes_you_unless_you_are_invisible ... ok
+test chat::tests::the_panel_only_counts_as_visible_while_the_launcher_has_focus ... ok
+test chat::tests::paging_backwards_merges_without_duplicating ... ok
+test chat::tests::messages_stay_ordered_however_they_arrive ... ok
+test chat::tests::declining_turns_chat_off ... ok
+test chat::tests::chat_needs_both_documents_accepted ... ok
+test chat::tests::a_page_that_skips_messages_replaces_the_older_history ... ok
+test chat::tests::reloading_the_newest_page_drops_messages_deleted_while_away ... ok
+test chat::tests::reloading_the_newest_page_keeps_older_history_and_live_messages ... ok
+test components::avatar::tests::faces_snap_down_to_whole_texels ... ok
+test components::avatar::tests::snapping_follows_the_display_scale ... ok
+test chat::tests::the_preview_follows_the_newest_message ... ok
+test cli::tests::a_blank_folder_is_no_request_at_all ... ok
+test cli::tests::a_url_that_is_not_ours_is_not_a_launch ... ok
+test cli::tests::both_spellings_carry_the_folder ... ok
+test cli::tests::spaces_survive_the_round_trip ... ok
+test cli::tests::no_arguments_is_an_ordinary_start ... ok
+test chat::tests::a_live_message_cannot_hide_a_reconnect_gap ... ok
+test cli::tests::unknown_flags_are_ignored_not_fatal ... ok
+test chat::tests::open_invites_from_others_are_listed_newest_first ... ok
+test chat::tests::leaving_a_group_forgets_it_entirely ... ok
+test chat::tests::a_live_message_moves_its_conversation_to_the_top ... ok
+test components::crash_dialog::markup::tests::the_host_is_what_labels_the_chip ... ok
+test cli::tests::a_launch_url_is_accepted_as_a_bare_argument ... ok
+test cli::tests::a_share_link_or_flag_carries_the_code ... ok
+test chat::tests::shortcodes_become_emoji_and_unknown_ones_stay ... ok
+test components::crash_dialog::mods::tests::an_incompatible_pair_takes_two_rows ... ok
+test components::crash_dialog::markup::tests::a_line_with_no_link_yields_none ... ok
+test components::crash_dialog::markup::tests::an_unterminated_code_span_runs_to_the_end ... ok
+test components::crash_dialog::markup::tests::a_code_span_is_split_out ... ok
+test components::crash_dialog::tests::the_mod_rows_replace_the_description ... ok
+test components::generic_prompt::tests::every_other_prompt_falls_through_to_the_generic_overlay ... ok
+test components::generic_prompt::tests::the_rich_overlays_keep_their_own_prompts ... ok
+test components::crash_dialog::tests::a_long_suspect_list_stays_within_its_measured_lines ... ok
+test components::lobby::tests::a_failed_refresh_drops_the_party_of_another_account ... ok
+test components::lobby::tests::a_failed_refresh_keeps_the_party_of_the_same_account ... ok
+test components::crash_dialog::markup::tests::discord_no_embed_brackets_are_stripped ... ok
+test components::lobby::tests::a_failed_renewal_only_keeps_a_social_account ... ok
+test components::lobby::tests::a_refresh_older_than_a_change_is_discarded ... ok
+test components::lobby::tests::invite_rights_follow_policy ... ok
+test components::cosmetic_bundle::tests::a_broken_manifest_is_an_error ... ok
+test components::lobby::tests::joining_a_party_keeps_invites_from_other_parties ... ok
+test components::crash_dialog::markup::tests::trailing_sentence_punctuation_stays_out_of_the_url ... ok
+test components::lobby::tests::losing_the_party_needs_the_same_account_and_a_clean_refresh ... ok
+test components::crash_dialog::markup::tests::every_distinct_link_is_collected_once ... ok
+test components::lobby::tests::leader_sorts_first_then_me_then_by_join_time ... ok
+test components::lobby::tests::only_members_hear_that_the_leader_disbanded ... ok
+test components::lobby::tests::packets_drive_the_state ... ok
+test components::lobby::tests::successor_prefers_longest_standing_online_member ... ok
+test components::markdown::embed::tests::keeps_an_authors_own_title ... ok
+test components::markdown::embed::tests::page_urls_need_allow_page ... ok
+test components::markdown::embed::tests::preserves_only_valid_bilibili_parts ... ok
+test components::markdown::embed::tests::recognises_the_wwaypoints_youtube_nocookie_embed ... ok
+test components::markdown::embed::tests::preserves_vimeo_unlisted_access_hash ... ok
+test components::markdown::embed::tests::recognises_other_providers ... ok
+test components::markdown::embed::tests::preserves_youtube_seek_without_forwarding_other_parameters ... ok
+test components::markdown::embed::tests::rejects_unknown_hosts_schemes_and_malformed_ids ... ok
+test components::crash_dialog::mods::tests::a_long_list_is_capped_and_the_rest_counted ... ok
+test components::crash_dialog::mods::tests::each_issue_lists_its_mod_then_the_mods_that_need_it ... ok
+test components::cosmetic_bundle::tests::legacy_variants_pick_their_texture ... ok
+test components::cosmetic_bundle::tests::variants_recolor_engine_textures ... ok
+test components::crash_dialog::markup::tests::a_missing_game_dir_still_reads_as_a_sentence ... ok
+test components::bundled_install_warning::tests::an_unknown_pin_leaves_the_bundled_version_out ... ok
+test components::crash_dialog::markup::tests::path_placeholders_become_a_code_span ... ok
+test components::bundled_install_warning::tests::the_body_names_both_versions ... ok
+test components::crash_dialog::tests::every_block_adds_to_the_measured_height ... ok
+test components::crash_dialog::tests::a_full_crash_measures_past_the_smallest_window ... ok
+test components::markdown::image::tests::sniffs_svg_documents ... ok
+test components::markdown::parse::tests::a_badge_table_keeps_its_badges_inside_the_table ... ok
+test components::markdown::parse::tests::a_linked_heading_keeps_its_text_and_leaks_no_link_block ... ok
+test components::markdown::parse::tests::a_plain_link_paragraph_is_unchanged ... ok
+test components::markdown::parse::tests::a_raw_iframe_that_was_never_normalised_still_becomes_an_embed ... ok
+test components::markdown::parse::tests::a_lone_video_page_link_is_a_card_only_when_it_is_its_own_text ... ok
+test components::markdown::parse::tests::a_script_or_javascript_iframe_renders_nothing ... ok
+test components::markdown::parse::tests::a_video_link_inside_a_sentence_or_list_stays_a_link ... ok
+test components::markdown::parse::tests::an_iframe_from_an_unknown_site_is_a_link_never_an_embed ... ok
+test components::markdown::parse::tests::a_titled_embed_link_keeps_its_title ... ok
+test components::markdown::parse::tests::block_html_keeps_its_text ... ok
+test components::markdown::parse::tests::an_image_inside_a_link_stays_in_the_link ... ok
+test components::markdown::parse::tests::code_block_keeps_its_lines ... ok
+test components::markdown::parse::tests::emphasis_and_code_carry_their_style ... ok
+test components::markdown::parse::tests::images_arrive_as_paragraph_content ... ok
+test components::markdown::parse::tests::inline_html_keeps_the_text_it_wrapped ... ok
+test components::markdown::parse::tests::hard_break_is_a_line_break_and_soft_break_is_a_space ... ok
+test components::markdown::parse::tests::nested_lists_keep_their_nesting ... ok
+test components::markdown::parse::tests::ordered_lists_keep_their_start ... ok
+test components::markdown::parse::tests::tables_split_head_from_body ... ok
+test components::markdown::parse::tests::headings_blockquotes_and_rules_are_their_own_blocks ... ok
+test components::markdown::parse::tests::the_wwaypoints_embed_follows_its_heading_and_keeps_what_comes_after ... ok
+test components::markdown::svg_compat::tests::does_not_inline_a_logo_that_nests_another_svg ... ok
+test components::markdown::svg_compat::tests::ignores_tags_that_only_share_the_prefix ... ok
+test components::markdown::svg_compat::tests::each_inlined_logo_gets_its_own_prefix ... ok
+test components::markdown::parse::tests::the_real_wwaypoints_description_ends_in_its_youtube_card ... ok
+test components::markdown::svg_compat::tests::inlines_an_svg_logo_where_the_image_was ... ok
+test components::markdown::svg_compat::tests::leaves_an_svg_without_images_untouched ... ok
+test components::markdown::svg_compat::tests::malformed_base64_falls_back_to_the_xlink_rename ... ok
+test components::markdown::svg_compat::tests::renames_href_and_declares_xlink_once ... ok
+test components::markdown::svg_compat::tests::swallows_the_closing_tag_of_an_open_image ... ok
+test components::markdown::svg_compat::tests::unterminated_tag_is_left_alone ... ok
+test components::modpack_confirm_popup::tests::empty_categories_are_left_out_of_the_content_line ... ok
+test components::markdown::svg_compat::tests::prefixes_the_ids_of_an_inlined_logo ... ok
+test components::markdown::svg_compat::tests::keeps_an_existing_xlink_declaration ... ok
+test components::player_model::tests::solo_draws_a_roaming_pet_without_the_player ... ok
+test components::screenshot_viewer::tests::fitted_size_keeps_aspect ... ok
+test components::scrollview::tests::being_within_the_slop_of_the_end_counts_as_the_bottom ... ok
+test components::settings_files::tests::groups_settings_by_mod ... ok
+test components::settings_files::tests::unticked_files_stay_left_out ... ok
+test components::player_model::tests::effects_draw_in_blocks ... ok
+test components::player_model::tests::engine_emotes_move_the_player ... ok
+test components::markdown::image::tests::falls_back_to_the_view_box ... ok
+test components::markdown::image::tests::a_logo_reusing_the_badges_ids_leaves_the_badge_intact ... ok
+test components::markdown::image::tests::leaves_a_small_image_at_its_natural_size ... ok
+test components::markdown::image::tests::short_panel_does_not_shrink_the_width ... ok
+test components::markdown::image::tests::scales_a_wide_image_down_to_the_panel ... ok
+test components::markdown::image::tests::an_oversized_svg_is_scaled_down_rather_than_cropped ... ok
+test components::markdown::image::tests::records_a_badge_at_its_declared_size ... ok
+test disable::tests::an_only_optional_impact_never_claims_anything_is_required ... ok
+test disable::tests::one_dependent_reads_as_one ... ok
+test disable::tests::several_dependents_read_as_several ... ok
+test disable::tests::the_confirmation_counts_the_package_being_toggled ... ok
+test essential::tests::ordinary_packages_are_not_guarded ... ok
+test essential::tests::polyplus_is_essential_on_modrinth_only ... ok
+test events::tests::checking_discards_only_its_previous_session_logs ... ok
+test events::tests::failure_publishes_pending_and_current_logs_in_order ... ok
+test file_content::tests::a_bundle_id_keeps_only_what_it_is_allowed ... ok
+test file_content::tests::a_newline_in_a_cluster_name_cannot_forge_a_second_key ... ok
+test file_content::tests::a_space_in_the_install_path_stays_one_argument ... ok
+test file_content::tests::an_install_path_with_a_backslash_survives_both_unescape_passes ... ok
+test file_content::tests::desktop_reserved_characters_are_escaped ... ok
+test file_content::tests::percent_is_doubled_for_the_desktop_spec ... ok
+test file_content::tests::the_mac_wrapper_survives_a_quote_in_the_path ... ok
+test file_content::tests::the_plist_escapes_a_name_that_looks_like_markup ... ok
+test file_content::tests::the_plist_omits_the_icon_key_when_there_is_no_icon ... ok
+test file_content::tests::the_url_handler_keeps_the_field_code_outside_the_quoted_path ... ok
+test file_content::tests::the_url_handler_quotes_an_install_path_with_a_space ... ok
+test file_content::tests::the_url_shortcut_is_a_single_ini_section ... ok
+test hooks::actions::external_import::tests::later_imports_wait_in_the_queue ... ok
+test hooks::actions::external_import::tests::lists_read_naturally ... ok
+test hooks::actions::modpacks::tests::flagged_choices_become_skips_and_replacements ... ok
+test hooks::actions::modpacks::tests::long_lists_are_cut_short ... ok
+test hooks::actions::share::tests::counts_read_naturally ... ok
+test hooks::actions::share::tests::only_one_export_runs_at_a_time ... ok
+test hooks::actions::tests::a_cluster_that_was_never_checked_is_due ... ok
+test hooks::actions::tests::a_pinned_runtime_is_reported_under_its_cluster_name ... ok
+test hooks::actions::tests::a_profile_no_cluster_claims_falls_back_to_its_own_name ... ok
+test hooks::actions::tests::a_relaunch_inside_the_window_reuses_the_last_check ... ok
+test hooks::actions::tests::a_runtime_nobody_pinned_is_free_to_go ... ok
+test hooks::actions::tests::automatic_mode_installs_without_asking ... ok
+test hooks::actions::tests::clusters_are_throttled_independently ... ok
+test hooks::actions::tests::every_cluster_holding_the_runtime_is_named ... ok
+test hooks::actions::tests::nothing_pending_never_opens_a_modal ... ok
+test hooks::actions::tests::only_the_runtime_being_removed_counts ... ok
+test hooks::actions::tests::prompt_mode_is_the_default_and_asks ... ok
+test hooks::actions::tests::skip_mode_launches_without_asking_or_installing ... ok
+test hooks::actions::tests::the_window_reopens_once_the_interval_has_passed ... ok
+test components::markdown::image::tests::draws_a_png_logo_given_by_href ... ok
+test hooks::chat::tests::a_draft_belongs_to_one_account_and_group ... ok
+test hooks::chat::tests::a_join_in_progress_blocks_a_second_one_until_it_ends ... ok
+test hooks::chat::tests::an_older_reply_loses_to_a_newer_one ... ok
+test hooks::chat::tests::toast_previews_are_one_short_line ... ok
+test hooks::queries::version_metadata::tests::a_curated_entry_art_beats_the_arts_manifest ... ok
+test hooks::queries::version_metadata::tests::a_curated_row_without_art_does_not_shadow_the_manifest ... ok
+test hooks::queries::version_metadata::tests::a_minor_specific_art_beats_the_curated_cluster_row ... ok
+test hooks::queries::version_metadata::tests::nothing_curated_falls_through_to_the_arts_manifest ... ok
+test hooks::queries::version_metadata::tests::patch_and_bare_minor_are_distinct ... ok
+test hooks::queries::version_metadata::tests::the_cluster_row_still_wins_over_a_line_level_art ... ok
+test hooks::queries::version_metadata::tests::unknown_minor_falls_back_to_major ... ok
+test components::markdown::image::tests::a_vector_at_a_fractional_offset_is_not_resampled ... ok
+test hooks::queries::version_metadata::tests::unknown_patch_falls_back_to_its_minor_line ... ok
+test hooks::queries::wardrobe::tests::editing_colors_keeps_the_rest_of_the_palette ... ok
+test components::markdown::image::tests::draws_an_svg_logo_given_as_a_data_url ... ok
+test components::text_input::tests::auto_grow_measures_wrapped_lines_like_the_input ... ok
+test hooks::view_state::tests::view_changes_preserve_settings_written_since_mount ... ok
+test i18n::tests::counts_placeholders_like_the_formatter ... ok
+test i18n::tests::fills_sequential_and_positional_placeholders ... ok
+test components::toggle::tests::a_switch_mounted_off_stays_off ... ok
+test invite_join::tests::a_custom_cluster_is_offered_for_every_loader_the_wizard_keeps ... ok
+test invite_join::tests::a_disabled_polyplus_is_enabled_instead_of_installed_again ... ok
+test invite_join::tests::a_local_polyplus_counts_too ... ok
+test invite_join::tests::a_matching_cluster_without_polyplus_is_offered_for_reuse ... ok
+test invite_join::tests::an_unknown_game_never_launches_on_its_own ... ok
+test invite_join::tests::half_known_games_count_as_unknown ... ok
+test invite_join::tests::matching_needs_the_exact_version_and_loader ... ok
+test invite_join::tests::no_match_offers_to_create_and_remembers_support ... ok
+test invite_join::tests::one_match_launches_and_several_ask ... ok
+test invite_join::tests::support_needs_the_exact_row_in_the_catalogue ... ok
+test invite_join::tests::the_join_argument_carries_the_invite ... ok
+test invite_join::tests::the_wizard_only_joins_when_it_still_makes_the_invited_game ... ok
+test ipc::tests::a_bare_start_asks_only_for_the_window ... ok
+test ipc::tests::a_folder_with_spaces_is_not_split ... ok
+test ipc::tests::a_share_link_is_forwarded_as_a_code ... ok
+test ipc::tests::focus_survives_the_wire ... ok
+test ipc::tests::junk_decodes_to_nothing ... ok
+test ipc::tests::line_endings_are_stripped ... ok
+test keyboard_shortcuts::tests::only_the_primary_modifier_alone_counts ... ok
+test keyboard_shortcuts::tests::the_layout_decides_not_the_physical_key ... ok
+test keyboard_shortcuts::tests::unusable_characters_fall_back_to_the_physical_key ... ok
+test layout::animated_outlet::tests::escape_action_per_route ... ok
+test layout::settings_shell::tests::search_entries_have_unique_ids_and_known_keys ... ok
+test components::markdown::image::tests::scales_an_image_inlined_in_a_paragraph ... ok
+test notifications::grouped_abort_tests::a_failed_task_does_not_end_on_complete ... ok
+test notifications::grouped_body_tests::an_export_reads_as_an_export ... ok
+test notifications::grouped_body_tests::an_import_shows_the_stage_it_is_in ... ok
+test notifications::message_link_tests::a_link_becomes_a_single_open_link_action ... ok
+test notifications::message_link_tests::no_link_keeps_the_plain_message_toast ... ok
+test notifications::package_update_tests::a_failed_task_finishes_as_an_error ... ok
+test notifications::package_update_tests::a_found_manual_download_stays_listed_as_added ... ok
+test notifications::package_update_tests::a_hovered_download_stays_read_until_it_finishes ... ok
+test notifications::package_update_tests::a_normal_notice_survives_its_toast_expiring ... ok
+test notifications::package_update_tests::a_second_modal_does_not_strand_the_first_launch ... ok
+test notifications::package_update_tests::a_toast_only_notice_is_dropped_when_its_toast_expires ... ok
+test notifications::package_update_tests::a_toast_only_notice_is_dropped_when_its_toast_is_dismissed ... ok
+test notifications::package_update_tests::dismissing_the_modal_still_releases_the_launch ... ok
+test notifications::package_update_tests::manual_downloads_for_a_second_instance_wait_their_turn ... ok
+test notifications::package_update_tests::nothing_to_show_releases_the_launch_immediately ... ok
+test notifications::package_update_tests::resolving_an_unknown_package_is_a_no_op ... ok
+test notifications::package_update_tests::the_launch_resumes_once_every_row_is_answered ... ok
+test notifications::unknown_progress_tests::bytes_received_without_a_known_size_do_not_imply_completion ... ok
+test platform::tests::only_well_formed_links_with_an_allowed_scheme_open ... ok
+test protocol::tests::a_folder_that_could_leave_the_clusters_folder_is_refused ... ok
+test protocol::tests::a_foreign_url_is_not_ours ... ok
+test protocol::tests::a_space_is_encoded_rather_than_left_to_split_the_url ... ok
+test protocol::tests::a_trailing_slash_is_tolerated ... ok
+test protocol::tests::an_empty_folder_is_not_a_request ... ok
+test protocol::tests::an_unknown_host_is_refused ... ok
+test protocol::tests::punctuation_in_a_folder_name_round_trips ... ok
+test protocol::tests::the_scheme_and_host_are_matched_case_insensitively ... ok
+test shortcut::tests::a_control_character_cannot_reach_the_file_name ... ok
+test shortcut::tests::a_name_that_is_all_illegal_falls_back ... ok
+test shortcut::tests::a_second_shortcut_does_not_replace_the_first ... ok
+test shortcut::tests::a_trailing_dot_is_dropped_before_windows_drops_it_silently ... ok
+test shortcut::tests::a_very_long_name_is_cut_to_a_usable_length ... ok
+test shortcut::tests::an_ordinary_name_is_left_alone ... ok
+test shortcut::tests::path_separators_cannot_escape_the_chosen_folder ... ok
+test shortcut::tests::reserved_device_names_are_pushed_out_of_the_way ... ok
+test shortcut::tests::the_first_shortcut_gets_the_plain_name ... ok
+test state::tests::a_claim_with_no_stage_yet_blocks_too ... ok
+test state::tests::a_cluster_keeps_only_its_latest_crash ... ok
+test state::tests::a_game_that_is_still_coming_up_still_blocks ... ok
+test state::tests::a_lookup_that_finds_nothing_goes_back_to_idle ... ok
+test state::tests::a_missing_mod_install_is_tracked_from_lookup_to_finish ... ok
+test state::tests::a_queued_launch_says_it_is_waiting ... ok
+test state::tests::a_running_cluster_cannot_be_launched_again ... ok
+test state::tests::a_second_click_is_refused_before_core_answers ... ok
+test state::tests::a_shared_sync_takes_the_shared_dir_but_not_a_dedicated_one ... ok
+test state::tests::a_shortcut_is_told_which_cluster_is_in_the_way ... ok
+test state::tests::a_taken_shared_dir_blocks_only_an_idle_cluster ... ok
+test state::tests::an_exited_game_is_out_of_the_way ... ok
+test state::tests::an_update_check_and_a_launch_hold_each_other_off ... ok
+test state::tests::crashes_from_parallel_clusters_queue_up_oldest_first ... ok
+test state::tests::migration_direction_decides_source_and_target ... ok
+test state::tests::migration_opens_only_on_the_picked_partner ... ok
+test components::toggle::tests::a_switch_mounted_on_stays_on ... ok
+test state::tests::parallel_clusters_still_hold_one_shared_game ... ok
+test state::tests::the_button_disables_on_the_claim_alone ... ok
+test state::tests::the_claim_is_released_when_the_launch_settles ... ok
+test theme::colors::contrast_tests::normal_action_text_is_readable_on_purple_and_custom_accents ... ok
+test components::text_input::tests::a_typed_line_break_replaces_the_selection ... ok
+test theme::tests::modes_resolve_for_a_custom_family ... ok
+test theme::tests::single_variant_custom_theme_loads_as_a_family ... ok
+test theme::tests::theme_files_must_hold_one_dark_and_or_one_light_variant ... ok
+test components::markdown::image::tests::a_vector_follows_the_scale_factor_like_text ... ok
+test transfer::tests::the_first_sample_only_establishes_a_baseline ... ok
+test translations::tests::manifest_keeps_only_safe_launcher_files ... ok
+test translations::tests::translations_drop_unknown_keys_and_wrong_placeholders ... ok
+test updater::tests::independent_alpha_has_no_update_source ... ok
+test updater::tests::only_an_emulated_windows_x64_build_moves_to_arm64 ... ok
+test utils::tests::a_bare_legacy_version_keeps_its_line_name ... ok
+test utils::tests::a_ceiling_landing_on_a_round_step_is_not_repeated ... ok
+test utils::tests::a_lone_version_is_shown_in_full ... ok
+test utils::tests::a_newly_created_instance_comes_first_on_home ... ok
+test utils::tests::a_tiny_machine_still_gets_one_preset ... ok
+test utils::tests::durations_never_show_a_zero_unit ... ok
+test utils::tests::home_background_matches_the_first_recents_card ... ok
+test utils::tests::memory_labels_drop_the_decimal_when_whole ... ok
+test utils::tests::modern_minors_are_separate_lines ... ok
+test utils::tests::one_twenty_one_minors_are_separate_lines ... ok
+test utils::tests::other_legacy_minors_share_one_line ... ok
+test utils::tests::playing_an_older_instance_moves_it_back_in_front ... ok
+test utils::tests::presets_stop_at_half_the_machine ... ok
+test utils::tests::several_loaders_of_one_version_still_count_as_one ... ok
+test utils::tests::several_versions_fall_back_to_the_generic_name ... ok
+test utils::tests::user_created_oneclient_clusters_join_their_release_line ... ok
+test view::app::browser::modpack_prompt::tests::loader_options_split_versions_by_loader ... ok
+test view::app::browser::modpack_prompt::tests::one_choice_per_loader_on_the_same_minecraft_version ... ok
+test view::app::browser::modpack_prompt::tests::one_choice_per_minecraft_version_preferring_releases ... ok
+test view::app::browser::modpack_prompt::tests::the_pack_version_added_to_a_cluster_matches_its_loader ... ok
+test view::app::browser::tests::a_bundle_marks_only_the_version_it_ships ... ok
+test view::app::browser::tests::a_bundle_pin_is_not_listed_beside_a_linked_version ... ok
+test view::app::browser::tests::a_disabled_copy_from_an_older_bundle_pin_still_offers_enable ... ok
+test view::app::browser::tests::a_disabled_linked_bundle_artifact_is_enabled_by_hash ... ok
+test view::app::browser::tests::a_disabled_override_on_an_unlinked_pin_offers_enable ... ok
+test view::app::browser::tests::a_hand_installed_disabled_mod_is_not_offered_enable ... ok
+test view::app::browser::tests::a_hand_installed_project_never_conflicts_with_a_bundle ... ok
+test view::app::browser::tests::a_pin_with_nothing_linked_falls_back_to_the_raw_id ... ok
+test view::app::browser::tests::a_single_copy_is_not_a_duplicate ... ok
+test view::app::browser::tests::an_artifact_with_no_recorded_version_still_marks_the_project ... ok
+test view::app::browser::tests::an_enabled_pin_waiting_for_sync_does_not_offer_enable ... ok
+test view::app::browser::tests::an_optional_mod_never_downloaded_offers_enable_through_the_bundle ... ok
+test view::app::browser::tests::an_unlinked_bundle_pin_is_not_a_second_copy ... ok
+test view::app::browser::tests::an_unlinked_bundle_pin_is_the_fallback ... ok
+test view::app::browser::tests::another_enabled_copy_hides_enable ... ok
+test view::app::browser::tests::each_copy_reports_whether_the_game_loads_it ... ok
+test view::app::browser::tests::every_installed_version_of_one_project_is_listed ... ok
+test view::app::browser::tests::only_the_version_the_bundle_pinned_is_free_of_conflict ... ok
+test view::app::browser::tests::the_pinned_version_is_labelled_by_its_version_number ... ok
+test view::app::cluster::package_manager::tests::all_tab_skips_bundles_not_opted_into ... ok
+test view::app::cluster::package_manager::tests::date_sorts_put_newest_first_and_undated_last ... ok
+test components::toggle::tests::writing_the_same_value_does_not_restart_the_animation ... ok
+test components::text_input::tests::enter_breaks_the_line_and_ctrl_enter_submits_when_a_modifier_is_needed ... ok
+test view::app::cluster::package_manager::tests::search_shows_hidden_packages_without_changing_the_choice ... ok
+test view::app::cluster::process_logs::tests::a_new_log_or_filter_rebuilds_results ... ok
+test view::app::cluster::package_manager::tests::deleted_tab_holds_only_deleted_mods ... ok
+test view::app::cluster::package_manager::tests::mod_list_skips_deleted_and_declined_mods ... ok
+test view::app::cluster::process_logs::tests::appended_lines_inherit_the_previous_log_level ... ok
+test view::app::cluster::process_logs::tests::filtered_lines_keep_their_original_numbers ... ok
+test view::app::clusters::instance::model::tests::an_ornithe_invite_stays_ornithe_in_the_wizard ... ok
+test view::app::clusters::instance::data::tests::each_import_gets_its_own_bundles_and_only_a_confirmed_check_is_reused ... ok
+test view::app::clusters::instance::data::tests::flagged_mods_are_replaced_automatically_and_kept_without_a_build ... ok
+test view::app::clusters::instance::model::tests::only_a_modpack_file_offers_the_improve_bundles ... ok
+test view::app::clusters::instance::model::tests::only_the_improve_flows_pick_bundles_per_import ... ok
+test view::app::clusters::instance::tests::a_leading_separator_is_not_a_version_cut ... ok
+test view::app::clusters::instance::tests::a_dotted_name_is_not_mistaken_for_an_extension ... ok
+test view::app::clusters::instance::tests::a_name_without_a_version_survives_whole ... ok
+test view::app::clusters::instance::tests::a_versioned_jar_keeps_only_its_name ... ok
+test view::app::settings::appearance_picker::tests::arrows_wrap_and_skip_unavailable_radio_options ... ok
+test view::app::settings::appearance_picker::tests::paired_themes_offer_each_mode ... ok
+test view::app::settings::appearance::tests::deleting_a_theme_repairs_only_the_current_invalid_selection ... ok
+test components::text_input::tests::shift_enter_breaks_the_line_and_enter_submits ... ok
+test view::app::settings::performance::tests::save_cannot_overwrite_a_reserved_existing_or_unloaded_profile ... ok
+test view::app::settings::appearance_picker::tests::unpaired_themes_only_offer_their_installed_mode ... ok
+test view::app::wardrobe::page::tests::effects_equip_to_the_slot_they_allow ... ok
+test view::app::wardrobe::page::tests::grid_columns_stay_between_min_and_max ... ok
+test view::app::wardrobe::page::tests::glove_variants_equip_to_their_own_hand ... ok
+test view::chat::list::tests::a_search_matches_resolved_names_and_keeps_unknown_players ... ok
+test view::app::wardrobe::page::tests::variant_options_match_poly_plus_chips ... ok
+test view::app::wardrobe::parts::webp_tests::plays_every_frame_and_loops ... ok
+test hooks::search_targets::tests::a_popup_search_wins_then_hands_back_when_it_closes ... ok
+test hooks::search_targets::tests::the_newest_enabled_search_takes_the_focus_while_typing ... ok
+test view::chat::thread::tests::cooldowns_read_like_the_in_game_chat ... ok
+test hooks::active_cluster::tests::a_remounted_shell_replaces_the_dropped_root_state ... ok
+test view::onboarding::bundle_picker::tests::a_version_can_be_dropped_without_touching_the_others ... ok
+test view::onboarding::bundle_picker::tests::disabling_a_shared_mod_disables_it_in_every_picked_bundle ... ok
+test view::onboarding::bundle_picker::tests::editing_a_mod_only_touches_picked_versions ... ok
+test view::onboarding::bundle_picker::tests::picking_a_bundle_enables_its_defaults_in_every_cluster_and_unpicking_clears_it ... ok
+test view::onboarding::bundles::tests::only_picked_bundles_offer_their_extras ... ok
+test view::onboarding::selection::tests::default_bundles_are_selected_by_default ... ok
+test components::text_input::tests::clearing_empties_the_field_and_keeps_the_focus ... ok
+test view::onboarding::selection::tests::files_the_bundle_ships_off_are_not_selected_by_default ... ok
+test view::onboarding::selection::tests::hidden_files_are_never_selected ... ok
+test view::onboarding::selection::tests::migrated_categories_opt_into_their_bundles_without_losing_defaults ... ok
+test view::onboarding::selection::tests::migrated_category_match_ignores_case ... ok
+test view::onboarding::selection::tests::opt_in_bundles_are_not_selected_by_default ... ok
+test view::onboarding::selection::tests::selection_is_per_cluster ... ok
+test view::onboarding::selection::tests::set_archive_selected_round_trips ... ok
+test view::onboarding::selection::tests::untouched_new_instance_picks_record_nothing_for_default_bundles ... ok
+test view::onboarding::summary::tests::accepting_a_bundle_records_nothing_for_its_defaults ... ok
+test view::onboarding::summary::tests::an_extra_alone_still_keeps_hidden_dependencies ... ok
+test view::onboarding::summary::tests::declining_a_bundle_removes_its_visible_and_hidden_files ... ok
+test view::onboarding::summary::tests::every_version_is_recorded_once ... ok
+test view::onboarding::summary::tests::opting_into_an_extra_writes_enabled ... ok
+test view::onboarding::summary::tests::rejections_are_removed_never_disabled ... ok
+test view::onboarding::summary::tests::per_cluster_choices_are_independent ... ok
+test view::onboarding::tests::every_run_numbers_its_steps_one_after_another ... ok
+test view::onboarding::tests::onboarding_keeps_content_scrollable_in_wide_short_windows ... ok
+test view::chat::thread::tests::emoji_search_matches_names_shortcodes_and_characters ... ok
+test hooks::search_targets::tests::a_page_mounted_behind_a_popup_stays_covered_until_it_closes ... ok
+test components::lobby::panel::tests::a_party_with_no_invites_still_lists_its_members ... ok
+test view::app::settings::appearance_picker::tests::radio_keyboard_focus_roves_and_preserves_activation ... ok
+test view::chat::list::tests::only_the_visible_groups_are_mounted ... ok
+test view::chat::list::tests::only_the_visible_chats_are_mounted ... ok
+test view::chat::list::tests::only_the_visible_friends_are_mounted ... ok
+test components::text_input::tests::auto_grow_stops_at_the_cap_and_follows_the_cursor ... ok
+test view::chat::overlay::tests::the_docked_panel_fills_the_window_at_any_display_scale ... ok
+test i18n::tests::source_keys_match_en_us ... ok
+test transfer::tests::a_total_of_zero_yields_speed_without_an_eta ... ok
+test transfer::tests::samples_taken_too_close_together_do_not_distort_the_average ... ok
+test transfer::tests::eta_falls_as_the_download_completes ... ok
+test monke_tests::monke_pages_render_at_laptop_and_desktop_resolutions ... ok
+
+test result: ok. 410 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.53s
+
+     Running unittests src/main.rs (target/debug/build/oneclient_app/44d0233b7e9803f5/out/oneclient_app-44d0233b7e9803f5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/oneclient_auth/39cc780051b7efaa/out/oneclient_auth-39cc780051b7efaa)
+
+running 12 tests
+test data::privacy_tests::login_session_debug_omits_device_codes_and_browser_state ... ok
+test msa::diagnostic_safety_tests::token_like_response_values_are_absent_from_display_debug_and_error_chains ... ok
+test data::privacy_tests::credentials_and_identity_do_not_appear_in_debug_output ... ok
+test msa::fork_configuration_tests::an_unconfigured_build_fails_before_requesting_device_authorization ... ok
+test msa::diagnostic_safety_tests::an_error_callback_requires_matching_state_and_drops_provider_descriptions ... ok
+test service::tests::refresh_all_skips_signed_out_accounts ... ok
+test service::tests::a_cancel_that_beats_the_flow_is_still_a_cancel ... ok
+test service::tests::a_login_can_only_be_claimed_once ... ok
+test service::tests::a_cancel_frees_the_loopback_port_it_was_holding ... ok
+test service::tests::a_signed_out_account_still_launches_without_touching_the_network ... ok
+test service::tests::a_cancel_reaches_a_flow_that_has_already_claimed_the_login ... ok
+test service::tests::the_startup_check_leaves_live_and_signed_out_accounts_alone ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/offline.rs (target/debug/build/oneclient_auth/e6fe6d89e36f372f/out/offline-e6fe6d89e36f372f)
+
+running 9 tests
+test accounts_saved_before_the_flag_existed_load_as_signed_in ... ok
+test offline_uuid_matches_vanilla_algorithm ... ok
+test offline_accounts_never_need_sign_in ... ok
+test default_account_returns_expired_token_without_refreshing ... ok
+test token_expiring_imminently_counts_as_expired ... ok
+test default_offline_fails_when_last_microsoft_removed ... ok
+test offline_account_allowed_when_microsoft_exists ... ok
+test offline_account_blocked_without_microsoft ... ok
+test signed_out_account_stays_listed_and_default ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/oneclient_cluster/d75cc271f5e7346b/out/oneclient_cluster-d75cc271f5e7346b)
+
+running 30 tests
+test logs::parse::tests::clean_log_lines_stay_borrowed ... ok
+test logs::tests::parses_bracket_levels ... ok
+test manager::tests::a_long_modpack_name_gets_a_short_folder ... ok
+test manager::tests::folders_stay_ascii_whatever_the_name ... ok
+test manager::tests::an_undecodable_cover_falls_back_to_the_original_bytes ... ok
+test manager::tests::legacy_and_unique_cover_names_are_both_cleared ... ok
+test logs::tests::carries_level_forward ... ok
+test manager::tests::an_empty_shared_folder_reports_nothing_to_sync ... ok
+test naming::tests::instance_names ... ok
+test logs::tests::reads_a_log_that_is_not_utf8 ... ok
+test manager::tests::a_cover_that_already_fits_is_stored_untouched ... ok
+test logs::parse::tests::quoted_tokens_are_censored ... ok
+test naming::tests::tags ... ok
+test logs::tests::censors_session_id ... ok
+test screenshots::tests::a_missing_picked_file_is_an_error_not_an_empty_image ... ok
+test profile::tests::os_extra_keeps_the_keys_this_build_has_no_field_for ... ok
+test profile::tests::copy_mod_files_survives_storage_and_inherits ... ok
+test profile::tests::empty_command_override_is_not_refilled_from_global ... ok
+test screenshots::tests::a_file_the_user_picked_outside_the_launcher_folders_still_loads ... ok
+test manager::tests::settings_only_leaves_worlds_behind ... ok
+test logs::parse::tests::redacts_names_in_registration_order_after_secrets ... ok
+test manager::tests::syncing_replaces_read_only_files_already_in_the_cluster ... ok
+test manager::tests::syncing_overwrites_settings_but_never_an_existing_world ... ok
+test logs::mclogs::tests::keep_start_drops_the_end_of_long_logs ... ok
+test logs::mclogs::tests::drops_the_middle_of_long_logs ... ok
+test logs::mclogs::tests::leaves_small_logs_alone ... ok
+test manager::tests::an_oversized_cover_is_shrunk_once_on_assignment ... ok
+test logs::mclogs::tests::clips_a_single_line_that_is_too_long ... ok
+test logs::mclogs::tests::both_modes_respect_the_size_limit ... ok
+test logs::mclogs::tests::keeps_part_of_a_last_line_that_is_too_long ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.32s
+
+     Running unittests src/lib.rs (target/debug/build/oneclient_common/1aa65be95fc4e097/out/oneclient_common-1aa65be95fc4e097)
+
+running 33 tests
+test consent::tests::unparseable_urls_fail_closed ... ok
+test consent::tests::gates_polyfrost_services_and_the_crash_reporter ... ok
+test memory::tests::a_machine_that_reports_nothing_still_gets_a_heap ... ok
+test domain::tests::a_display_name_is_not_a_metadata_path ... ok
+test paths::tests::a_shared_group_name_cannot_leave_the_shared_folder ... ok
+test consent::tests::gates_urls_by_their_host ... ok
+test paths::tests::independent_identity_cannot_resolve_upstream_data ... ok
+test performance::tests::profiles_preserve_desktop_headroom_on_small_and_large_machines ... ok
+test search::tests::a_blank_query_is_empty ... ok
+test paths::tests::the_launcher_sits_one_level_under_the_organization_folder ... ok
+test search::tests::better_kinds_of_match_rank_first ... ok
+test markup::tests::escapes_markup_without_double_escaping ... ok
+test consent::tests::lets_the_exempt_hosts_through ... ok
+test consent::tests::leaves_everything_else_alone ... ok
+test search::tests::short_terms_are_not_fuzzed ... ok
+test search::tests::unrelated_names_do_not_match ... ok
+test paths::tests::a_debug_build_never_shares_a_folder_with_a_release_one ... ok
+test version::tests::format_versions ... ok
+test version::tests::parse_legacy_versions ... ok
+test search::tests::multi_word_queries_match_out_of_order ... ok
+test version::tests::parse_modern_patch_versions ... ok
+test consent::tests::the_exemption_is_the_exact_host_and_nothing_near_it ... ok
+test performance::tests::validation_rejects_zero_all_ram_and_undetected_ram ... ok
+test memory::tests::the_default_heap_ramps_with_total_ram ... ok
+test search::tests::a_typo_in_one_word_does_not_sink_the_query ... ok
+test search::tests::a_tight_subsequence_beats_a_scattered_one ... ok
+test search::tests::best_score_picks_the_strongest_field ... ok
+test version::tests::format_round_trips_through_parse ... ok
+test search::tests::whitespace_never_changes_a_query ... ok
+test version::tests::parse_modern_versions ... ok
+test version::tests::patch_sorts_after_bare_minor ... ok
+test search::tests::common_typos_still_find_the_package ... ok
+test version::tests::reject_garbage_patch_component ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/oneclient_content/638293f0a93762d0/out/oneclient_content-638293f0a93762d0)
+
+running 253 tests
+test bundles::install::tests::a_disable_with_no_override_behind_it_is_an_accident ... ok
+test bundles::install::tests::a_disable_is_kept_while_any_copy_of_the_package_is_switched_off ... ok
+test bundles::install::tests::a_disable_on_a_mod_that_is_switched_off_is_kept ... ok
+test bundles::install::tests::a_disable_on_a_declined_bundle_mod_that_is_not_installed_is_dropped ... ok
+test bundles::install::tests::a_disable_on_a_mod_still_held_from_a_declined_bundle_survives ... ok
+test bundles::install::tests::a_disable_left_on_a_mod_that_is_switched_on_is_stale ... ok
+test bundles::install::tests::a_users_own_disable_is_respected ... ok
+test bundles::install::tests::a_hidden_dependency_can_be_disabled_on_its_own ... ok
+test bundles::install::tests::a_removal_filed_by_declining_a_bundle_is_still_dropped ... ok
+test bundles::install::tests::an_opt_in_override_never_reads_as_a_disable ... ok
+test bundles::install::tests::an_opt_in_is_not_an_objection ... ok
+test bundles::install::tests::enabled_override_round_trips_through_the_db_string ... ok
+test bundles::install::tests::declining_a_bundle_does_not_suppress_its_mods_elsewhere ... ok
+test bundles::install::tests::enabled_override_wins_over_disabled_manifest ... ok
+test bundles::install::tests::find_override_matches_on_bundle_and_package ... ok
+test bundles::install::tests::only_disables_on_held_content_under_the_same_bundle_are_stale ... ok
+test bundles::install::tests::override_none_falls_back_to_manifest_default ... ok
+test bundles::install::tests::overrides_of_a_taken_bundle_are_untouched ... ok
+test bundles::install::tests::removal_outranks_a_disable_filed_elsewhere ... ok
+test bundles::install::tests::suppressing_overrides_win_over_enabled_manifest ... ok
+test bundles::install::tests::suppression_is_found_under_a_bundle_the_package_has_since_left ... ok
+test bundles::install::tests::unknown_override_string_is_ignored ... ok
+test bundles::install::tests::the_planned_bundle_files_follow_choices_and_overrides ... ok
+test bundles::manager::tests::entries_sharing_a_name_get_their_own_archive ... ok
+test bundles::overrides::tests::a_merged_file_keeps_version_as_the_first_key ... ok
+test bundles::overrides::tests::a_single_pack_copy_is_written_unchanged ... ok
+test bundles::overrides::tests::glob_exact_and_wildcards ... ok
+test bundles::overrides::tests::no_parts_returns_the_owner_copy_untouched ... ok
+test bundles::overrides::tests::override_paths_are_normalised_and_unsafe_ones_skipped ... ok
+test bundles::overrides::tests::a_shared_file_stays_until_its_last_owner_leaves ... ok
+test bundles::overrides::tests::an_added_pack_alone_owns_its_file_unchanged ... ok
+test bundles::overrides::tests::entries_the_filter_rejects_are_left_alone ... ok
+test bundles::overrides::tests::a_later_layer_wins_over_an_earlier_one ... ok
+test bundles::overrides::tests::a_file_dropped_from_the_lock_is_deleted_only_when_untouched ... ok
+test bundles::overrides::tests::bootstrap_pre_existing_edit_is_never_overwritten ... ok
+test bundles::overrides::tests::fresh_install_writes_all ... ok
+test bundles::overrides::tests::always_update_overwrites_user_edit ... ok
+test bundles::overrides::tests::an_owner_write_keeps_a_pack_owned_file ... ok
+test bundles::overrides::tests::rerun_same_version_is_noop ... ok
+test bundles::overrides::tests::scenario_bom_pack_alone_is_untouched ... ok
+test bundles::overrides::tests::removed_file_deleted_only_when_unmodified ... ok
+test bundles::overrides::tests::an_added_pack_merges_into_an_owner_file ... ok
+test bundles::overrides::tests::a_pack_update_keeps_a_config_another_pack_also_ships ... ok
+test bundles::overrides::tests::a_leftover_part_switches_back_to_owning_the_file ... ok
+test bundles::overrides::tests::two_packs_without_a_base_still_put_version_first ... ok
+test bundles::overrides::tests::scenario_crlf_pack_alone_is_untouched ... ok
+test bundles::overrides::tests::scenario_real_oneclient_pack_alone_is_untouched ... ok
+test bundles::overrides::tests::scenario_bundle_then_pack ... ok
+test bundles::overrides::tests::scenario_bom_on_both_sides_still_merges ... ok
+test bundles::overrides::tests::unsafe_override_paths_are_dropped ... ok
+test bundles::overrides::tests::scenario_broken_inputs_never_produce_a_broken_merge ... ok
+test bundles::overrides::tests::scenario_pack_then_bundle ... ok
+test bundles::overrides::tests::scenario_bundle_drops_the_file_while_a_pack_needs_it ... ok
+test bundles::overrides::tests::user_edit_with_bundle_unchanged_is_kept_silently ... ok
+test bundles::overrides::tests::untouched_file_updates ... ok
+test modpacks::checker::tests::a_config_that_is_not_a_list_is_ignored ... ok
+test modpacks::checker::tests::a_checker_mod_the_pack_already_has_is_not_added_twice ... ok
+test modpacks::checker::tests::file_ids_come_from_curseforge_download_links ... ok
+test modpacks::curseforge::tests::a_downloadable_mod_becomes_a_managed_file ... ok
+test modpacks::checker::tests::the_checker_list_becomes_required_file_requests ... ok
+test modpacks::curseforge::tests::a_missing_file_is_reported_by_project_name ... ok
+test modpacks::curseforge::tests::a_file_without_a_download_url_is_blocked ... ok
+test modpacks::curseforge::tests::a_missing_file_without_a_project_uses_its_label ... ok
+test modpacks::curseforge::tests::a_requested_destination_beats_the_project_category ... ok
+test modpacks::curseforge::tests::only_minecraft_modpack_manifests_are_recognised ... ok
+test modpacks::curseforge::tests::the_header_is_read_without_resolving_any_file ... ok
+test modpacks::curseforge::tests::the_primary_loader_is_split_into_name_and_version ... ok
+test modpacks::duplicates::tests::a_copy_that_cannot_be_switched_off_is_the_one_kept ... ok
+test modpacks::duplicates::tests::a_tie_keeps_the_copy_already_there ... ok
+test modpacks::duplicates::tests::missing_versions_fall_back_to_the_publish_date ... ok
+test modpacks::duplicates::tests::nothing_to_compare_changes_nothing ... ok
+test modpacks::duplicates::tests::the_newest_version_is_kept ... ok
+test modpacks::mrpack::tests::a_pack_without_a_loader_is_vanilla ... ok
+test bundles::overrides::tests::user_edit_and_bundle_changed_is_conflict_kept ... ok
+test bundles::overrides::tests::scenario_user_edit_then_bundle_sync ... ok
+test bundles::overrides::tests::scenario_pack_update_changes_and_then_drops_its_file ... ok
+test modpacks::mrpack::tests::a_pack_without_a_minecraft_version_is_rejected ... ok
+test modpacks::mrpack::tests::neoforge_and_quilt_keys_are_recognised ... ok
+test bundles::overrides::tests::scenario_bundle_and_two_packs_then_both_removed ... ok
+test modpacks::screen::tests::every_kind_of_mod_is_screened_once ... ok
+test modpacks::mrpack::tests::a_plain_mrpack_parses_into_tracked_and_loose_files ... ok
+test modpacks::share::tests::dependencies_name_the_loader_the_way_modrinth_does ... ok
+test modpacks::share::tests::a_minimal_share_file_fills_in_defaults ... ok
+test modpacks::settings::tests::config_and_oneconfig_files_count_as_settings ... ok
+test modpacks::settings::tests::content_caches_and_private_files_are_left_out ... ok
+test modpacks::install::tests::downloads_are_matched_by_hash_not_by_name ... ok
+test bundles::overrides::tests::scenario_two_packs_without_a_bundle ... ok
+test modpacks::share::tests::exported_index_parses_back_as_a_modpack ... ok
+test modpacks::share::tests::only_known_icon_entries_are_read ... ok
+test modpacks::share::tests::only_https_links_to_known_hosts_are_trusted ... ok
+test modpacks::share::tests::modrinth_links_are_spelled_the_way_the_cdn_spells_them ... ok
+test modpacks::share::tests::the_share_file_round_trips_through_json ... ok
+test modpacks::tests::content_paths_that_could_leave_their_folder_are_not_tracked ... ok
+test modpacks::tests::imported_packs_get_their_own_bundle_name ... ok
+test modpacks::tests::only_top_level_content_files_are_tracked ... ok
+test modpacks::tests::traversal_and_absolute_paths_are_rejected ... ok
+test modpacks::unlisted::tests::jars_are_recognised_even_when_disabled ... ok
+test modpacks::unlisted::tests::mods_are_only_called_unlisted_when_every_site_answered ... ok
+test modpacks::update::tests::a_beta_is_offered_when_no_release_is_newer ... ok
+test modpacks::unlisted::tests::curseforge_hosts_are_recognised ... ok
+test modpacks::unlisted::tests::every_mod_not_from_curseforge_is_checked ... ok
+test modpacks::update::tests::the_newest_release_wins_over_a_newer_beta ... ok
+test packages::activity::tests::a_copy_that_is_already_off_is_not_counted_as_a_conflict ... ok
+test packages::activity::tests::a_dated_copy_beats_an_undated_one ... ok
+test packages::activity::tests::a_project_with_no_live_copy_at_all_is_left_alone ... ok
+test packages::activity::tests::content_with_no_project_is_left_alone ... ok
+test packages::activity::tests::only_projects_with_several_copies_are_reconciled ... ok
+test packages::activity::tests::the_newest_publication_wins ... ok
+test packages::activity::tests::an_undated_group_still_picks_one ... ok
+test packages::activity::tests::the_user_disabling_the_newest_copy_is_left_standing ... ok
+test packages::activity::tests::the_newest_live_copy_survives_and_the_rest_go_quiet ... ok
+test packages::bad_modpacks::tests::explanation_must_be_in_its_own_folder ... ok
+test packages::bad_modpacks::tests::hash_and_project_id_match ... ok
+test packages::bad_modpacks::tests::malformed_entries_are_skipped ... ok
+test packages::bad_modpacks::tests::parses_full_entry ... ok
+test packages::bad_modpacks::tests::name_and_author_only_for_entries_without_ids ... ok
+test modpacks::update::tests::nothing_newer_means_no_update ... ok
+test packages::bad_mods::tests::curseforge_id_accepts_a_number ... ok
+test packages::bad_mods::tests::explanation_must_be_an_md_file_in_the_folder ... ok
+test packages::bad_mods::tests::blank_values_count_as_missing ... ok
+test packages::bad_mods::tests::every_field_is_optional ... ok
+test packages::bad_mods::tests::modrinth_ids_reject_url_breaking_characters ... ok
+test packages::bad_mods::tests::find_ignores_case_and_whitespace ... ok
+test packages::bad_mods::tests::malformed_entries_are_skipped_not_fatal ... ok
+test packages::bad_mods::tests::improvements_parse_into_the_same_entries ... ok
+test packages::bad_mods::tests::name_without_author_never_matches ... ok
+test packages::bad_mods::tests::name_and_author_must_both_match ... ok
+test packages::bad_mods::tests::name_and_author_ignored_when_hash_or_project_id_present ... ok
+test packages::bad_mods::tests::null_list_is_empty ... ok
+test packages::bad_mods::tests::parses_explanation_path ... ok
+test bundles::overrides::tests::scenario_two_bundles_then_the_real_pack ... ok
+test packages::bad_mods::tests::project_id_matches_only_its_provider ... ok
+test packages::bad_mods::tests::parses_full_entry ... ok
+test packages::dependencies::tests::a_version_is_offered_only_for_the_game_version_it_names ... ok
+test modpacks::settings::tests::a_scan_keeps_settings_and_respects_the_size_limit ... ok
+test packages::dependencies::tests::a_prerelease_sorts_below_its_release ... ok
+test packages::dependencies::tests::an_unreadable_version_never_satisfies_a_range ... ok
+test packages::dependencies::tests::drops_versions_the_store_would_reject ... ok
+test packages::dependencies::tests::keeps_loaderless_content_for_a_modded_cluster ... ok
+test packages::dependencies::tests::falls_back_to_a_prerelease_when_no_release_fits ... ok
+test packages::dependencies::tests::no_compatible_version_resolves_to_nothing ... ok
+test packages::dependencies::tests::prefers_the_newest_release_over_a_newer_prerelease ... ok
+test packages::dependencies::tests::search_hits_are_compared_without_punctuation_or_case ... ok
+test packages::dependencies::tests::skips_a_version_that_cannot_be_downloaded ... ok
+test packages::dependents::tests::a_cycle_terminates ... ok
+test packages::dependencies::tests::versions_are_checked_against_the_wanted_range ... ok
+test packages::dependents::tests::a_required_dependency_takes_its_dependents_with_it ... ok
+test packages::dependents::tests::a_package_reached_by_two_paths_is_listed_once ... ok
+test packages::dependencies::tests::release_numbers_are_read_past_minecraft_and_loader_tags ... ok
+test packages::dependents::tests::a_version_pinned_dependency_still_matches ... ok
+test packages::dependents::tests::a_package_needed_both_ways_is_only_disabled ... ok
+test packages::dependents::tests::an_optional_dependent_is_reported_but_not_followed ... ok
+test packages::dependents::tests::an_external_dependent_retains_its_whole_required_chain ... ok
+test packages::dependents::tests::the_closure_is_transitive ... ok
+test packages::dependents::tests::several_roots_are_never_each_others_dependents ... ok
+test packages::dependents::tests::incompatible_and_embedded_relations_are_ignored ... ok
+test packages::dependents::tests::undo_can_remove_a_group_with_internal_dependencies_and_cycles ... ok
+test packages::fabric_version::tests::versions_order_as_fabric_loader_orders_them ... ok
+test packages::local_manifest::tests::a_second_manifest_only_fills_gaps ... ok
+test packages::local_manifest::tests::fabric_dependencies_list_depends_keys ... ok
+test packages::local_manifest::tests::every_loader_names_its_mod_id ... ok
+test packages::local_manifest::tests::fabric_survives_an_author_shaped_oddly ... ok
+test packages::local_manifest::tests::fabric_reads_every_field ... ok
+test packages::local_manifest::tests::forge_reads_mandatory_and_typed_dependencies ... ok
+test packages::local_manifest::tests::forge_falls_back_to_credits_and_a_root_logo ... ok
+test packages::local_manifest::tests::fabric_icon_map_takes_the_largest ... ok
+test modpacks::share::tests::links_modrinth_does_not_allow_go_in_the_oneclient_file ... ok
+test packages::local_manifest::tests::garbage_is_not_a_manifest ... ok
+test packages::local_manifest::tests::legacy_forge_strips_version_from_required_mods ... ok
+test packages::local_manifest::tests::legacy_forge_reads_both_shapes ... ok
+test packages::local_manifest::tests::forge_reads_the_first_mod_entry ... ok
+test packages::local_manifest::tests::long_descriptions_are_cut_on_a_char_boundary ... ok
+test packages::local_manifest::tests::quilt_reads_contributor_names ... ok
+test packages::local_manifest::tests::quilt_keeps_the_mod_id_without_metadata ... ok
+test packages::local_manifest::tests::quilt_grouped_ids_and_alternatives_are_not_literal_id_proof ... ok
+test packages::local_manifest::tests::traversing_icon_paths_are_refused ... ok
+test packages::local_manifest::tests::quilt_skips_optional_dependencies ... ok
+test packages::local_manifest::tests::reads_mod_id_and_version_but_not_placeholders ... ok
+test packages::markdown::tests::does_not_mistake_other_tags_for_breaks ... ok
+test packages::markdown::tests::ignores_iframes_that_are_not_web_pages ... ok
+test packages::markdown::tests::a_dangerous_iframe_is_dropped_not_converted ... ok
+test packages::markdown::tests::an_inline_iframe_keeps_its_surrounding_text ... ok
+test packages::markdown::tests::converts_a_centered_header_block ... ok
+test packages::markdown::tests::keeps_a_break_flat_inside_a_table ... ok
+test packages::markdown::tests::breaks_lines_on_inline_br ... ok
+test packages::markdown::tests::converts_a_details_block ... ok
+test packages::markdown::tests::leaves_an_iframe_inside_a_code_fence_alone ... ok
+test packages::markdown::tests::keeps_the_wwaypoints_youtube_embed_as_a_link_after_its_heading ... ok
+test packages::markdown::tests::leaves_html_inside_fenced_code_alone ... ok
+test packages::markdown::tests::leaves_plain_markdown_untouched ... ok
+test packages::provider::curseforge::tests::a_fingerprint_match_needs_the_sha1_to_agree ... ok
+test packages::provider::curseforge::tests::a_distribution_blocked_file_still_parses ... ok
+test packages::provider::curseforge::tests::loaders_come_out_in_the_same_order_whatever_the_response_order ... ok
+test packages::release_migration::tests::a_mod_for_an_older_game_version_is_not_offered ... ok
+test packages::release_migration::tests::a_mod_for_another_loader_is_not_offered ... ok
+test packages::provider::modrinth::tests::version_carries_its_dependencies ... ok
+test packages::provider::curseforge::tests::file_carries_its_dependencies ... ok
+test packages::markdown::tests::unwraps_a_div_of_headings_and_links ... ok
+test packages::markdown::tests::reads_an_iframes_source_and_title ... ok
+test packages::release_migration::tests::packages_keep_a_stable_order_however_the_checks_finish ... ok
+test packages::provider::curseforge::tests::loader_names_in_game_versions_become_loaders ... ok
+test packages::local_manifest::tests::a_fabric_jar_outside_standard_prefixes_is_unverified ... ok
+test packages::release_migration::tests::a_version_without_files_is_not_offered ... ok
+test packages::release_migration::tests::pinned_versions_and_projects_cache_separately ... ok
+test packages::release_migration::tests::resource_packs_ignore_the_cluster_loader ... ok
+test packages::store::link::tests::a_mod_is_never_added_to_a_running_game ... ok
+test packages::store::gc::tests::fresh_files_are_spared ... ok
+test packages::store::gc::tests::walk_finds_files_at_every_depth ... ok
+test packages::store::link::tests::a_stale_staging_file_is_swept ... ok
+test packages::store::link::tests::remove_entry_is_fine_with_nothing_there ... ok
+test packages::store::gc::tests::empty_parents_go_but_the_root_stays ... ok
+test packages::store::gc::tests::a_sibling_stops_the_prune ... ok
+test packages::store::link::tests::a_stale_staging_file_is_cleared ... ok
+test packages::store::link::tests::remove_entry_clears_a_dangling_link ... ok
+test packages::store::manifest::tests::ownership_is_scoped_to_the_cluster_that_wrote_it ... ok
+test packages::store::link::tests::copy_mode_replaces_a_link_with_an_independent_copy ... ok
+test packages::store::link::tests::failed_copy_preserves_destination_and_clears_staging ... ok
+test packages::store::tests::mod_still_rejects_incompatible_loader ... ok
+test packages::store::tests::resource_pack_still_rejects_incompatible_mc_version ... ok
+test packages::store::undo::tests::local_manifests_allow_undo_of_an_unrelated_known_mod ... ok
+test packages::store::tests::resource_pack_installs_into_modded_cluster ... ok
+test packages::store::link::tests::replacing_a_pack_leaves_only_the_pack ... ok
+test packages::types::tests::curseforge_version_page_hangs_off_the_project_page ... ok
+test packages::types::tests::modrinth_version_page_needs_only_ids ... ok
+test packages::updates::tests::a_full_check_leaves_disabled_packages_unchecked ... ok
+test packages::updates::tests::a_newer_pick_is_an_upgrade ... ok
+test packages::updates::tests::a_pick_older_than_the_installed_build_is_not_an_upgrade ... ok
+test packages::store::manifest::tests::garbage_manifest_reads_as_absent ... ok
+test packages::updates::tests::a_pick_published_at_the_same_moment_is_not_an_upgrade ... ok
+test packages::store::manifest::tests::the_two_manifests_do_not_collide ... ok
+test packages::updates::tests::a_remote_package_with_no_recorded_version_is_not_a_candidate ... ok
+test packages::updates::tests::a_requested_modpack_package_is_managed_not_unchecked ... ok
+test packages::store::manifest::tests::round_trips_through_the_game_dir ... ok
+test packages::updates::tests::an_unknown_installed_date_still_offers_the_update ... ok
+test packages::updates::tests::a_requested_package_that_cannot_be_checked_is_reported ... ok
+test packages::store::undo::tests::a_renamed_copy_blocks_staging_unless_owned_by_the_other_session ... ok
+test packages::updates::tests::bundle_provided_packages_are_never_candidates ... ok
+test packages::store::undo::tests::staging_hides_the_package_and_rollback_restores_the_original ... ok
+test packages::updates::tests::candidates_carry_the_installed_publish_date ... ok
+test packages::updates::tests::browser_installed_remote_packages_are_candidates ... ok
+test packages::updates::tests::local_imports_are_not_candidates ... ok
+test packages::updates::tests::pending_hides_versions_the_user_declined ... ok
+test packages::updates::tests::an_unparseable_publish_date_leaves_the_candidate_undated ... ok
+test packages::store::undo::tests::recovery_restores_linked_leftovers_and_drops_committed_ones ... ok
+test packages::store::undo::tests::undo_rejects_an_untracked_nested_jar_but_accepts_known_content ... ok
+test bundles::updates::tests::a_failed_download_can_be_tried_again ... ok
+test bundles::install::tests::a_damaged_cached_copy_resolves_to_a_downloadable_version ... ok
+test bundles::updates::tests::a_download_leaves_finishing_its_progress_to_the_caller ... ok
+test bundles::updates::tests::each_distinct_file_gets_its_own_download ... ok
+test bundles::updates::tests::no_download_starts_once_the_deadline_has_passed ... ok
+test bundles::updates::tests::a_session_joining_a_running_download_sees_its_progress ... ok
+test bundles::manager::tests::a_catalog_read_waits_out_a_publish ... ok
+test bundles::overrides::tests::a_large_override_is_not_skipped ... ok
+
+test result: ok. 253 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+
+     Running tests/file_identity.rs (target/debug/build/oneclient_content/1e25b38a647925da/out/file_identity-1e25b38a647925da)
+
+running 2 tests
+test curseforge_fingerprint_differs_for_content ... ok
+test curseforge_fingerprint_ignores_padding_whitespace ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/oneclient_core/54f57841f54e9211/out/oneclient_core-54f57841f54e9211)
+
+running 400 tests
+test bisect::meta::tests::descriptors_yield_class_names ... ok
+test bisect::meta::tests::an_unfilled_jar_version_stays_unknown ... ok
+test bisect::meta::tests::fabric_manifest_keeps_version_ranges ... ok
+test bisect::imcs::tests::removing_candidates_prunes_the_stack ... ok
+test bisect::imcs::tests::an_unclear_last_suspect_halts_instead_of_finishing ... ok
+test bisect::imcs::tests::estimate_counts_log2_launches ... ok
+test bisect::imcs::tests::removing_a_cleared_mod_drops_it_from_the_next_test ... ok
+test bisect::imcs::tests::a_secondary_crash_is_worked_around ... ok
+test bisect::imcs::tests::an_unclear_check_asks_again_instead_of_blaming_another_mod ... ok
+test bisect::resolve::tests::a_bundled_library_with_a_missing_dependency_makes_its_mod_unresolvable ... ok
+test bisect::imcs::tests::no_problem_means_an_empty_result ... ok
+test bisect::resolve::tests::a_guessed_link_to_a_mod_that_is_off_keeps_the_mod_on ... ok
+test bisect::resolve::tests::ignoring_a_bundled_library_dependency_clears_it ... ok
+test bisect::tests::a_listed_dependency_links_to_the_mod_with_that_project ... ok
+test bisect::resolve::tests::a_provider_with_an_unknown_version_meets_a_range ... ok
+test bisect::imcs::tests::finds_a_triple ... ok
+test bisect::meta::tests::class_files_yield_their_name_and_references ... ok
+test bisect::resolve::tests::an_override_key_with_an_accent_does_not_crash ... ok
+test bisect::resolve::tests::resolution_pulls_in_the_newest_matching_provider ... ok
+test bisect::resolve::tests::a_mod_without_its_dependency_is_unresolvable ... ok
+test bisect::resolve::tests::overrides_replace_add_and_remove ... ok
+test bisect::resolve::tests::a_bundled_library_does_not_pull_in_another_mod ... ok
+test bisect::meta::tests::legacy_forge_reads_required_mods ... ok
+test bisect::tests::mods_waiting_to_join_are_searched_when_nothing_was_found ... ok
+test bisect::meta::tests::forge_manifest_maps_dependency_types ... ok
+test bisect::tests::reconcile_keeps_found_mods_out_and_queues_returning_ones ... ok
+test bisect::tests::undo_stops_at_the_start_of_a_round ... ok
+test bisect::imcs::tests::finds_every_single_culprit ... ok
+test bisect::version::tests::maven_ranges_become_predicates ... ok
+test clusters::migrate::tests::does_not_match_adjacent_minor ... ok
+test clusters::migrate::tests::exact_version_with_no_suffix_is_not_retargeted ... ok
+test bisect::version::tests::predicates_follow_fabric_rules ... ok
+test clusters::migrate::tests::leaves_custom_names_alone ... ok
+test bisect::tests::always_on_survives_a_dependency_being_kept_off_for_a_while ... ok
+test clusters::migrate::tests::loader_rules_leave_custom_names_alone ... ok
+test clusters::migrate::tests::loader_rules_retarget_generated_names ... ok
+test clusters::migrate::tests::loader_rules_with_the_same_display_name_do_not_rename ... ok
+test clusters::migrate::tests::only_fabric_to_quilt_keeps_mods ... ok
+test clusters::migrate::tests::retargets_deduplicated_folder ... ok
+test clusters::migrate::tests::retargets_generated_folder ... ok
+test clusters::migrate::tests::row_claims_new_folder_only_when_the_directory_moved ... ok
+test clusters::migrate::tests::row_keeps_its_folder_when_the_rename_was_skipped ... ok
+test clusters::migrate::tests::version_rules_keep_the_old_retargeting ... ok
+test clusters::modpack::tests::a_pack_without_a_loader_makes_a_vanilla_instance ... ok
+test clusters::modpack::tests::a_second_copy_of_a_pack_gets_a_numbered_name ... ok
+test clusters::modpack::tests::the_project_summary_only_fills_an_empty_description ... ok
+test clusters::modpack::tests::pack_names_are_cut_down_to_a_valid_instance_name ... ok
+test clusters::modpack_import::tests::a_file_pack_already_added_can_be_kept_as_a_second_copy ... ok
+test clusters::modpack_import::tests::a_provider_pack_already_added_is_updated_in_place ... ok
+test clusters::modpack_import::tests::the_imported_list_tolerates_missing_optional_fields ... ok
+test clusters::release_migration::tests::a_bare_minor_orders_below_its_patches ... ok
+test clusters::modpack_import::tests::a_same_name_pack_is_replaced_or_kept_alongside ... ok
+test clusters::release_migration::tests::a_same_version_source_comes_before_older_ones ... ok
+test clusters::release_migration::tests::a_version_that_existing_clusters_move_to_is_not_a_new_release ... ok
+test clusters::release_migration::tests::a_loader_switch_destination_uses_the_target_loader ... ok
+test clusters::modpack_import::tests::the_loader_is_only_raised_on_a_pinned_older_loader ... ok
+test clusters::release_migration::tests::downgrades_prefer_the_newest_cluster ... ok
+test clusters::release_migration::tests::fabric_sources_can_fill_an_ornithe_cluster_manually ... ok
+test clusters::release_migration::tests::manual_migration_lists_user_created_sources ... ok
+test clusters::release_migration::tests::upgrades_prefer_the_newest_older_cluster ... ok
+test clusters::release_migration::tests::newer_minor_orders_above_older_minor ... ok
+test clusters::release_migration::tests::migration_targets_follow_loader_direction ... ok
+test disable_warnings::tests::message_paths_are_confined_to_the_warnings_dir ... ok
+test disable_warnings::tests::empty_manifest_means_no_warnings ... ok
+test clusters::modpack_import::tests::only_copies_no_other_pack_turned_off_are_restored ... ok
+test disable_warnings::tests::unfetched_message_means_no_warning ... ok
+test disable_warnings::tests::only_listed_mods_get_a_warning ... ok
+test error::tests::a_not_found_nested_several_layers_deep_is_still_found ... ok
+test error::tests::dismissing_a_dialog_is_a_cancellation_not_a_failure ... ok
+test error::tests::failures_a_repair_could_not_fix_are_left_alone ... ok
+test error::tests::a_missing_asset_directory_asks_for_a_repair ... ok
+test error::tests::real_java_failures_are_not_cancellations ... ok
+test game::analytics::tests::a_gap_ends_the_run_but_keeps_the_record ... ok
+test game::analytics::tests::a_streak_survives_an_empty_today_but_not_an_empty_yesterday ... ok
+test game::analytics::tests::aggregate_servers_sums_time_and_counts_joins ... ok
+test game::analytics::tests::ip_addresses_are_flagged_domains_are_not ... ok
+test game::analytics::tests::a_session_with_no_recovered_end_still_counts_towards_the_streak ... ok
+test game::analytics::tests::empty_has_no_personas ... ok
+test game::analytics::tests::an_overnight_session_is_split_across_both_days ... ok
+test game::analytics::tests::an_overnight_session_still_reads_as_a_night_owl ... ok
+test game::analytics::tests::gamer_needs_five_hour_average ... ok
+test game::analytics::tests::a_multi_day_session_books_a_full_day_per_day ... ok
+test game::analytics::tests::skips_open_and_negative_spans ... ok
+test game::crashdata::tests::a_contains_not_cause_narrows_a_rule ... ok
+test game::crashdata::tests::an_ordinary_log_is_left_alone ... ok
+test game::crashdata::tests::an_unknown_match_method_falls_back_to_contains ... ok
+test game::crashdata::tests::an_ordinary_session_matches_nothing ... ok
+test game::crashdata::tests::causes_may_sit_on_different_lines ... ok
+test game::crashdata::tests::only_address_rows_are_treated_as_modules ... ok
+test game::analytics::tests::weekday_totals_follow_the_hours_played_not_the_start ... ok
+test game::analytics::tests::loyalty_needs_somewhere_else_to_have_been ... ok
+test game::crashdata::tests::every_cause_has_to_match ... ok
+test game::crashdata::tests::solutions_outrank_recommendations_and_info_never_shows ... ok
+test game::crashdata::tests::recommendations_alone_are_not_worth_a_dialog ... ok
+test game::crashdata::tests::a_broken_regex_does_not_match_everything ... ok
+test game::crashdata::tests::the_module_list_is_out_of_scope_for_matching ... ok
+test game::diagnosis::tests::a_blameless_suspected_mods_line_names_nobody ... ok
+test game::crashdata::tests::a_disconnect_rule_never_matches_a_crash ... ok
+test game::diagnosis::tests::a_frame_named_after_an_earlier_cause_does_not_overwrite_it ... ok
+test game::diagnosis::tests::a_healthy_launch_with_warnings_leaves_no_cause_behind ... ok
+test game::diagnosis::tests::a_clean_session_diagnoses_nothing ... ok
+test game::diagnosis::tests::a_load_failure_is_fatal_but_a_linkage_error_is_not ... ok
+test game::diagnosis::tests::a_crash_report_is_noticed_even_with_no_recognised_cause ... ok
+test game::diagnosis::tests::a_fabric_recommendation_warning_is_not_a_crash ... ok
+test game::diagnosis::tests::a_missing_class_has_no_known_requester ... ok
+test game::diagnosis::tests::a_loader_error_without_details_keeps_the_earlier_cause ... ok
+test game::diagnosis::tests::a_named_problem_outranks_an_earlier_cause ... ok
+test game::diagnosis::tests::a_mod_name_with_brackets_still_finds_the_id ... ok
+test game::diagnosis::tests::a_mod_built_for_another_version_is_recognised ... ok
+test game::diagnosis::tests::a_native_crash_is_recognised ... ok
+test game::diagnosis::tests::a_mod_problem_sends_the_user_to_the_mods_list ... ok
+test game::diagnosis::tests::a_native_crash_gets_a_title_that_names_the_library ... ok
+test game::diagnosis::tests::a_nested_zip_exception_is_recognised ... ok
+test game::diagnosis::tests::a_session_with_no_crash_reporter_names_no_suspects ... ok
+test game::diagnosis::tests::a_slow_shutdown_offers_no_repair ... ok
+test game::diagnosis::tests::an_ordinary_line_names_no_suspects ... ok
+test game::analytics::tests::no_more_personas_than_fit ... ok
+test game::diagnosis::tests::a_zip_exception_is_recognised ... ok
+test game::diagnosis::tests::an_incompatible_pair_reaches_the_dialog_through_the_watch ... ok
+test game::diagnosis::tests::a_version_range_is_not_read_as_a_mod ... ok
+test game::crashdata::tests::the_bundled_snapshot_parses ... ok
+test game::diagnosis::tests::a_warning_does_not_steal_a_later_real_cause ... ok
+test game::diagnosis::tests::an_unrecognised_crash_still_yields_the_tail ... ok
+test game::diagnosis::tests::a_windows_path_is_reduced_to_its_file_name ... ok
+test clusters::release_migration::tests::copy_missing_keeps_existing_and_bundled_files ... ok
+test game::diagnosis::tests::damage_outranks_a_slow_shutdown ... ok
+test game::diagnosis::tests::current_fabric_errors_reach_the_dialog_through_the_watch ... ok
+test game::diagnosis::tests::a_large_pack_is_counted_in_full ... ok
+test game::diagnosis::tests::damaged_class_bytes_inside_an_intact_jar_are_recognised ... ok
+test game::diagnosis::tests::fabric_optional_dependencies_are_not_missing ... ok
+test game::diagnosis::tests::forge_189_logs_the_missing_mods_in_its_own_words ... ok
+test game::diagnosis::tests::forge_reports_only_the_missing_ones ... ok
+test game::diagnosis::tests::only_mod_load_failures_carry_mod_rows ... ok
+test game::diagnosis::tests::fabric_names_the_mod_and_the_missing_dependency ... ok
+test game::diagnosis::tests::legacy_forge_lists_every_missing_mod ... ok
+test game::diagnosis::tests::ordinary_game_output_is_not_a_crash ... ok
+test game::diagnosis::tests::running_out_of_memory_leaves_the_game_broken ... ok
+test game::diagnosis::tests::ordinary_lines_name_no_missing_dependency ... ok
+test game::diagnosis::tests::running_out_of_memory_outranks_an_earlier_warning ... ok
+test game::diagnosis::tests::taking_a_diagnosis_consumes_it ... ok
+test game::diagnosis::tests::the_cause_in_the_crash_report_outranks_an_earlier_warning ... ok
+test game::diagnosis::tests::the_document_carries_every_line_for_multi_cause_rules ... ok
+test game::diagnosis::tests::loader_messages_are_sure_and_class_errors_are_not ... ok
+test game::diagnosis::tests::the_jar_is_named_when_the_message_carries_one ... ok
+test game::diagnosis::tests::the_other_built_in_causes_are_recognised ... ok
+test game::diagnosis::tests::the_excerpt_starts_at_the_cause_and_carries_the_stack ... ok
+test game::diagnosis::tests::the_problematic_frame_is_read_off_a_native_dump ... ok
+test game::diagnosis::tests::the_shutdown_watchdog_is_recognised ... ok
+test game::diagnosis::tests::the_suspected_mods_line_is_split_into_names ... ok
+test game::diagnosis::tests::the_vanilla_entry_is_dropped_but_the_mods_beside_it_are_kept ... ok
+test game::diagnosis::tests::the_watch_collects_missing_dependencies_alongside_a_diagnosis ... ok
+test game::diagnosis::tests::the_watch_keeps_the_first_cause_not_the_last ... ok
+test game::diagnosis::tests::the_watch_gathers_problems_listed_after_the_header ... ok
+test game::diagnosis::tests::the_stack_under_a_missing_class_names_the_mods_in_it ... ok
+test game::diagnosis::tests::the_watch_keeps_the_suspects_named_after_the_cause ... ok
+test game::diagnosis::tests::the_watch_names_the_library_that_died ... ok
+test game::fabric::tests::a_user_set_property_takes_the_whole_layout_with_it ... ok
+test game::diagnosis::tests::without_details_the_generic_message_stays ... ok
+test game::fabric::tests::build_metadata_is_ignored ... ok
+test game::fabric::tests::only_fabric_and_only_new_enough ... ok
+test game::fabric::tests::versions_compare_by_component_not_by_string ... ok
+test game::game_options::tests::boolean_options_skip_mixed_keys ... ok
+test bisect::imcs::tests::finds_a_pair_that_only_breaks_together ... ok
+test game::game_options::tests::changed_options_drops_untouched_values ... ok
+test game::gpu::linux::tests::a_missing_pci_tree_is_not_an_error ... ok
+test game::game_options::tests::edits_only_changed_lines ... ok
+test game::gpu::linux::tests::offload_env_names_the_chosen_card ... ok
+test game::launch::jvm_arg_tests::the_extra_argument_lands_after_the_profile ... ok
+test game::gpu::linux::tests::an_unknown_module_name_is_not_fatal ... ok
+test game::fabric::tests::a_changed_intermediary_drops_the_remapped_game_jar ... ok
+test game::launch::tests::a_clean_exit_with_nothing_wrong_is_not_a_crash ... ok
+test game::heal::tests::bulk_names_match_whole_words_only ... ok
+test game::launch::tests::a_clean_exit_after_running_out_of_memory_is_a_crash ... ok
+test game::launch::tests::stopping_a_game_that_ran_out_of_memory_is_a_crash ... ok
+test game::launch::tests::a_failing_exit_code_is_always_a_crash ... ok
+test game::launch::tests::a_load_failure_counts_on_a_clean_exit_however_long_loading_took ... ok
+test game::launch::tests::an_unobserved_exit_counts_when_the_game_wrote_a_crash_report ... ok
+test game::gpu::linux::tests::lists_the_cards_that_can_render_out_of_a_sysfs_tree ... ok
+test game::log_replay::tests::clock_keeps_same_day_while_moving_forward ... ok
+test game::log_replay::tests::ignores_untimestamped_lines ... ok
+test game::log_replay::tests::clock_tolerates_out_of_order_threads ... ok
+test game::log_replay::tests::parses_plain_and_fractional_times ... ok
+test game::log_replay::tests::clock_rolls_over_midnight ... ok
+test game::log_replay::tests::parses_dated_stamp ... ok
+test game::log_replay::tests::consecutive_joins_close_previous_span ... ok
+test game::folder_packs::tests::shader_folders_list_and_managed_names_stay_in_their_root ... ok
+test game::log_replay::tests::crash_without_stop_marker_reports_last_activity ... ok
+test game::log_replay::tests::span_left_open_when_log_just_stops ... ok
+test game::log_replay::tests::empty_log_yields_nothing ... ok
+test game::log_replay::tests::replays_server_span_closed_by_quit ... ok
+test game::mod_problems::tests::a_dependency_named_without_an_id_is_matched_by_name ... ok
+test game::mod_problems::tests::a_disabled_dependency_offers_an_enable ... ok
+test game::mod_problems::tests::a_long_list_is_cut_short_in_the_body ... ok
+test game::mod_problems::tests::a_mod_inside_an_enabled_jar_is_not_offered_for_install ... ok
+test game::mod_problems::tests::a_missing_mod_inside_a_disabled_jar_offers_to_enable_that_jar ... ok
+test game::mod_problems::tests::a_mod_made_for_another_minecraft_is_told_apart_from_a_missing_mod ... ok
+test game::mod_problems::tests::a_mod_that_is_not_installed_keeps_no_hash ... ok
+test game::mod_problems::tests::a_mod_that_is_not_installed_offers_an_install ... ok
+test game::mod_problems::tests::a_single_missing_dependency_is_named_in_the_title ... ok
+test game::mod_problems::tests::an_incompatible_pair_is_named_in_the_title ... ok
+test game::mod_problems::tests::a_wrong_version_is_described_with_what_is_installed ... ok
+test game::mod_problems::tests::a_rejected_build_for_another_minecraft_is_dropped_next_to_a_real_problem ... ok
+test game::mod_problems::tests::fabric_names_a_missing_dependency ... ok
+test game::mod_problems::tests::a_mod_made_for_another_minecraft_is_still_shown_on_its_own ... ok
+test game::mod_problems::tests::an_enabled_dependency_offers_nothing ... ok
+test game::mod_problems::tests::fabric_api_parts_are_folded_into_fabric_api ... ok
+test game::mod_problems::tests::an_incompatible_pair_reported_both_ways_is_one_issue ... ok
+test game::folder_packs::tests::instances_sharing_a_pack_folder_share_the_off_state ... ok
+test game::mod_problems::tests::fabric_keeps_apostrophes_in_mod_names ... ok
+test game::mod_problems::tests::fabric_keeps_the_requiring_mods_id_and_version ... ok
+test game::mod_problems::tests::fabric_names_a_required_version_and_the_one_present ... ok
+test game::mod_problems::tests::fabric_names_both_mods_of_an_incompatible_pair ... ok
+test game::mod_problems::tests::fabric_warnings_are_not_problems ... ok
+test game::mod_problems::tests::issues_group_every_mod_needing_the_same_dependency ... ok
+test game::mod_problems::tests::java_and_loader_complaints_survive_next_to_a_missing_mod ... ok
+test game::mod_problems::tests::ordinary_lines_name_no_problem ... ok
+test game::mod_problems::tests::legacy_fabric_names_a_missing_dependency ... ok
+test game::mod_problems::tests::platform_rows_never_count_as_unmatched ... ok
+test game::mod_problems::tests::legacy_forge_lists_every_missing_mod ... ok
+test game::mod_problems::tests::readable_versions_turn_back_into_ranges ... ok
+test game::mod_problems::tests::matching_stops_needing_jars_once_every_row_is_found ... ok
+test game::mod_problems::tests::rows_pick_up_the_installed_jar_by_id ... ok
+test game::mod_problems::tests::modern_forge_names_the_dependency_and_its_requester ... ok
+test game::mod_problems::tests::mixed_problems_get_every_piece_of_advice ... ok
+test game::mod_problems::tests::mods_that_are_not_fabric_api_parts_keep_their_own_id ... ok
+test game::mod_problems::tests::several_mods_needing_one_dependency_share_a_title ... ok
+test game::diagnosis::tests::a_class_error_long_before_the_end_is_not_trusted ... ok
+test game::mod_problems::tests::the_legacy_forge_exception_is_parsed_the_same_way ... ok
+test game::mod_problems::tests::several_fabric_api_parts_from_one_mod_become_one_problem ... ok
+test game::mod_problems::tests::the_install_action_carries_the_wanted_range ... ok
+test game::process::tests::a_sync_holds_off_its_cluster_and_the_shared_dir_until_dropped ... ok
+test game::process::tests::dedicated_dirs_do_not_get_in_each_others_way ... ok
+test game::process::tests::natives_are_held_until_the_game_is_removed ... ok
+test game::process::tests::syncs_may_share_a_source_but_never_a_folder_being_written ... ok
+test game::process::tests::the_shared_dir_takes_one_game ... ok
+test game::session::tests::parses_host_without_port ... ok
+test game::session::tests::parses_host_and_port ... ok
+test game::mod_problems::tests::wrong_versions_platforms_and_incompatibilities_offer_no_install ... ok
+test game::session::tests::ignores_unrelated_lines ... ok
+test game::shared_dir::tests::a_live_install_or_removal_during_a_pass_survives_its_save ... ok
+test game::session::tests::parses_ip_and_port ... ok
+test game::session::tests::rejects_addresses_with_spaces ... ok
+test game::shared_dir::tests::a_bundle_mod_the_user_added_their_own_copy_of_is_skipped ... ok
+test game::shared_dir::tests::a_first_launch_concludes_nothing ... ok
+test game::shared_dir::tests::a_symlinked_home_gets_both_prefixes ... ok
+test game::shared_dir::tests::a_switched_off_jar_goes_unless_a_live_copy_shares_its_name ... ok
+test game::shared_dir::tests::a_same_named_pack_link_is_dropped ... ok
+test game::shared_dir::tests::a_same_named_pack_is_kept_beside_the_shared_one ... ok
+test game::shared_dir::tests::a_pack_the_shared_link_points_at_is_kept ... ok
+test game::shared_dir::tests::an_unreadable_folder_disables_nothing ... ok
+test game::shared_dir::tests::an_ordinary_home_gets_one_prefix ... ok
+test game::shared_dir::tests::a_jar_the_user_deleted_is_reported_with_its_hash ... ok
+test game::shared_dir::tests::global_content_is_never_swapped ... ok
+test game::shared_dir::tests::mods_are_swapped_only_while_they_still_live_in_the_game_dir ... ok
+test game::shared_dir::tests::another_clusters_content_is_cleared_not_stashed ... ok
+test game::shared_dir::tests::a_wholesale_disappearance_reads_as_a_folder_problem ... ok
+test game::folder_packs::tests::folder_packs_toggle_between_the_packs_folder_and_the_stash ... ok
+test game::shared_dir::tests::note_is_never_stashed ... ok
+test game::shared_dir::tests::a_swapped_mods_folder_keeps_its_note ... ok
+test game::launch::tests::the_command_line_never_holds_a_secret ... ok
+test game::shared_dir::tests::clearing_a_short_list_is_still_taken_at_face_value ... ok
+test game::shared_dir::tests::other_content_types_are_left_to_their_own_folders ... ok
+test game::shared_dir::tests::only_enabled_links_under_the_same_name_and_hash_can_be_hand_removed ... ok
+test game::shared_dir::tests::notes_are_never_user_content ... ok
+test game::shared_dir::tests::ownership_spans_the_manifest_and_the_database ... ok
+test game::shared_dir::tests::a_copy_of_a_linked_shared_pack_is_dropped ... ok
+test game::shared_dir::tests::the_game_dir_manifest_stops_claiming_packs ... ok
+test game::shared_dir::tests::the_global_notice_owns_up_to_its_reach ... ok
+test game::shared_dir::tests::the_next_manifest_keeps_live_jars_and_the_launchers_leftovers ... ok
+test game::shared_dir::tests::joining_the_shared_folder_brings_switched_off_folder_packs ... ok
+test game::shared_dir::tests::renaming_a_jar_out_of_the_way_counts_as_removing_it ... ok
+test game::shared_dir::tests::removed_package_is_pruned_at_the_next_launch ... ok
+test game::shared_dir::tests::stray_content_in_the_stash_is_not_restored ... ok
+test game::shared_dir::tests::stale_notes_go_but_the_folder_is_left_alone ... ok
+test game::thread_dump::tests::finds_java_under_wrapper ... ok
+test game::shared_dir::tests::user_files_are_never_pruned ... ok
+test game::shared_dir::tests::a_session_never_removes_anything_from_the_cluster_folder ... ok
+test game::shared_dir::tests::unpacked_dirs_move_into_the_cluster ... ok
+test game::thread_dump::tests::recognises_java_executables ... ok
+test game::shared_dir::tests::shader_settings_survive_a_session ... ok
+test migration::launchers::import::tests::a_pinned_runtime_lands_in_the_profile ... ok
+test migration::launchers::archive::tests::exports_are_recognised_at_the_top_or_one_folder_down ... ok
+test game::thread_dump::tests::finds_jcmd_only_beside_java ... ok
+test migration::launchers::import::tests::env_values_with_spaces_are_dropped ... ok
+test game::tail::tests::keeps_reading_past_a_line_that_is_not_utf8 ... ok
+test game::tail::tests::emits_the_final_lines_written_just_before_exit ... ok
+test migration::launchers::import::tests::copy_tree_reports_a_missing_source ... ok
+test migration::launchers::import::tests::only_a_newer_recorded_java_is_pinned ... ok
+test migration::launchers::import::tests::only_what_could_not_be_read_stays_in_doubt ... ok
+test migration::launchers::import::tests::overlong_groups_are_not_tags ... ok
+test migration::launchers::import::tests::copy_tree_skips_excluded_and_lock_files ... ok
+test game::shared_dir::tests::copy_mode_copies_only_mods_and_keeps_an_unchanged_copy ... ok
+test migration::launchers::import::tests::strip_disabled_only_strips_the_suffix ... ok
+test migration::launchers::ini::tests::blanks_and_invalid_read_as_missing ... ok
+test migration::launchers::ini::tests::reads_both_dialects ... ok
+test migration::launchers::import::tests::disabled_files_reach_the_store_under_their_real_name ... ok
+test migration::launchers::import::tests::copy_tree_follows_links_without_looping ... ok
+test migration::launchers::java::tests::reads_both_version_schemes ... ok
+test migration::launchers::import::tests::moving_into_an_existing_folder_keeps_its_nested_folders ... ok
+test migration::launchers::java::tests::finds_the_release_file_from_the_executable_or_the_root ... ok
+test migration::launchers::import::tests::the_mods_stamp_changes_only_when_the_mods_do ... ok
+test migration::launchers::import::tests::mod_jars_are_found_in_version_folders_and_named_by_their_path ... ok
+test migration::launchers::import::tests::scan_splits_store_content_from_loose_files ... ok
+test migration::launchers::prism::tests::portable_installs_are_recognised ... ok
+test migration::launchers::prism::tests::icon_keys_cannot_leave_the_icons_folder ... ok
+test migration::launchers::screen::tests::unknown_mods_are_only_called_unpublished_when_every_site_answered ... ok
+test migration::launchers::import::tests::mods_screened_as_left_out_are_skipped_at_the_top_and_in_version_folders ... ok
+test migration::launchers::screen::tests::a_pack_ships_its_enabled_and_blocked_projects_only ... ok
+test migration::oneclient_v1::tests::category_extraction ... ok
+test migration::launchers::prism::tests::the_launcher_wide_java_is_not_the_instances ... ok
+test migration::tests::ids_round_trip ... ok
+test migration::tests::import_loader_prefers_resolved_target ... ok
+test migration::tests::import_version_prefers_resolved_target ... ok
+test migration::tests::vanilla_is_the_last_resort ... ok
+test relocate::tests::a_folder_that_is_not_the_config_folder_gives_nothing_up ... ok
+test migration::launchers::tests::the_same_folder_matches_however_it_is_spelled ... ok
+test relocate::tests::a_folder_kept_out_of_the_copy_is_kept_out_of_the_total_too ... ok
+test relocate::tests::a_socket_is_walked_past_rather_than_queued_for_copying ... ok
+test relocate::tests::the_write_ahead_sidecars_are_never_copied_by_hand ... ok
+test migration::launchers::prism::tests::reads_a_prism_install ... ok
+test relocate::tests::the_walk_skips_what_it_is_told_to_and_counts_the_rest ... ok
+test settings::data_dir::tests::a_folder_the_finder_has_been_in_still_counts_as_empty ... ok
+test settings::data_dir::tests::a_folder_with_things_in_it_gets_a_folder_of_its_own ... ok
+test settings::data_dir::tests::an_empty_folder_is_used_as_it_stands ... ok
+test settings::data_dir::tests::resolving_twice_does_not_nest ... ok
+test settings::data_dir::tests::the_settings_that_stayed_behind_do_not_make_the_default_folder_look_busy ... ok
+test settings::data_dir::tests::a_writable_folder_passes_and_is_not_left_behind ... ok
+test settings::store::tests::delayed_save_cannot_overwrite_a_later_theme_selection ... ok
+test settings::launcher::fork_defaults_tests::old_settings_acquire_safe_fork_defaults_and_privacy_persists ... ok
+test settings::store::tests::one_bad_field_does_not_cost_the_user_their_library ... ok
+test migration::launchers::modrinth_app::tests::reads_the_legacy_profiles_table ... ok
+test settings::store::tests::the_default_location_stays_the_default ... ok
+test sharing::linked::tests::changes_name_what_the_owner_did ... ok
+test simulate::tests::a_report_names_a_sample_and_counts_the_rest ... ok
+test simulate::tests::a_report_over_nothing_says_so ... ok
+test simulate::tests::corrupting_an_empty_file_is_a_no_op_rather_than_a_panic ... ok
+test simulate::tests::truncating_halves_the_file ... ok
+test simulate::tests::corrupting_keeps_the_length_and_changes_the_bytes ... ok
+test storage::tests::bytes_read_the_way_a_person_would_say_them ... ok
+test storage::tests::disabled_content_still_counts_as_content ... ok
+test tos::tests::blank_privacy_body_is_treated_as_absent ... ok
+test tos::tests::document_urls_override_constants ... ok
+test settings::store::tests::env_overrides_are_never_saved ... ok
+test tos::tests::parses_minimal_document ... ok
+test migration::vanilla::tests::import_copies_user_data_and_skips_the_rest ... ok
+test tos::tests::privacy_version_falls_back_to_terms_version ... ok
+test tos::tests::privacy_version_is_independent_when_published ... ok
+test verify::tests::a_clean_sweep_says_so ... ok
+test verify::tests::a_cluster_stays_verifying_until_its_last_claim_drops ... ok
+test verify::tests::a_repaired_sweep_reports_what_it_did ... ok
+test verify::tests::a_wholesale_reinstall_is_not_reported_as_a_clean_sweep ... ok
+test verify::tests::content_that_cannot_be_replaced_is_still_reported ... ok
+test verify::tests::hashless_loader_libraries_are_reported_as_refetched ... ok
+test verify::tests::skipped_natives_are_named_rather_than_counted_as_repaired ... ok
+test storage::tests::a_file_in_two_folders_is_paid_for_once ... ok
+test versions::arts::tests::a_manifest_without_a_default_resolves_to_nothing ... ok
+test versions::arts::tests::a_patch_key_does_not_collide_with_its_minor_line ... ok
+test versions::arts::tests::bare_line_resolves_to_itself ... ok
+test verify::tests::an_unreadable_processed_mods_path_is_not_reported_cleared ... ok
+test versions::arts::tests::minor_specific_art_wins_over_its_line ... ok
+test versions::arts::tests::minor_without_its_own_art_falls_back_to_the_line ... ok
+test versions::arts::tests::the_gallery_is_deduped_newest_first_and_ends_with_the_default ... ok
+test verify::tests::clearing_processed_mods_leaves_the_rest_of_the_game_dir ... ok
+test versions::arts::tests::unknown_versions_and_missing_majors_use_the_default ... ok
+test versions::arts::tests::unparseable_keys_are_skipped ... ok
+test versions::manifest::tests::a_chain_is_not_a_cycle ... ok
+test versions::manifest::tests::a_new_loader_for_a_known_version_is_added ... ok
+test versions::manifest::tests::a_three_loader_ring_is_a_cycle ... ok
+test versions::manifest::tests::chain_follows_multiple_hops ... ok
+test versions::manifest::tests::chain_requires_matching_loader ... ok
+test versions::manifest::tests::a_version_missing_from_the_previous_manifest_is_added ... ok
+test versions::manifest::tests::chain_resolves_single_hop ... ok
+test versions::manifest::tests::chain_returns_input_when_no_rule_matches ... ok
+test versions::manifest::tests::chain_switches_loader ... ok
+test versions::manifest::tests::chain_terminates_on_self_and_cyclic_rules ... ok
+test storage::tests::size_ignores_what_links_point_at ... ok
+test versions::manifest::tests::entry_without_patch_key_parses ... ok
+test versions::manifest::tests::loader_migrations_parse ... ok
+test migration::launchers::modrinth_app::tests::reads_the_instances_schema ... ok
+test versions::manifest::tests::manifest_without_migrations_key_parses ... ok
+test versions::manifest::tests::mc_version_skips_the_cluster_row ... ok
+test versions::manifest::tests::missing_target_loader_keeps_the_source_loader ... ok
+test versions::manifest::tests::migrations_parse ... ok
+test versions::manifest::tests::nothing_is_added_without_a_previous_manifest ... ok
+test versions::manifest::tests::patch_version_reaches_metadata ... ok
+test versions::manifest::tests::release_target_keys_round_trip ... ok
+test versions::manifest::tests::opposite_loader_rules_are_a_cycle ... ok
+test versions::manifest::tests::show_initial_migration_reads_the_entry_flag ... ok
+test versions::manifest::tests::unknown_target_loader_invalidates_the_rule ... ok
+test versions::manifest::tests::unknown_flags_are_ignored ... ok
+test migration::launchers::modrinth_app::tests::extra_link_rows_and_broken_overrides_keep_one_instance_each ... ok
+test bisect::tests::estimate_matches_the_search ... ok
+test game::diagnosis::tests::the_document_stays_bounded ... ok
+test relocate::tests::a_shared_folder_nobody_uses_forgets_its_links_too ... ok
+test clusters::migrate::tests::remote_migration_does_not_restore_a_deleted_target ... ok
+test game::tail::tests::stops_even_when_the_last_line_has_no_newline ... ok
+test game::tail::tests::recovers_when_the_log_is_truncated ... ok
+test game::tail::tests::waits_for_a_file_that_does_not_exist_yet ... ok
+test game::tail::tests::holds_back_a_partial_line_until_its_newline_lands ... ok
+test game::tail::tests::follows_lines_appended_after_start ... ok
+
+test result: ok. 400 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.72s
+
+     Running tests/bisect.rs (target/debug/build/oneclient_core/c928b7e350754b02/out/bisect-c928b7e350754b02)
+
+running 6 tests
+test a_mod_added_during_the_search_stays_on_and_joins_the_search ... ok
+test a_first_round_that_cannot_be_saved_puts_the_mods_back ... ok
+test a_search_from_before_the_upgrade_restarts_and_still_restores_mods ... ok
+test a_second_search_names_the_cluster_already_searching ... ok
+test finishing_puts_every_mod_back_the_way_it_was ... ok
+test a_problem_from_an_earlier_round_stays_off_after_finishing ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.24s
+
+     Running tests/bundle_updates.rs (target/debug/build/oneclient_core/f80dad19001606b0/out/bundle_updates-f80dad19001606b0)
+
+running 82 tests
+test a_bundle_on_a_cluster_with_nothing_installed_counts_as_opted_in ... ok
+test a_mod_left_out_of_a_running_search_is_not_switched_back_on ... ok
+test a_disable_left_on_a_mod_that_came_back_on_is_cleared_once ... ok
+test a_bundle_with_every_copy_switched_off_by_accident_counts_as_opted_in ... ok
+test a_mod_deleted_under_another_bundle_is_not_detached ... ok
+test a_hidden_dependency_switched_off_by_accident_keeps_the_bundle_live ... ok
+test a_disable_filed_under_another_bundle_still_opts_the_mods_out ... ok
+test a_mod_type_not_installed_yet_ignores_the_resource_pack_already_installed ... ok
+test a_hidden_dependency_only_this_bundle_ships_does_not_hold_it_open ... ok
+test a_mod_held_from_a_declined_bundle_stays_off_once_the_user_switches_it_off ... ok
+test a_mod_every_bundle_ships_does_not_keep_a_disabled_bundle_taking_new_mods ... ok
+test a_mod_deleted_under_another_bundle_takes_no_updates ... ok
+test a_bundle_not_installed_yet_counts_as_opted_in ... ok
+test a_bundle_not_installed_yet_with_nothing_switched_on_is_not_opted_in ... ok
+test a_mod_unticked_at_onboarding_keeps_the_rest_of_the_bundle_opted_in ... ok
+test a_removal_filed_by_declining_a_bundle_does_not_hold_a_held_mod_off ... ok
+test an_accepted_opt_in_bundle_not_installed_yet_counts_as_opted_in ... ok
+test an_installed_bundle_does_not_lose_its_opt_out_to_one_not_installed_yet ... ok
+test an_unrelated_catalog_bundle_sharing_a_mod_does_not_undo_the_opt_out ... ok
+test an_opt_in_bundle_switched_off_by_accident_is_repaired_at_install ... ok
+test an_opt_in_bundle_counts_as_taken_only_on_a_recorded_choice ... ok
+test an_installed_bundle_opted_out_of_mods_stays_out_when_a_mod_is_shipped ... ok
+test a_revision_moves_only_once_the_archives_are_in ... ok
+test an_archive_that_fails_to_stage_keeps_the_previous_catalog ... ok
+test an_outdated_github_mod_left_on_keeps_the_bundle_taking_mods ... ok
+test an_unknown_loader_does_not_hold_the_catalog_back ... ok
+test a_timed_out_sync_publishes_no_archive ... ok
+test deleted_bundled_mod_is_not_treated_as_a_removal ... ok
+test deleted_mod_is_not_re_added_by_another_bundle ... ok
+test deleting_a_bundled_mod_leaves_only_the_removal ... ok
+test deleting_an_untracked_copy_unlinks_it ... ok
+test delisted_bundle_content_is_removed ... ok
+test deleting_a_mod_unlinks_a_chosen_untracked_copy ... ok
+test deleting_a_row_without_a_hash_still_unlinks_the_installed_copy ... ok
+test delisted_bundle_content_another_bundle_still_ships_is_kept ... ok
+test deleting_copies_from_several_bundles_keeps_their_opt_ins ... ok
+test deleting_under_a_declined_bundle_survives_heal ... ok
+test deleting_from_a_taken_bundle_survives_heal_when_a_declined_bundle_owns_the_copy ... ok
+test disabled_mod_dropped_from_manifest_is_still_removed ... ok
+test a_failed_download_applies_nothing ... ok
+test disabling_every_mod_stops_new_mods_while_a_resource_pack_stays_on ... ok
+test deleting_a_bundled_mod_removes_its_file_and_restoring_reinstalls_it ... ok
+test a_bundle_with_every_copy_switched_off_on_purpose_stays_opted_out ... ok
+test emptied_bundle_does_not_take_on_new_catalog_files ... ok
+test a_switched_off_copy_launch_leaves_off_keeps_the_bundle_opted_out ... ok
+test holding_one_mod_of_an_opt_in_bundle_does_not_bring_the_rest ... ok
+test entries_named_alike_publish_their_own_archives ... ok
+test live_bundle_takes_on_new_catalog_files ... ok
+test mod_dropped_from_manifest_is_removed ... ok
+test launch_does_not_reinstall_a_mod_deleted_while_another_bundle_ships_it ... ok
+test mod_still_in_manifest_is_not_removed ... ok
+test opting_a_single_file_in_keeps_the_bundle_live ... ok
+test package_list_and_updater_infer_the_same_bundle_through_overrides ... ok
+test every_mod_unticked_at_onboarding_keeps_the_bundle_out_of_mods ... ok
+test re_enabling_a_disabled_mod_opts_into_nothing ... ok
+test removed_bundle_content_does_not_take_on_new_catalog_files ... ok
+test removal_from_a_declined_bundle_that_became_default_still_suppresses ... ok
+test restoring_a_deleted_mod_keeps_every_bundles_opt_in ... ok
+test restoring_a_deleted_mod_keeps_its_opt_in_to_a_declined_bundle ... ok
+test launch_install_does_not_retry_a_failed_download ... ok
+test first_launch_install_waits_past_the_deadline ... ok
+test restoring_a_deleted_optional_mod_keeps_it_opted_in ... ok
+test restoring_a_mod_whose_copies_were_deleted_opts_back_in ... ok
+test switching_a_new_mod_on_beside_switched_off_ones_installs_it ... ok
+test taking_a_bundle_at_the_prompt_records_the_choice ... ok
+test skyblock_nobody_asked_for_is_taken_out_of_an_old_26_3_cluster_once ... ok
+test downloads_left_running_still_count_against_the_limit ... ok
+test launch_install_links_nothing_while_part_of_the_bundle_is_downloading ... ok
+test launch_install_stops_waiting_at_the_deadline ... ok
+test the_catalog_dropping_every_switched_off_mod_keeps_the_opt_out ... ok
+test launch_install_joins_a_download_left_running ... ok
+test the_package_list_does_not_save_the_opt_out ... ok
+test tracked_bundle_that_never_synced_is_not_removed ... ok
+test turning_a_bundle_down_removes_what_it_installed ... ok
+test install_without_a_deadline_retries_a_failed_download ... ok
+test restoring_a_mod_still_linked_switches_on_the_chosen_copy ... ok
+test turning_a_mod_back_on_does_not_opt_into_a_declined_bundle ... ok
+test untracked_older_install_counts_as_opted_in ... ok
+test user_disabled_mod_is_not_treated_as_a_removal ... ok
+test user_disabled_mod_still_takes_updates ... ok
+test the_bundle_launch_heals_first_takes_a_shared_switched_off_mod ... ok
+test the_deadline_bounds_downloads_already_running ... ok
+
+test result: ok. 82 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.37s
+
+     Running tests/cloud_sync.rs (target/debug/build/oneclient_core/6fcaf64e13fd4bbc/out/cloud_sync-6fcaf64e13fd4bbc)
+
+running 4 tests
+test the_local_store_checks_revisions ... ok
+test left_out_embedded_files_are_not_exported ... ok
+test left_out_settings_stay_on_each_machine ... ok
+test instances_sync_between_two_machines ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.13s
+
+     Running tests/cluster_share.rs (target/debug/build/oneclient_core/457e55d1809700c6/out/cluster_share-457e55d1809700c6)
+
+running 17 tests
+test a_cached_modrinth_mod_is_exported_as_a_link ... ignored, requires network
+test a_shared_oneclient_instance_counts_its_bundle_mods ... ignored, requires network
+test an_instance_without_a_pinned_loader_exports_a_concrete_one ... ignored, requires network
+test bundle_content_is_counted_with_the_instances_own_mods ... ok
+test cache_paths_never_leave_their_folder ... ok
+test a_jar_from_the_modrinth_cache_is_linked_without_asking_modrinth ... ok
+test a_cover_that_is_not_a_png_is_exported_as_one ... ok
+test a_cached_jar_that_changed_on_disk_stays_out_of_the_modrinth_index ... ok
+test playtime_travels_only_when_asked ... ok
+test crafted_download_names_in_a_share_are_refused ... ok
+test ornithe_exports_name_fabric_for_other_launchers ... ok
+test imported_playtime_drops_impossible_sessions ... ok
+test an_exported_instance_imports_with_its_content_and_details ... ok
+test a_crafted_share_cannot_write_outside_its_folder_or_reach_unknown_hosts ... ok
+test compatibility_exports_write_bundle_mods_out_as_plain_mods ... ok
+test the_enabled_build_wins_when_two_share_a_file_name ... ok
+test compatibility_exports_carry_the_modpacks_own_files_over ... ok
+
+test result: ok. 14 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 1.67s
+
+     Running tests/clusters.rs (target/debug/build/oneclient_core/1783439a05f045a0/out/clusters-1783439a05f045a0)
+
+running 2 tests
+test cleared_profile_fields_inherit_from_global ... ok
+test cluster_lifecycle_with_settings_profile ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+
+     Running tests/download_verify.rs (target/debug/build/oneclient_core/92bbdac0fc9eb7ee/out/download_verify-92bbdac0fc9eb7ee)
+
+running 10 tests
+test download_to_path_accepts_matching_hash ... ignored, requires network
+test download_to_path_rejects_mismatched_hash_and_removes_file ... ignored, requires network
+test download_to_path_without_expected_hash_still_writes ... ignored, requires network
+test sha1_file_handles_empty_file ... ok
+test sha1_file_matches_sha1_bytes ... ok
+test download_to_path_accepts_an_unhashed_body_of_the_promised_length ... ok
+test download_to_path_never_writes_an_error_response_to_disk ... ok
+test download_to_path_keeps_an_unhashed_body_of_unknown_length ... ok
+test download_to_path_rejects_a_body_shorter_than_the_manifest_size ... ok
+test download_to_path_retries_a_server_error_and_recovers ... ok
+
+test result: ok. 7 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 1.67s
+
+     Running tests/instance_archive.rs (target/debug/build/oneclient_core/8a786bc0946f4c8b/out/instance_archive-8a786bc0946f4c8b)
+
+running 7 tests
+test a_loader_version_oneclient_does_not_offer_is_left_unpinned ... ignored, requires network
+test ornithe_instances_are_not_mistaken_for_fabric ... ok
+test a_fresh_unpacked_instance_survives_the_startup_sweep ... ok
+test jar_mods_are_reported_and_unsupported_loaders_refused ... ok
+test a_zip_with_several_instances_yields_all_of_them_and_moves_their_files ... ok
+test commands_from_an_instance_file_are_not_imported ... ok
+test a_prism_export_zip_imports_as_an_instance ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.20s
+
+     Running tests/mods_folder_sync.rs (target/debug/build/oneclient_core/a164d7f8386134c1/out/mods_folder_sync-a164d7f8386134c1)
+
+running 3 tests
+test loose_packs_are_listed_until_the_launch_import_takes_them ... ok
+test a_mod_removed_in_the_launcher_stays_removed_before_the_first_launch ... ok
+test hand_edits_to_the_mods_folder_reach_the_database ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.20s
+
+     Running tests/package_updates.rs (target/debug/build/oneclient_core/5a86c884d7fe8e52/out/package_updates-5a86c884d7fe8e52)
+
+running 1 test
+test checking_one_package_keeps_the_other_packages_updates ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
+
+     Running tests/packs_folder.rs (target/debug/build/oneclient_core/5fd28069158acb3c/out/packs_folder-5fd28069158acb3c)
+
+running 3 tests
+test a_dropped_copy_of_a_switched_off_pack_is_left_alone ... ok
+test packs_survive_hand_edits_and_dedicated_clusters_keep_their_own ... ok
+test a_renamed_pack_already_in_the_cache_keeps_its_name ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.99s
+
+     Running tests/patch.rs (target/debug/build/oneclient_core/87d5469a49a6ecf4/out/patch-87d5469a49a6ecf4)
+
+running 3 tests
+test patch_command_empty_string_clears ... ok
+test patch_into_db_patch ... ok
+test patch_apply_to_option ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/providers.rs (target/debug/build/oneclient_core/e8e8693085b8edc7/out/providers-e8e8693085b8edc7)
+
+running 7 tests
+test curseforge_get_project_fetches_markdown_body ... ignored, requires network
+test curseforge_search_returns_hits ... ignored, requires network
+test modrinth_get_project_and_versions ... ignored, requires network
+test modrinth_get_project_with_body_has_markdown ... ignored, requires network
+test modrinth_lookup_version_by_sha1 ... ignored, requires network
+test modrinth_search_returns_hits ... ignored, requires network
+test registry_get_unknown_provider_errors ... ok
+
+test result: ok. 1 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/reinstall.rs (target/debug/build/oneclient_core/362961fe36077c9d/out/reinstall-362961fe36077c9d)
+
+running 1 test
+test reinstalling_a_disabled_mod_switches_it_on ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+
+     Running tests/shared_groups.rs (target/debug/build/oneclient_core/a07eb138fb122062/out/shared_groups-a07eb138fb122062)
+
+running 1 test
+test each_shared_folder_holds_only_its_own_clusters_packs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+
+     Running tests/sharing.rs (target/debug/build/oneclient_core/f9a64504f8203111/out/sharing-f9a64504f8203111)
+
+running 14 tests
+test typed_codes_forgive_case_dashes_and_lookalikes ... ok
+test bad_codes_are_refused ... ok
+test codes_serialize_as_plain_strings ... ok
+test foreign_links_are_not_codes ... ok
+test links_carry_the_code ... ok
+test generated_codes_parse_back ... ok
+test the_local_store_refuses_oversized_payloads ... ok
+test fetching_an_unknown_or_malformed_code_fails_cleanly ... ok
+test the_local_store_publishes_updates_and_revokes ... ok
+test settings_stay_home_unless_asked_for ... ok
+test a_tampered_share_is_not_imported ... ok
+test unchecked_content_types_stay_out_of_the_file ... ok
+test a_shared_code_imports_with_mods_and_settings ... ok
+test a_linked_import_follows_the_owners_updates ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s
+
+     Running unittests src/lib.rs (target/debug/build/oneclient_db/4718e70baca3ab12/out/oneclient_db-4718e70baca3ab12)
+
+running 33 tests
+test console::tests::non_select_reports_rows_affected ... ok
+test console::tests::invalid_sql_errors ... ok
+test console::tests::select_returns_columns_and_rows ... ok
+test backup::tests::pruning_keeps_the_newest ... ok
+test backup::tests::a_reset_moves_the_database_rather_than_deleting_it ... ok
+test backup::tests::a_set_aside_file_is_not_offered_as_a_snapshot ... ok
+test backup::tests::a_snapshot_is_a_usable_database ... ok
+test backup::tests::restoring_keeps_the_replaced_database ... ok
+test dao::browser_package_update::tests::retain_drops_hashes_the_check_no_longer_reports ... ok
+test dao::cluster::tests::applied_migrations_ledger_is_idempotent ... ok
+test dao::bundle::tests::an_empty_catalog_hides_nothing ... ok
+test dao::browser_package_update::tests::retain_with_nothing_clears_the_cluster ... ok
+test dao::cluster::tests::dismissed_provision_is_remembered_per_version_and_loader ... ok
+test dao::bundle::tests::a_catalog_that_drops_one_bundle_hides_only_that_one ... ok
+test dao::browser_package_update::tests::skip_survives_a_recheck_of_the_same_version ... ok
+test dao::artifact::tests::dependency_resolution_sees_all_provider_and_version_aliases ... ok
+test dao::artifact::tests::a_changed_link_rolls_back_the_entire_undo_group ... ok
+test dao::browser_package_update::tests::a_newer_version_asks_again ... ok
+test dao::artifact::tests::undo_can_remove_only_the_original_manual_link ... ok
+test dao::cluster::tests::a_modded_cluster_takes_bundles_only_once_turned_on ... ok
+test dao::artifact::tests::a_pack_handed_over_outlives_the_cluster_that_listed_it ... ok
+test dao::cluster::tests::migrate_version_can_leave_name_and_folder_untouched ... ok
+test dao::cluster::tests::conditional_migration_skips_a_row_that_already_moved ... ok
+test dao::artifact::tests::detailed_listing_matches_the_lookups_it_replaced ... ok
+test migrate::tests::running_twice_is_a_no_op ... ok
+test migrate::tests::migrates_a_fresh_database ... ok
+test dao::cluster::tests::migrate_version_switches_loader_and_resets_preparation ... ok
+test migrate::tests::a_fresh_database_is_not_snapshotted ... ok
+test dao::cluster::tests::migrate_version_rewrites_identity_and_keeps_history ... ok
+test migrate::tests::nothing_outstanding_once_migrated ... ok
+test migrate::tests::tolerates_a_migration_this_build_does_not_ship ... ok
+test migrate::tests::an_unapplied_migration_is_outstanding ... ok
+test dao::java::tests::delete_clears_profile_reference ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.55s
+
+     Running unittests src/lib.rs (target/debug/build/oneclient_discord/494093e6edb1dbb3/out/oneclient_discord-494093e6edb1dbb3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/oneclient_events/b4369f979c12fda4/out/oneclient_events-b4369f979c12fda4)
+
+running 11 tests
+test bus::tests::notification_builder_defaults_to_info_with_an_empty_body ... ok
+test bus::tests::emitting_on_a_closed_bus_does_not_panic ... ok
+test bus::tests::ask_maps_the_answer_back_to_the_callers_value ... ok
+test bus::tests::selection_input_round_trips ... ok
+test bus::tests::unknown_choice_is_an_error_not_a_dismissal ... ok
+test progress::tests::a_mirror_follows_the_task_it_waits_on ... ok
+test progress::tests::dropping_a_clone_does_not_finish_the_task ... ok
+test bus::tests::dropping_the_receiver_unblocks_the_asker ... ok
+test bus::tests::dismissing_yields_none ... ok
+test progress::tests::explicit_finish_reports_once ... ok
+test progress::tests::progress_after_finish_is_ignored ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/oneclient_java/b20d1c1ca435d60e/out/oneclient_java-b20d1c1ca435d60e)
+
+running 57 tests
+test checker::tests::a_complete_image_is_usable ... ok
+test checker::tests::a_flag_is_read_regardless_of_case ... ok
+test checker::tests::a_flag_the_probe_never_printed_is_false ... ok
+test checker::tests::awt_classes_without_their_natives_are_not_usable ... ok
+test checker::tests::oracle_graalvm_is_told_apart_from_oracle_jdk ... ok
+test checker::tests::every_half_is_required ... ok
+test checker::tests::a_link_probe_that_fails_does_not_rule_the_image_out ... ok
+test install::tests::a_mojang_install_keeps_its_vendor_whatever_the_jvm_reports ... ok
+test install::tests::a_traversal_back_out_of_the_java_dir_is_not_managed ... ok
+test install::tests::the_java_dir_itself_is_never_managed ... ok
+test install::tests::resolves_the_extracted_directory_not_the_executable_parent ... ok
+test locate::tests::a_major_nobody_satisfies_has_no_best ... ok
+test locate::tests::a_native_jre_beats_a_newer_emulated_jdk ... ok
+test locate::tests::the_kit_wins_among_candidates_of_the_requested_major ... ok
+test locate::tests::patch_levels_are_compared_as_numbers ... ok
+test locate::tests::a_fixed_jre_beats_a_jdk_with_known_gc_bugs ... ok
+test install::tests::the_managed_flag_matches_what_removal_would_actually_delete ... ok
+test platform::tests::an_emulated_launcher_falls_back_to_its_own_architecture ... ok
+test platform::tests::bitness_matches_the_architecture ... ok
+test install::tests::a_runtime_outside_the_java_dir_keeps_its_files ... ok
+test platform::tests::jvm_os_arch_spellings_are_understood ... ok
+test platform::tests::only_macos_10_is_legacy ... ok
+test platform::tests::strips_win10_manifest_guid ... ok
+test platform::tests::windows_machine_types_map_to_architectures ... ok
+test platform::tests::windows_ships_zips_and_everything_else_tarballs ... ok
+test platform::tests::only_a_windows_arm_build_falls_back_to_x64 ... ok
+test service::tests::a_fixed_build_beats_the_default_vendor_and_a_jdk ... ok
+test service::tests::a_kit_beats_a_runtime_of_the_same_vendor ... ok
+test install::tests::removing_a_managed_runtime_deletes_its_files ... ok
+test service::tests::early_access_versions_take_the_leading_number ... ok
+test locate::tests::the_requested_major_still_wins_over_a_newer_kit ... ok
+test service::tests::garbage_is_rejected_rather_than_defaulted ... ok
+test service::tests::legacy_versions_take_the_second_component ... ok
+test service::tests::modern_versions_take_the_first ... ok
+test service::tests::builds_below_the_patch_floor_are_flagged ... ok
+test service::tests::package_versions_below_the_patch_floor_are_flagged ... ok
+test service::tests::only_a_fixed_native_build_displaces_a_fixed_emulated_jdk ... ok
+test service::tests::patch_numbers_are_compared_as_numbers_not_as_text ... ok
+test service::tests::the_default_vendor_wins_even_against_a_newer_build ... ok
+test service::tests::without_the_default_vendor_the_newest_build_wins ... ok
+test vendors::graalvm::tests::checksum_file_is_parsed ... ok
+test vendors::graalvm::tests::community_edition_is_not_oracle_graalvm ... ok
+test vendors::adoptium::tests::only_kits_are_ever_requested ... ok
+test vendors::microsoft::tests::a_checksum_file_carries_the_build_it_belongs_to ... ok
+test vendors::microsoft::tests::a_link_resolving_to_another_major_is_refused ... ok
+test vendors::liberica::tests::only_kits_are_ever_requested ... ok
+test vendors::microsoft::tests::alpine_only_gets_the_majors_microsoft_actually_built_for_it ... ok
+test vendors::microsoft::tests::debug_symbol_builds_are_never_mistaken_for_runtimes ... ok
+test vendors::microsoft::tests::the_architecture_never_leaks_into_the_version ... ok
+test vendors::microsoft::tests::only_kits_are_ever_requested ... ok
+test vendors::microsoft::tests::the_search_page_a_dead_link_redirects_to_is_not_a_build ... ok
+test vendors::microsoft::tests::the_archive_comes_from_the_link_its_checksum_was_read_through ... ok
+test vendors::mojang::tests::majors_come_from_the_leading_digits ... ok
+test vendors::mojang::tests::paths_stay_inside_the_install_root ... ok
+test vendors::tests::emulated_builds_only_fill_majors_without_a_native_one ... ok
+test vendors::zulu::tests::only_kits_are_ever_requested ... ok
+test service::tests::a_stale_probe_with_a_missing_executable_is_forgotten ... ok
+
+test result: ok. 57 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/vendor_checksums.rs (target/debug/build/oneclient_java/bf5e63217e863e5d/out/vendor_checksums-bf5e63217e863e5d)
+
+running 2 tests
+test every_vendor_publishes_a_usable_checksum ... ignored, requires network
+test liberica_publishes_sha1_and_the_rest_publish_sha256 ... ignored, requires network
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/oneclient_macro/46ebd95a7d035882/out/oneclient_macro-46ebd95a7d035882)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/oneclient_mc/97d1df62edbfe4e3/out/oneclient_mc-97d1df62edbfe4e3)
+
+running 69 tests
+test arguments::tests::a_32_bit_runtime_never_gets_zgc ... ok
+test arguments::tests::a_large_heap_still_gets_zgc ... ok
+test arguments::tests::a_java_7_runtime_is_left_untouched ... ok
+test arguments::tests::a_large_heap_without_spare_ram_gets_g1 ... ok
+test arguments::tests::a_java_8_runtime_gets_g1 ... ok
+test arguments::tests::a_custom_collector_keeps_compact_headers ... ok
+test arguments::tests::a_collector_in_the_custom_arguments_replaces_ours ... ok
+test arguments::tests::a_custom_heap_limit_drops_our_soft_max ... ok
+test arguments::tests::a_low_core_machine_gets_g1_rather_than_zgc ... ok
+test arguments::tests::a_modern_runtime_gets_the_full_set ... ok
+test arguments::tests::a_small_heap_gets_g1_rather_than_zgc ... ok
+test arguments::tests::a_tiny_profile_never_starts_above_its_ceiling ... ok
+test arguments::tests::an_embedded_placeholder_keeps_its_surrounding_text ... ok
+test arguments::tests::a_tolerated_missing_library_keeps_its_expected_path ... ok
+test arguments::tests::an_empty_quoted_value_survives ... ok
+test arguments::tests::an_unknown_placeholder_is_left_alone_rather_than_dropped ... ok
+test arguments::tests::blank_input_contributes_nothing ... ok
+test arguments::tests::compact_headers_arrive_on_24_whichever_collector_is_chosen ... ok
+test arguments::tests::an_osx_ruled_loader_flag_reaches_the_jvm_only_on_macos ... ok
+test arguments::tests::a_loader_on_a_legacy_version_still_gets_a_classpath ... ok
+test arguments::tests::distinct_tweakers_both_survive ... ok
+test arguments::tests::a_legacy_version_gets_the_profile_resolution ... ok
+test arguments::tests::each_flag_becomes_its_own_argument ... ok
+test arguments::tests::a_loader_game_argument_does_not_replace_the_legacy_string ... ok
+test arguments::tests::quotes_hold_a_value_with_spaces_together ... ok
+test arguments::tests::string_deduplication_is_never_added ... ok
+test arguments::tests::a_loader_repeating_the_legacy_string_is_not_passed_twice ... ok
+test arguments::tests::the_versions_told_to_upgrade_still_get_a_tuned_collector ... ok
+test arguments::tests::unrelated_custom_arguments_leave_the_collector_alone ... ok
+test arguments::tests::zgc_is_asked_for_a_young_generation_only_before_23 ... ok
+test install::tests::a_manifest_that_is_only_a_wildcard_still_covers_every_version ... ok
+test install::tests::a_complete_assets_tree_needs_no_repair ... ok
+test arguments::tests::game_arguments_are_split_after_fullscreen ... ok
+test arguments::tests::a_missing_classpath_jar_names_the_library_it_could_not_find ... ok
+test arguments::tests::the_collector_is_selected_but_not_sized ... ok
+test install::tests::a_format_bump_moves_the_cached_version_info ... ok
+test install::tests::a_shared_legacy_profile_only_stands_in_for_its_own_loader ... ok
+test install::tests::a_manifest_without_a_wildcard_resolves_per_game_version ... ok
+test arguments::tests::a_legacy_asm_bundle_stays_when_nothing_supersedes_it ... ok
+test install::tests::a_changed_processor_library_counts_as_changed_input ... ok
+test arguments::tests::every_experimental_option_sits_after_the_unlock ... ok
+test arguments::tests::a_natives_only_library_is_not_a_classpath_entry ... ok
+test arguments::tests::a_legacy_asm_bundle_loses_to_the_split_modules ... ok
+test install::tests::a_deleted_objects_directory_asks_for_a_repair ... ok
+test arguments::tests::a_newer_bundle_does_not_outrank_an_older_split_module ... ok
+test install::tests::a_deleted_assets_index_asks_for_a_repair ... ok
+test install::tests::a_wildcard_only_supplies_loaders_for_versions_the_manifest_lists ... ok
+test install::tests::a_natives_only_library_has_no_main_jar_to_fetch ... ok
+test install::tests::old_versions_keep_their_assets_in_a_flat_tree ... ok
+test install::tests::natives_cover_reads_explicit_classifiers ... ok
+test install::tests::size_check_accepts_a_complete_file ... ok
+test install::tests::natives_cover_follows_a_rule_swapped_library ... ok
+test install::tests::natives_cover_ignores_optional_natives ... ok
+test manifest::tests::the_concrete_entries_are_the_supported_set ... ok
+test manifest::tests::the_version_list_drops_the_placeholder_rather_than_going_unbounded ... ok
+test install::tests::size_check_falls_back_to_presence_without_a_manifest_size ... ok
+test profile::tests::entry_past_ttl_is_not_fresh ... ok
+test install::tests::natives_cover_needs_a_build_for_the_native_arch ... ok
+test manifest::tests::a_failed_background_fetch_keeps_what_the_store_already_has ... ok
+test manifest::tests::a_manifest_of_nothing_but_placeholders_covers_everything ... ok
+test install::tests::size_check_rejects_a_truncated_file ... ok
+test install::tests::size_check_rejects_a_missing_file ... ok
+test install::tests::an_index_that_is_a_directory_is_not_mistaken_for_a_file ... ok
+test profile::tests::legacy_cache_entry_loads_and_revalidates ... ok
+test install::tests::launching_anyway_is_allowed ... ok
+test install::tests::a_complete_install_asks_nothing ... ok
+test install::tests::dismissing_the_prompt_cancels_the_launch ... ok
+test profile::tests::fresh_cache_entry_is_served_without_network ... ok
+test install::tests::a_bus_with_nobody_listening_cancels_rather_than_launching ... ok
+
+test result: ok. 69 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running unittests src/lib.rs (target/debug/build/oneclient_net/04dce2e51c138b0e/out/oneclient_net-04dce2e51c138b0e)
+
+running 23 tests
+test config::tests::allows_host_is_false_when_no_custom_endpoint_is_set ... ok
+test config::tests::allows_host_requires_the_same_port ... ok
+test config::tests::meta_url_base_never_keeps_a_trailing_slash ... ok
+test config::tests::allows_host_ignores_hosts_that_were_not_configured ... ok
+test config::tests::blank_overrides_fall_back_to_defaults ... ok
+test config::tests::allows_host_matches_a_configured_local_endpoint ... ok
+test config::tests::plus_url_override_applies_only_to_plus ... ok
+test config::tests::overrides_replace_defaults ... ok
+test download::tests::a_download_dropped_while_its_scratch_is_created_leaves_no_file ... ok
+test service::tests::does_not_override_explicit_key ... ok
+test service::tests::attaches_key_to_curseforge_api_and_cdn ... ok
+test service::tests::ignores_unrelated_and_insecure_hosts ... ok
+test service::tests::missing_configuration_blocks_api_but_allows_public_cdn ... ok
+test download::tests::a_download_leaves_finishing_its_progress_to_the_caller ... ok
+test download::tests::a_cancelled_ranged_download_leaves_no_scratch_file ... ok
+test download::tests::a_trickling_connection_is_resumed_on_a_new_one ... ok
+test download::tests::large_files_download_in_ranges_and_verify ... ok
+test download::tests::ranged_progress_counts_every_part ... ok
+test download::tests::a_ranged_body_that_fails_verification_is_not_published ... ok
+test download::tests::a_server_that_mishandles_ranges_still_gets_the_file_in_one_piece ... ok
+test download::tests::a_link_slow_on_every_connection_stops_reconnecting ... ok
+test download::tests::a_mislabelled_range_is_not_trusted ... ok
+test download::tests::a_single_stream_cannot_outlast_the_overall_limit ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.44s
+
+     Running unittests src/lib.rs (target/debug/build/oneclient_polyplus/0626a09ddb3cf988/out/oneclient_polyplus-0626a09ddb3cf988)
+
+running 42 tests
+test api::tests::parses_pet_slot ... ok
+test api::tests::serializes_equip_changes ... ok
+test models::tests::status_body_round_trips_with_the_server_shape ... ok
+test api::tests::serializes_outfit_update ... ok
+test api::tests::extracts_texture_hashes ... ok
+test api::tests::builds_cape_front_and_stripes ... ok
+test colors::tests::answers_reach_the_request_they_name ... ok
+test api::tests::variant_for_skin_picks_sibling ... ok
+test api::tests::parses_outfits ... ok
+test models::tests::incoming_invites_read_the_game_and_tolerate_nulls ... ok
+test packets::tests::parses_a_server_error ... ok
+test api::tests::parses_applied_outfit ... ok
+test api::tests::bundle_sale_prices ... ok
+test packets::tests::cosmetic_packets_do_not_break_the_stream ... ok
+test api::tests::parses_nameplates_and_effects ... ok
+test api::tests::store_ui_variants_dedupe ... ok
+test models::tests::party_chats_are_their_own_shared_kind ... ok
+test api::tests::cosmetic_ui_variants_dedupe ... ok
+test models::tests::unknown_group_kinds_do_not_fail_the_list ... ok
+test packets::tests::a_subscription_snapshot_lists_the_live_players ... ok
+test api::tests::parses_sale_info ... ok
+test api::tests::parses_player_cosmetics ... ok
+test party::tests::reads_the_backend_error_message ... ok
+test packets::tests::subscribing_matches_the_server_shape ... ok
+test party::tests::ignores_unrelated_packets_and_tolerates_new_variants ... ok
+test party::tests::reads_the_party_chat_group ... ok
+test session::tests::failures_back_off_up_to_the_cap_and_any_connection_resets_the_wait ... ok
+test party::tests::parses_party_updated_from_the_backend_shape ... ok
+test session::tests::only_a_signed_in_microsoft_account_with_a_token_is_usable ... ok
+test packets::tests::parses_a_group_message ... ok
+test session::tests::a_live_invite_keeps_its_id_and_status ... ok
+test session::tests::cosmetic_traffic_stays_off_the_bus ... ok
+test session::tests::group_messages_reach_the_bus ... ok
+test tests::a_rejected_login_says_nothing_about_the_resource ... ok
+test tests::an_api_failure_reports_its_status ... ok
+test tests::base_url_follows_the_pushed_setting ... ok
+test tests::a_rejected_websocket_handshake_counts_as_unauthorized ... ok
+test session::tests::server_ids_are_random_20_byte_hex ... ok
+test session::tests::party_packets_reach_the_lobby_over_the_chat_socket ... ok
+test session::tests::colors_are_read_and_saved_over_the_live_session ... ok
+test session::tests::watched_friends_are_subscribed_and_kept_in_step ... ok
+test session::tests::pings_on_every_interval_and_stops_when_the_server_closes ... ok
+
+test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running unittests src/lib.rs (target/debug/build/polyio/33832eb1608a8849/out/polyio-33832eb1608a8849)
+
+running 30 tests
+test file::tests::temp_sibling_names_round_trip ... ok
+test file::tests::ensure_under_skips_roots_that_do_not_exist ... ok
+test file::tests::ensure_under_accepts_a_path_inside_a_root ... ok
+test file::tests::ensure_under_rejects_a_traversal_out_of_every_root ... ok
+test file::tests::a_missing_target_is_stored_as_given ... ok
+test file::tests::write_buffer_falls_back_without_a_length ... ok
+test file::tests::a_link_target_is_stored_resolved ... ok
+test file::tests::write_atomic_creates_missing_parents ... ok
+test hash::tests::a_hash_of_the_wrong_shape_is_not_well_formed ... ok
+test hash::tests::checksum_comparison_ignores_case_and_padding ... ok
+test file::tests::sweep_ignores_a_missing_directory ... ok
+test file::tests::sweep_removes_only_abandoned_scratch_files ... ok
+test hash::tests::checksum_streams_match_their_one_shot_digests ... ok
+test hash::tests::normalize_hash_trims_and_lowercases ... ok
+test file::tests::write_stream_leaves_nothing_when_the_stream_dies ... ok
+test file::tests::write_buffer_fits_the_file ... ok
+test file::tests::copy_dir_excludes_only_at_the_top_level ... ok
+test file::tests::write_stream_publishes_only_a_complete_file ... ok
+test hash::tests::sha1_bytes_matches_known_vector ... ok
+test hash::tests::stream_and_oneshot_agree ... ok
+test file::tests::write_stream_keeps_the_old_file_when_a_rewrite_fails ... ok
+test file::tests::write_atomic_replaces_and_leaves_no_scratch_files ... ok
+test file::tests::a_private_write_replaces_a_readable_file_with_an_owner_only_one ... ok
+test hash::tests::one_read_gives_both_file_digests ... ok
+test archive::extraction_safety_tests::absolute_and_parent_paths_are_rejected_on_every_platform ... ok
+test archive::extraction_safety_tests::an_existing_symlink_cannot_redirect_extraction ... ok
+test archive::extraction_safety_tests::replacing_a_hard_link_does_not_modify_its_other_target ... ok
+test archive::extraction_safety_tests::a_failed_entry_preserves_the_original_file ... ok
+test archive::limit_tests::extraction_stops_at_the_limit ... ok
+test archive::tests::an_oversized_entry_is_refused_instead_of_read ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.51s
+
+   Doc-tests oneclient_app
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests oneclient_auth
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests oneclient_cluster
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests oneclient_common
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests oneclient_content
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests oneclient_core
+
+running 1 test
+test packages/oneclient_core/src/reporting.rs - reporting::drop_opted_out_events (line 20) ... ignored
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.40s; merged doctests compilation took 0.40s
+   Doc-tests oneclient_db
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests oneclient_discord
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests oneclient_events
+
+running 2 tests
+test packages/oneclient_events/src/bus.rs - bus::EventBus::notify (line 45) ... ignored
+test packages/oneclient_events/src/prompt.rs - prompt::Prompt (line 88) ... ignored
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.22s; merged doctests compilation took 0.21s
+   Doc-tests oneclient_java
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests oneclient_macro
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests oneclient_mc
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests oneclient_net
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests oneclient_polyplus
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests polyio
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+

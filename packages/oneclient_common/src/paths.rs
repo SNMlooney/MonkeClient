@@ -5,14 +5,14 @@ use std::sync::OnceLock;
 use crate::domain::{ContentType, ProviderId};
 use crate::error::{PathsError, PathsResult};
 
-const QUALIFIER: &str = "org";
-const ORGANIZATION: &str = "Polyfrost";
+const QUALIFIER: &str = "com";
+const ORGANIZATION: &str = "MonkeClient";
 
 #[cfg(not(debug_assertions))]
-const APPLICATION: &str = "OneClient";
+const APPLICATION: &str = "MonkeClient";
 
 #[cfg(debug_assertions)]
-const APPLICATION: &str = "OneClient-dev";
+const APPLICATION: &str = "MonkeClient-dev";
 
 pub const SETTINGS_FILE: &str = "settings.json";
 pub const DATABASE_FILE: &str = "user_data.db";
@@ -295,6 +295,26 @@ mod tests {
     use std::ffi::OsStr;
 
     #[test]
+    fn independent_identity_cannot_resolve_upstream_data() {
+        assert_eq!(QUALIFIER, "com");
+        assert_eq!(ORGANIZATION, "MonkeClient");
+        assert!(APPLICATION.starts_with("MonkeClient"));
+        let directory = standard_dir().unwrap();
+        assert!(
+            !directory
+                .iter()
+                .any(|part| part == OsStr::new("Polyfrost") || part == OsStr::new("OneClient"))
+        );
+        assert!(
+            legacy_dir()
+                .unwrap()
+                .to_string_lossy()
+                .to_lowercase()
+                .contains("monkeclient")
+        );
+    }
+
+    #[test]
     fn a_shared_group_name_cannot_leave_the_shared_folder() {
         assert!(is_shared_group_name("Survival"));
         assert!(is_shared_group_name("My Friends (2)"));
@@ -314,7 +334,7 @@ mod tests {
         assert_eq!(
             tail,
             vec![OsStr::new(APPLICATION), OsStr::new(ORGANIZATION)],
-            "every Polyfrost product shares one folder and takes a single name inside it"
+            "every MonkeClient build shares one folder and takes a single name inside it"
         );
     }
 
@@ -336,9 +356,9 @@ mod tests {
         assert_eq!(
             APPLICATION,
             if cfg!(debug_assertions) {
-                "OneClient-dev"
+                "MonkeClient-dev"
             } else {
-                "OneClient"
+                "MonkeClient"
             }
         );
     }

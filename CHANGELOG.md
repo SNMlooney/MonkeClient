@@ -1,3 +1,13 @@
+# MonkeClient changes
+
+## 0.1.0-alpha — in development
+
+Independent branding, isolated data and desktop identity, purple dark theme, About and Performance pages, session download/activity view, scoped account privacy, credential diagnostic redaction, private settings writes, and safe local development scripts. Upstream application updating and default telemetry destinations disabled. Independent Microsoft registration remains a release blocker. See DEVELOPMENT_REPORT.md for verification.
+
+---
+
+The upstream release history below is preserved for attribution and provenance. Its version numbers describe OneClient, not MonkeClient.
+
 ## 2.14.0 (2026-11-30)
 
 ### Features

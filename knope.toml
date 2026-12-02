@@ -11,9 +11,6 @@ change_templates = [
   "- $summary",
 ]
 
-[github]
-owner = "Polyfrost"
-repo = "OneLauncher"
 
 [[workflows]]
 name = "prepare-release"

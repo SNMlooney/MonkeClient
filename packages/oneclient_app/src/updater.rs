@@ -5,7 +5,7 @@ use oneclient_events::{Choice, EventBus, Prompt};
 use oneclient_java::{HostArch, HostOs, HostTarget};
 use uuid::Uuid;
 
-use crate::constants::{RELEASES_URL, UPDATER_ENDPOINT, UPDATER_PUBKEY};
+use crate::constants::{RELEASES_URL, UPDATE_SOURCE};
 use crate::i18n::{t, tf};
 
 pub const UPDATE_CHOICE_INSTALL: &str = "update.install";
@@ -142,10 +142,14 @@ fn can_self_update() -> bool {
 }
 
 fn check_for_update() -> anyhow::Result<Option<Update>> {
+    let Some((endpoint, public_key)) = UPDATE_SOURCE else {
+        tracing::debug!("MonkeClient automatic updates are unavailable in this alpha");
+        return Ok(None);
+    };
     let current: cargo_packager_updater::semver::Version = env!("CARGO_PKG_VERSION").parse()?;
     let config = Config {
-        endpoints: vec![UPDATER_ENDPOINT.parse()?],
-        pubkey: UPDATER_PUBKEY.into(),
+        endpoints: vec![endpoint.parse()?],
+        pubkey: public_key.into(),
         // The NSIS installer recreates the desktop and start menu shortcuts on every passive
         // install unless told not to, which brings back a shortcut the user deleted
         windows: Some(WindowsConfig {
@@ -230,6 +234,12 @@ async fn download_and_install(update: Update, events: EventBus) -> anyhow::Resul
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn independent_alpha_has_no_update_source() {
+        assert!(check_for_update().unwrap().is_none());
+        assert!(UPDATE_SOURCE.is_none());
+    }
 
     #[test]
     fn only_an_emulated_windows_x64_build_moves_to_arm64() {

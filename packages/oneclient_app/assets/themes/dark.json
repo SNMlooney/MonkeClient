@@ -1,14 +1,14 @@
 {
-  "name": "PolyGlass Dark",
+  "name": "Monke Dark",
   "colors": {
     "light": false,
-    "page": "#11171C",
-    "page_elevated": "#151C22",
-    "card": "#1A2229",
-    "component": "#1A2229",
-    "border": "#FFFFFF1A",
-    "text": "#D5DBFF",
-    "text_secondary": "#757883",
-    "accent": "#2B4BFF"
+    "page": "#0D0B12",
+    "page_elevated": "#111019",
+    "card": "#191522",
+    "component": "#211B2D",
+    "border": "#30283D",
+    "text": "#F5F3FF",
+    "text_secondary": "#A9A3B5",
+    "accent": "#8B5CF6"
   }
 }

@@ -15,6 +15,27 @@ use crate::state::{GameState as GameSnapshot, LauncherInit};
 use oneclient_core::clusters::{Cluster, DirTarget};
 use oneclient_events::LaunchStage;
 
+/// Read account availability once at the top level of each launch surface.
+pub fn use_launch_account_ready() -> bool {
+    let account = crate::hooks::use_current_account();
+    crate::hooks::try_default_account(&account).is_some_and(|account| !account.needs_sign_in())
+}
+
+pub fn account_launch_state(
+    state: (&'static str, bool),
+    account_ready: bool,
+    sign_in_configured: bool,
+) -> (&'static str, bool) {
+    if !state.1 || account_ready {
+        return state;
+    }
+    if sign_in_configured {
+        ("Sign in to play", false)
+    } else {
+        ("Sign-in disabled", false)
+    }
+}
+
 pub fn launch_button_state(
     game: &GameSnapshot,
     cluster_id: i64,
@@ -69,13 +90,41 @@ pub fn launch_syncing(launcher: &LauncherInit, uses_bundles: bool) -> bool {
 }
 
 pub(crate) use analytics::{analytics_body, analytics_placeholder};
-pub use clusters::{Clusters, ExportInstanceModal};
 pub(crate) use clusters::{
     BUNDLE_CARD_H, BUNDLE_COLUMNS, CellCard, ClusterPickerButton, ClusterPickerModal,
-    CreateInstanceModal, DeleteInstanceModal, bundle_blurb, cell_card, file_keys,
-    package_names,
+    CreateInstanceModal, DeleteInstanceModal, bundle_blurb, cell_card, file_keys, package_names,
 };
+pub use clusters::{Clusters, ExportInstanceModal};
 pub use debug::Debug;
 pub use home::Home;
 pub use stats::Stats;
 pub use wardrobe::Wardrobe;
+
+#[cfg(test)]
+mod account_launch_tests {
+    use super::account_launch_state;
+
+    #[test]
+    fn missing_account_explains_sign_in_availability() {
+        assert_eq!(
+            account_launch_state(("Launch", true), false, false),
+            ("Sign-in disabled", false)
+        );
+        assert_eq!(
+            account_launch_state(("Launch", true), false, true),
+            ("Sign in to play", false)
+        );
+    }
+
+    #[test]
+    fn legitimate_cached_accounts_and_game_progress_are_preserved() {
+        assert_eq!(
+            account_launch_state(("Launch", true), true, false),
+            ("Launch", true)
+        );
+        assert_eq!(
+            account_launch_state(("Running", false), false, false),
+            ("Running", false)
+        );
+    }
+}

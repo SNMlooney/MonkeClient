@@ -4,6 +4,7 @@ description = "Locating, probing and installing Java runtimes"
 version.workspace = true
 license.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 repository.workspace = true
 documentation.workspace = true
 readme.workspace = true

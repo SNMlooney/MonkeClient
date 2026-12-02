@@ -17,20 +17,22 @@ pub enum MinecraftAuthStep {
 
 #[derive(Debug, thiserror::Error)]
 pub enum MinecraftAuthError {
+    #[error(
+        "Microsoft sign-in is unavailable in this build: MonkeClient requires its own approved Microsoft application ID (MONKECLIENT_MICROSOFT_CLIENT_ID)."
+    )]
+    ClientNotConfigured,
     #[error("failed to serialize JSON during MSA step {step:?}: {source}")]
     SerializeError {
         step: MinecraftAuthStep,
         #[source]
         source: serde_json::Error,
     },
+    // Parser messages can echo token-bearing field values. Keep only the stage/status.
     #[error(
-        "failed to deserialize JSON during MSA step {step:?}: {source}! status {status_code} - body: {raw}"
+        "Invalid authentication response during {step:?} (HTTP {status_code}). Try signing in again."
     )]
     DeserializeError {
         step: MinecraftAuthStep,
-        raw: String,
-        #[source]
-        source: serde_json::Error,
         status_code: reqwest::StatusCode,
     },
     // Rendered via `error_chain` reqwest's `Display` names only the URL and the

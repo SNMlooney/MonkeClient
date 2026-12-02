@@ -30,7 +30,16 @@ pub struct MicrosoftLogin {
 }
 
 impl MicrosoftLogin {
+    pub fn available() -> bool {
+        !oneclient_common::constants::MICROSOFT_CLIENT_ID
+            .trim()
+            .is_empty()
+    }
+
     pub fn start(&self) {
+        if !Self::available() {
+            return;
+        }
         let mut cancelled = self.cancelled;
         cancelled.set(false);
         self.begin.mutate(());
@@ -110,6 +119,7 @@ pub fn use_microsoft_login() -> MicrosoftLogin {
     let error_info = mutation_err_info(&finish).or_else(|| mutation_err_info(&begin));
     let (error, error_guidance) = match error_info {
         Some(info) => (Some(info.message), info.guidance),
+        None if !MicrosoftLogin::available() => (Some("Microsoft sign-in is disabled in this alpha build. An independently approved application registration is required.".into()), None),
         None => (None, None),
     };
 

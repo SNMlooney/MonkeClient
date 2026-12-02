@@ -9,6 +9,7 @@ pub mod memory;
 pub mod os_ext;
 pub mod patch;
 pub mod paths;
+pub mod performance;
 pub mod process;
 pub mod search;
 pub mod version;

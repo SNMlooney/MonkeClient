@@ -1,0 +1,45 @@
+Using rustc 1.100.1 (20ddd0171 2026-11-25)
+Using rustc 1.100.1 (20ddd0171 2026-11-25)
+warning: unused workspace dependency `byteorder`
+   --> Cargo.toml:100:1
+    |
+100 | byteorder = {version = "=1.5.0"}
+    | ^^^^^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `byteorder`
+warning: unused workspace dependency `p256`
+   --> Cargo.toml:103:1
+    |
+103 | p256 = {version = "=0.14.0", features = ["ecdsa", "pkcs8"]}
+    | ^^^^
+    |
+help: consider removing the workspace dependency `p256`
+warning: workspace (manifest) generated 2 warnings
+   Compiling oneclient_net v0.1.0-alpha (<workspace>/packages/oneclient_net)
+   Compiling oneclient_app v0.1.0-alpha (<workspace>/packages/oneclient_app)
+   Compiling oneclient_auth v0.1.0-alpha (<workspace>/packages/oneclient_auth)
+   Compiling oneclient_java v0.1.0-alpha (<workspace>/packages/oneclient_java)
+   Compiling oneclient_polyplus v0.1.0-alpha (<workspace>/packages/oneclient_polyplus)
+   Compiling oneclient_cluster v0.1.0-alpha (<workspace>/packages/oneclient_cluster)
+   Compiling oneclient_content v0.1.0-alpha (<workspace>/packages/oneclient_content)
+   Compiling oneclient_mc v0.1.0-alpha (<workspace>/packages/oneclient_mc)
+   Compiling oneclient_core v0.1.0-alpha (<workspace>/packages/oneclient_core)
+warning: unreachable call
+  --> packages/oneclient_app/src/routes.rs:34:10
+   |
+34 | #[derive(Routable, Debug, Clone, PartialEq)]
+   |          ^^^^^^^^
+   |          |
+   |          unreachable call
+   |          any code following this expression is unreachable
+   |
+   = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+   = note: this warning originates in the derive macro `Routable` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `oneclient_app` (lib) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2m 48s
+Debug binary: <workspace>/target/debug/oneclient_app
+Archive: <workspace>/target/dist/MonkeClient-linux-x86_64-0.1.0-alpha-debug.tar.gz
+Staging retained for inspection: <workspace>/target/dist/stage.SyBJNsD1
+This archive uses host native libraries. It is not an AppImage or an installed package.

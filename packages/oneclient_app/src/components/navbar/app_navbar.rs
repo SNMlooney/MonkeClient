@@ -181,9 +181,9 @@ fn navbar_center(is_small: bool) -> impl IntoElement {
             over_art,
         })
         .child(NavLink {
-            active: route == Route::Wardrobe {},
-            target: NavTarget::Route(Route::Wardrobe {}),
-            nav_label: t("oneclient.components.navbar.wardrobe"),
+            active: route == Route::SettingsPerformance {},
+            target: NavTarget::Route(Route::SettingsPerformance {}),
+            nav_label: "Performance",
             over_art,
         })
 }
@@ -363,6 +363,14 @@ impl Component for NavbarRight {
                     .child(social_icon(unread_chats))
                     .on_press(toggle_social)
             }))
+            .child(
+                super::navbar_button(foreground)
+                    .tooltip("Downloads & activity")
+                    .child(Icon::new(IconType::Download01).size(18.))
+                    .on_press(|_| {
+                        let _ = RouterContext::get().push(Route::SettingsDownloads {});
+                    }),
+            )
             .child(
                 super::navbar_button(foreground)
                     .tooltip(t("oneclient.components.navbar.notifications"))

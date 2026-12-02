@@ -1,0 +1,119 @@
+warning: unused workspace dependency `byteorder`
+   --> Cargo.toml:100:1
+    |
+100 | byteorder = {version = "=1.5.0"}
+    | ^^^^^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `byteorder`
+warning: unused workspace dependency `p256`
+   --> Cargo.toml:103:1
+    |
+103 | p256 = {version = "=0.14.0", features = ["ecdsa", "pkcs8"]}
+    | ^^^^
+    |
+help: consider removing the workspace dependency `p256`
+warning: workspace (manifest) generated 2 warnings
+    Blocking waiting for file lock on build directory
+   Compiling scopeguard v1.2.0
+   Compiling smallvec v1.16.2
+   Compiling simd-adler32 v0.3.10
+   Compiling quote v1.0.47
+   Compiling num-traits v0.2.19
+   Compiling getrandom v0.4.3
+   Compiling serde_core v1.0.229
+   Compiling rustix v1.1.5
+   Compiling log v0.4.34
+   Compiling linux-raw-sys v0.12.1
+   Compiling regex-syntax v0.8.11
+   Compiling mio v1.2.3
+   Compiling either v1.18.0
+   Compiling zerocopy v0.8.59
+   Compiling tracing-core v0.1.36
+   Compiling digest v0.11.3
+   Compiling lock_api v0.4.14
+   Compiling miniz_oxide v0.9.1
+   Compiling tokio-io v0.1.13
+   Compiling serde v1.0.229
+   Compiling parking_lot_core v0.9.12
+   Compiling bytemuck v1.25.2
+   Compiling serde_json v1.0.151
+   Compiling syn v3.0.6
+   Compiling syn v2.0.117
+   Compiling parking_lot v0.12.5
+   Compiling fastrand v2.5.0
+   Compiling hashbrown v0.15.5
+   Compiling uuid v1.26.1
+   Compiling sha1 v0.11.0
+   Compiling sha2 v0.11.0
+   Compiling futures-lite v2.6.1
+   Compiling flate2 v1.1.10
+   Compiling chrono v0.4.45
+   Compiling compression-codecs v0.4.43
+   Compiling regex-automata v0.4.18
+   Compiling xattr v1.6.1
+   Compiling tokio-macros v2.7.2
+   Compiling futures-macro v0.3.34
+   Compiling thiserror-impl v2.0.21
+   Compiling regex v1.13.1
+   Compiling futures-util v0.3.34
+   Compiling tokio v1.53.1
+   Compiling sanitize-filename v0.6.0
+   Compiling thiserror v2.0.21
+   Compiling pin-project-internal v1.1.13
+   Compiling zerocopy-derive v0.8.59
+   Compiling tracing-attributes v0.1.31
+   Compiling binrw_derive v0.15.2
+   Compiling pin-project v1.1.13
+   Compiling tracing v0.1.44
+   Compiling binrw v0.15.2
+   Compiling async-compression v0.4.48
+   Compiling tokio-stream v0.1.19
+   Compiling tokio-util v0.7.19
+   Compiling async-tempfile v0.8.0
+   Compiling async_zip v0.0.19
+   Compiling astral-tokio-tar v0.7.0
+   Compiling polyio v0.1.0-alpha (<workspace>/packages/polyio)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6m 43s
+     Running unittests src/lib.rs (target/debug/build/polyio/6682608b20f39caf/out/polyio-6682608b20f39caf)
+
+running 30 tests
+test file::tests::ensure_under_accepts_a_path_inside_a_root ... ok
+test file::tests::temp_sibling_names_round_trip ... ok
+test file::tests::ensure_under_skips_roots_that_do_not_exist ... ok
+test file::tests::ensure_under_rejects_a_traversal_out_of_every_root ... ok
+test file::tests::a_missing_target_is_stored_as_given ... ok
+test file::tests::a_link_target_is_stored_resolved ... ok
+test file::tests::write_buffer_falls_back_without_a_length ... ok
+test file::tests::write_buffer_fits_the_file ... ok
+test file::tests::sweep_ignores_a_missing_directory ... ok
+test file::tests::write_stream_keeps_the_old_file_when_a_rewrite_fails ... ok
+test hash::tests::checksum_streams_match_their_one_shot_digests ... ok
+test hash::tests::a_hash_of_the_wrong_shape_is_not_well_formed ... ok
+test file::tests::write_atomic_creates_missing_parents ... ok
+test hash::tests::normalize_hash_trims_and_lowercases ... ok
+test file::tests::write_atomic_replaces_and_leaves_no_scratch_files ... ok
+test file::tests::write_stream_leaves_nothing_when_the_stream_dies ... ok
+test hash::tests::stream_and_oneshot_agree ... ok
+test hash::tests::sha1_bytes_matches_known_vector ... ok
+test hash::tests::checksum_comparison_ignores_case_and_padding ... ok
+test archive::extraction_safety_tests::absolute_and_parent_paths_are_rejected_on_every_platform ... ok
+test file::tests::a_private_write_replaces_a_readable_file_with_an_owner_only_one ... ok
+test file::tests::sweep_removes_only_abandoned_scratch_files ... ok
+test file::tests::write_stream_publishes_only_a_complete_file ... ok
+test file::tests::copy_dir_excludes_only_at_the_top_level ... ok
+test hash::tests::one_read_gives_both_file_digests ... ok
+test archive::extraction_safety_tests::a_failed_entry_preserves_the_original_file ... ok
+test archive::extraction_safety_tests::an_existing_symlink_cannot_redirect_extraction ... ok
+test archive::extraction_safety_tests::replacing_a_hard_link_does_not_modify_its_other_target ... ok
+test archive::limit_tests::extraction_stops_at_the_limit ... ok
+test archive::tests::an_oversized_entry_is_refused_instead_of_read ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.32s
+
+   Doc-tests polyio
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,53 @@
+{
+  "artifacts": "$PROJECT/target/native-smoke/monkeclient-native-akcfo9rs",
+  "scratch": "/tmp/monkeclient-native-akcfo9rs",
+  "binary": "$PROJECT/target/debug/oneclient_app",
+  "scenario": "first-run",
+  "windows": [
+    {
+      "found": true,
+      "pid": 520546,
+      "caption": "MonkeClient",
+      "active": true,
+      "width": 1280,
+      "height": 720,
+      "requested": [
+        1280,
+        720
+      ]
+    },
+    {
+      "found": true,
+      "pid": 520546,
+      "caption": "MonkeClient",
+      "active": true,
+      "width": 1366,
+      "height": 768,
+      "requested": [
+        1366,
+        768
+      ]
+    },
+    {
+      "found": true,
+      "pid": 520546,
+      "caption": "MonkeClient",
+      "active": true,
+      "width": 1920,
+      "height": 1080,
+      "requested": [
+        1920,
+        1080
+      ]
+    }
+  ],
+  "captures": [
+    "$PROJECT/target/native-smoke/monkeclient-native-akcfo9rs/native-1280x720.png",
+    "$PROJECT/target/native-smoke/monkeclient-native-akcfo9rs/native-1366x768.png",
+    "$PROJECT/target/native-smoke/monkeclient-native-akcfo9rs/native-1920x1080.png"
+  ],
+  "pid": 520546,
+  "exit_code": 0,
+  "graceful_close": true,
+  "note": "Native debug QA before owner-supplied Microsoft ID; authentication/gameplay unverified."
+}

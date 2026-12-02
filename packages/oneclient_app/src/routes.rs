@@ -1,6 +1,7 @@
 use freya::prelude::*;
 use freya::router::*;
 
+use crate::components::SettingsDownloads;
 use crate::i18n::t;
 use crate::layout::AppShell;
 use crate::layout::ClusterShell;
@@ -18,15 +19,15 @@ use crate::view::{
             ClusterSettings, ClusterShaders, ClusterTextures, ClusterWorlds, ProcessLogs,
         },
         settings::{
-            SettingsAccounts, SettingsApis, SettingsAppearance, SettingsChangelog,
+            SettingsAbout, SettingsAccounts, SettingsApis, SettingsAppearance, SettingsChangelog,
             SettingsDeveloper, SettingsJava, SettingsLanguage, SettingsLauncher, SettingsMinecraft,
-            SettingsStorage, SettingsThemeEditor,
+            SettingsPerformance, SettingsStorage, SettingsThemeEditor,
         },
     },
     onboarding::{
-        OnboardingAccount, OnboardingBundlePicker, OnboardingBundles, OnboardingLanguage, OnboardingLocation,
-        OnboardingMigration, OnboardingPreferences, OnboardingSummary, OnboardingTerms,
-        OnboardingWelcome,
+        OnboardingAccount, OnboardingBundlePicker, OnboardingBundles, OnboardingLanguage,
+        OnboardingLocation, OnboardingMigration, OnboardingPreferences, OnboardingSummary,
+        OnboardingTerms, OnboardingWelcome,
     },
 };
 
@@ -108,6 +109,12 @@ pub enum Route {
             Debug {},
 
             #[layout(SettingsShell)]
+                #[route("/app/settings/downloads")]
+                SettingsDownloads {},
+                #[route("/app/settings/about")]
+                SettingsAbout {},
+                #[route("/app/settings/performance")]
+                SettingsPerformance {},
                 #[route("/app/settings/appearance")]
                 SettingsAppearance {},
                 #[route("/app/settings/appearance/theme/:id")]
@@ -151,9 +158,7 @@ impl Route {
             Route::OnboardingLanguage { .. } => t("oneclient.routes.onboarding_language"),
             Route::OnboardingAccount { .. } => t("oneclient.routes.onboarding_account"),
             Route::OnboardingPreferences { .. } => t("oneclient.routes.onboarding_preferences"),
-            Route::OnboardingBundlePicker { .. } => {
-                t("oneclient.routes.onboarding_bundle_picker")
-            }
+            Route::OnboardingBundlePicker { .. } => t("oneclient.routes.onboarding_bundle_picker"),
             Route::OnboardingBundles { .. } => t("oneclient.routes.onboarding_bundles"),
             Route::OnboardingSummary { .. } => t("oneclient.routes.onboarding_summary"),
             Route::Home { .. } => t("oneclient.routes.home"),
@@ -173,6 +178,9 @@ impl Route {
             Route::Wardrobe { .. } => t("oneclient.routes.wardrobe"),
             Route::Stats { .. } => t("oneclient.routes.stats"),
             Route::Debug { .. } => t("oneclient.routes.debug"),
+            Route::SettingsDownloads { .. } => "Downloads & activity",
+            Route::SettingsAbout { .. } => "About MonkeClient",
+            Route::SettingsPerformance { .. } => "Performance",
             Route::SettingsAppearance { .. } => t("oneclient.routes.settings_appearance"),
             Route::SettingsThemeEditor { .. } => t("oneclient.routes.settings_theme_editor"),
             Route::SettingsMinecraft { .. } => t("oneclient.routes.settings_minecraft"),
@@ -203,4 +211,3 @@ pub fn push_from_global_task(router: &freya::router::RouterContext, route: &Rout
         let _ = router.push(freya::router::NavigationTarget::<String>::Internal(target));
     }
 }
-

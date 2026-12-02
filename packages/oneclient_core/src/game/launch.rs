@@ -252,6 +252,13 @@ async fn start(
 
     let global = state.settings.read().global_game_settings.clone();
     let profile = state.clusters.resolve_settings(&global, &cluster).await?;
+    oneclient_common::performance::validate_memory_mb(
+        profile
+            .mem_max
+            .unwrap_or_else(oneclient_common::default_mem_max),
+        oneclient_common::total_ram_mb(),
+    )
+    .map_err(|reason| crate::LauncherError::InvalidSettingsProfile { reason })?;
 
     let mc_version = oneclient_common::version::normalize_mc_version_input(&cluster.mc_version);
 
@@ -571,7 +578,11 @@ async fn start(
     let header = format!(
         "OneClient {} ({})\nOS: {} {}\nGame Version: {}\nGame Loader: {loader}\nJava: {} ({java_name})\nPWD: {}\nCommand: {}\n\n",
         env!("CARGO_PKG_VERSION"),
-        if cfg!(debug_assertions) { "debug" } else { "release" },
+        if cfg!(debug_assertions) {
+            "debug"
+        } else {
+            "release"
+        },
         sysinfo::System::kernel_long_version(),
         std::env::consts::ARCH,
         cluster.mc_version,

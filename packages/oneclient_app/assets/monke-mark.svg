@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>MonkeClient monkey mark</title>
+  <rect width="128" height="128" rx="30" fill="#0D0B12"/>
+  <circle cx="26" cy="65" r="19" fill="#8B5CF6"/>
+  <circle cx="102" cy="65" r="19" fill="#8B5CF6"/>
+  <circle cx="26" cy="65" r="10" fill="#211B2D"/>
+  <circle cx="102" cy="65" r="10" fill="#211B2D"/>
+  <path d="M64 17c-24 0-39 18-39 44v13c0 25 17 39 39 39s39-14 39-39V61c0-26-15-44-39-44Z" fill="#8B5CF6"/>
+  <path d="M64 49C48 30 32 49 35 66l4 21c3 13 14 19 25 19s22-6 25-19l4-21c3-17-13-36-29-17Z" fill="#C4B5FD"/>
+  <rect x="44" y="59" width="9" height="15" rx="4.5" fill="#0D0B12"/>
+  <rect x="75" y="59" width="9" height="15" rx="4.5" fill="#0D0B12"/>
+  <path d="M51 87c7 9 19 9 26 0" stroke="#0D0B12" stroke-width="6" stroke-linecap="round"/>
+  <path d="m59 20 8-10 5 14" fill="#8B5CF6"/>
+</svg>

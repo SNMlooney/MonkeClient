@@ -6,8 +6,8 @@ use oneclient_db::dao::applied_migration as migration_dao;
 use oneclient_db::dao::artifact as artifact_dao;
 use oneclient_db::dao::cluster_bisect as bisect_dao;
 use oneclient_db::dao::cluster_bundle as bundle_dao;
-use oneclient_db::models::{ClusterArtifactRow, ClusterRow};
 use oneclient_db::models::OverrideType;
+use oneclient_db::models::{ClusterArtifactRow, ClusterRow};
 
 use crate::bundles::error::BundleError;
 use crate::bundles::manager::BundlesManager;
@@ -1655,10 +1655,12 @@ pub async fn can_undo_artifact(
     added_at: &str,
     ctx: &ContentCtx,
 ) -> ContentResult<bool> {
-    Ok(artifact_dao::matches_manual_artifact_link(&ctx.db, cluster_id, hash, added_at).await?
-        && clusters_sharing_artifact(cluster_id, hash, ctx)
-            .await?
-            .is_none_or(|count| count <= 1))
+    Ok(
+        artifact_dao::matches_manual_artifact_link(&ctx.db, cluster_id, hash, added_at).await?
+            && clusters_sharing_artifact(cluster_id, hash, ctx)
+                .await?
+                .is_none_or(|count| count <= 1),
+    )
 }
 
 /// The caller holds the exclusive package mutation guard through planning and
@@ -1682,7 +1684,8 @@ pub async fn detach_undo_artifacts(
                 staged.stage(&cluster, &link, content_type, ctx).await?;
             }
             ContentResult::Ok(())
-        }.await;
+        }
+        .await;
         if let Err(err) = prepared {
             staged.rollback().await;
             return Err(err);

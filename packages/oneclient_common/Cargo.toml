@@ -4,6 +4,7 @@ description = "Shared vocabulary for OneClient: paths, constants, platform and c
 version.workspace = true
 license.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 repository.workspace = true
 documentation.workspace = true
 readme.workspace = true

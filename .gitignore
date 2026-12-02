@@ -4,3 +4,12 @@
 OneLauncher.iml
 
 /packages/oneclient_app/icons/generated/
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.auth-test/
+
+__pycache__/

@@ -64,11 +64,17 @@ fn apply_curseforge_auth(
         return Ok(());
     }
 
-    let headers = request.headers_mut();
-    if headers.contains_key(&API_KEY_HEADER) {
+    if request.headers().contains_key(&API_KEY_HEADER) {
         return Ok(());
     }
-
+    if api_key.trim().is_empty() {
+        if request.url().host_str() == Some("api.curseforge.com") {
+            return Err(RequestError::CurseForgeNotConfigured);
+        }
+        // Public CDN files need no key; never send a fabricated or empty credential.
+        return Ok(());
+    }
+    let headers = request.headers_mut();
     let mut value = reqwest::header::HeaderValue::try_from(api_key)?;
     value.set_sensitive(true);
     headers.insert(API_KEY_HEADER, value);
@@ -109,9 +115,8 @@ impl RequestClient {
                 .timeout(std::time::Duration::from_mins(10))
                 .tls_backend_rustls()
                 .user_agent(format!(
-                    "OneClient {} ({})",
-                    env!("CARGO_PKG_VERSION"),
-                    env!("CARGO_PKG_HOMEPAGE")
+                    "MonkeClient/{} (independent OneLauncher fork)",
+                    env!("CARGO_PKG_VERSION")
                 ))
                 .no_hickory_dns()
         };
@@ -327,10 +332,22 @@ mod tests {
 
     fn api_key_of(url: &str) -> Option<String> {
         let mut req = request(url);
-        apply_curseforge_auth(&mut req, oneclient_common::constants::CURSEFORGE_API_KEY).unwrap();
+        apply_curseforge_auth(&mut req, "test-authorized-key").unwrap();
         req.headers()
             .get("x-api-key")
             .map(|v| v.to_str().unwrap().to_string())
+    }
+
+    #[test]
+    fn missing_configuration_blocks_api_but_allows_public_cdn() {
+        let mut api = request("https://api.curseforge.com/v1/mods/search");
+        assert!(matches!(
+            apply_curseforge_auth(&mut api, ""),
+            Err(RequestError::CurseForgeNotConfigured)
+        ));
+        let mut cdn = request("https://edge.forgecdn.net/files/1/2/mod.jar");
+        apply_curseforge_auth(&mut cdn, "").unwrap();
+        assert!(!cdn.headers().contains_key("x-api-key"));
     }
 
     #[test]
@@ -344,7 +361,7 @@ mod tests {
         ] {
             assert_eq!(
                 api_key_of(url).as_deref(),
-                Some(oneclient_common::constants::CURSEFORGE_API_KEY),
+                Some("test-authorized-key"),
                 "expected key on {url}"
             );
         }
@@ -370,7 +387,7 @@ mod tests {
             "x-api-key",
             reqwest::header::HeaderValue::from_static("mine"),
         );
-        apply_curseforge_auth(&mut req, oneclient_common::constants::CURSEFORGE_API_KEY).unwrap();
+        apply_curseforge_auth(&mut req, "test-authorized-key").unwrap();
         assert_eq!(req.headers()["x-api-key"], "mine");
     }
 }

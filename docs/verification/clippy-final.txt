@@ -1,0 +1,218 @@
+warning: unused workspace dependency `byteorder`
+   --> Cargo.toml:100:1
+    |
+100 | byteorder = {version = "=1.5.0"}
+    | ^^^^^^^^^
+    |
+    = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `byteorder`
+warning: unused workspace dependency `p256`
+   --> Cargo.toml:103:1
+    |
+103 | p256 = {version = "=0.14.0", features = ["ecdsa", "pkcs8"]}
+    | ^^^^
+    |
+help: consider removing the workspace dependency `p256`
+warning: workspace (manifest) generated 2 warnings
+    Checking oneclient_net v0.1.0-alpha (<workspace>/packages/oneclient_net)
+   Compiling oneclient_app v0.1.0-alpha (<workspace>/packages/oneclient_app)
+    Checking oneclient_java v0.1.0-alpha (<workspace>/packages/oneclient_java)
+    Checking oneclient_auth v0.1.0-alpha (<workspace>/packages/oneclient_auth)
+    Checking oneclient_content v0.1.0-alpha (<workspace>/packages/oneclient_content)
+    Checking oneclient_mc v0.1.0-alpha (<workspace>/packages/oneclient_mc)
+    Checking oneclient_cluster v0.1.0-alpha (<workspace>/packages/oneclient_cluster)
+    Checking oneclient_polyplus v0.1.0-alpha (<workspace>/packages/oneclient_polyplus)
+    Checking oneclient_core v0.1.0-alpha (<workspace>/packages/oneclient_core)
+warning: unnecessary use of `clone` to create a slice from a reference
+   --> packages/oneclient_core/src/game/folder_packs.rs:425:24
+    |
+425 |         set_enabled_in(&[first.clone()], RP, "Faithful", false, None)
+    |                        ^^^^^^^^^^^^^^^^ help: try: `std::slice::from_ref(&first)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#cloned_ref_to_slice_refs
+    = note: `#[warn(clippy::cloned_ref_to_slice_refs)]` on by default
+
+warning: unnecessary use of `clone` to create a slice from a reference
+   --> packages/oneclient_core/src/game/folder_packs.rs:429:26
+    |
+429 |         assert!(!list_in(&[second.clone()], RP, None).await[0].enabled);
+    |                          ^^^^^^^^^^^^^^^^^ help: try: `std::slice::from_ref(&second)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#cloned_ref_to_slice_refs
+
+warning: unnecessary use of `clone` to create a slice from a reference
+   --> packages/oneclient_core/src/game/folder_packs.rs:431:24
+    |
+431 |         set_enabled_in(&[second.clone()], RP, "Faithful", true, None)
+    |                        ^^^^^^^^^^^^^^^^^ help: try: `std::slice::from_ref(&second)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#cloned_ref_to_slice_refs
+
+warning: unnecessary use of `clone` to create a slice from a reference
+   --> packages/oneclient_core/src/game/folder_packs.rs:434:25
+    |
+434 |         assert!(list_in(&[first.clone()], RP, None).await[0].enabled);
+    |                         ^^^^^^^^^^^^^^^^ help: try: `std::slice::from_ref(&first)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#cloned_ref_to_slice_refs
+
+warning: `oneclient_core` (lib test) generated 4 warnings (run `cargo clippy --fix --lib -p oneclient_core --tests -- ` to apply 4 suggestions)
+warning: duplicated attribute
+   --> packages/oneclient_app/src/routes.rs:143:9
+    |
+143 |         #[end_layout]
+    |         ^^^^^^^^^^^^^
+    |
+note: first defined here
+   --> packages/oneclient_app/src/routes.rs:142:13
+    |
+142 |             #[end_layout]
+    |             ^^^^^^^^^^^^^
+help: remove this attribute
+   --> packages/oneclient_app/src/routes.rs:143:9
+    |
+143 |         #[end_layout]
+    |         ^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#duplicated_attributes
+    = note: `#[warn(clippy::duplicated_attributes)]` on by default
+
+warning: unreachable call
+  --> packages/oneclient_app/src/routes.rs:34:10
+   |
+34 | #[derive(Routable, Debug, Clone, PartialEq)]
+   |          ^^^^^^^^
+   |          |
+   |          unreachable call
+   |          any code following this expression is unreachable
+   |
+   = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+   = note: this warning originates in the derive macro `Routable` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: field assignment outside of initializer for an instance created with Default::default()
+   --> packages/oneclient_app/src/chat.rs:984:9
+    |
+984 |         chat.owner = Some(own);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: consider initializing the variable with `chat::ChatState { owner: Some(own), ..Default::default() }` and removing relevant reassignments
+   --> packages/oneclient_app/src/chat.rs:983:9
+    |
+983 |         let mut chat = ChatState::default();
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#field_reassign_with_default
+    = note: `#[warn(clippy::field_reassign_with_default)]` on by default
+
+warning: field assignment outside of initializer for an instance created with Default::default()
+    --> packages/oneclient_app/src/chat.rs:1590:9
+     |
+1590 |         chat.owner = Some(me);
+     |         ^^^^^^^^^^^^^^^^^^^^^^
+     |
+note: consider initializing the variable with `chat::ChatState { owner: Some(me), ..Default::default() }` and removing relevant reassignments
+    --> packages/oneclient_app/src/chat.rs:1589:9
+     |
+1589 |         let mut chat = ChatState::default();
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#field_reassign_with_default
+
+warning: field assignment outside of initializer for an instance created with Default::default()
+    --> packages/oneclient_app/src/chat.rs:1610:9
+     |
+1610 |         chat.owner = Some(me);
+     |         ^^^^^^^^^^^^^^^^^^^^^^
+     |
+note: consider initializing the variable with `chat::ChatState { owner: Some(me), ..Default::default() }` and removing relevant reassignments
+    --> packages/oneclient_app/src/chat.rs:1609:9
+     |
+1609 |         let mut chat = ChatState::default();
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#field_reassign_with_default
+
+warning: items after a test module
+   --> packages/oneclient_app/src/components/screenshot_viewer.rs:312:1
+    |
+312 |   mod tests {
+    |   ^^^^^^^^^
+...
+323 | / fn chevron_btn(
+324 | |     icon: IconType,
+325 | |     enabled: bool,
+326 | |     on_press: impl Into<EventHandler<Event<PressEventData>>>,
+327 | | ) -> impl IntoElement {
+    | |_____________________^
+...
+353 | / fn header_row(
+354 | |     info: &ScreenshotInfo,
+355 | |     idx: usize,
+356 | |     len: usize,
+357 | |     on_close: impl Into<EventHandler<Event<PressEventData>>>,
+358 | | ) -> impl IntoElement {
+    | |_____________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#items_after_test_module
+    = note: `#[warn(clippy::items_after_test_module)]` on by default
+    = help: move the items to before the test module was defined
+
+warning: unnecessary closure used with `bool::then`
+   --> packages/oneclient_app/src/hooks/search_targets.rs:144:26
+    |
+144 |             .maybe_child(with_search.then(|| SearchField(POPUP)))
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#unnecessary_lazy_evaluations
+    = note: `#[warn(clippy::unnecessary_lazy_evaluations)]` on by default
+help: use `then_some` instead
+    |
+144 -             .maybe_child(with_search.then(|| SearchField(POPUP)))
+144 +             .maybe_child(with_search.then_some(SearchField(POPUP)))
+    |
+
+warning: items after a test module
+   --> packages/oneclient_app/src/view/app/cluster/process_logs.rs:171:1
+    |
+171 | mod tests {
+    | ^^^^^^^^^
+...
+217 | fn not_running() -> Element {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#items_after_test_module
+    = help: move the items to before the test module was defined
+
+warning: `oneclient_app` (lib test) generated 8 warnings (2 duplicates) (run `cargo clippy --fix --lib -p oneclient_app --tests -- ` to apply 3 suggestions)
+warning: `oneclient_app` (lib) generated 2 warnings
+warning: unused dependency `rand`
+  --> packages/oneclient_auth/Cargo.toml:31:1
+   |
+31 | rand.workspace = true
+   | ^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `rand`
+warning: `oneclient_auth` (manifest) generated 1 warning
+warning: unused dependency `async-stream`
+  --> packages/oneclient_core/Cargo.toml:54:1
+   |
+54 | async-stream.workspace = true
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `async-stream`
+warning: unused dependency `tracing-futures`
+  --> packages/oneclient_core/Cargo.toml:42:1
+   |
+42 | tracing-futures.workspace = true
+   | ^^^^^^^^^^^^^^^
+   |
+help: consider removing the dependency on `tracing-futures`
+warning: `oneclient_core` (manifest) generated 2 warnings
+warning: unused dependency `tokio`
+  --> packages/oneclient_discord/Cargo.toml:22:1
+   |
+22 | tokio.workspace = true
+   | ^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `tokio`
+warning: `oneclient_discord` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 23.90s

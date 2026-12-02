@@ -606,7 +606,13 @@ fn load_animation(
 
 impl Component for PlayerModel {
     fn render(&self) -> impl IntoElement {
-        let (profile_skin, profile_slim) = use_player_skin(self.uuid.clone());
+        let private = crate::use_settings_snapshot().settings.streamer_mode;
+        let uuid = if private {
+            uuid::Uuid::nil().to_string()
+        } else {
+            self.uuid.clone()
+        };
+        let (profile_skin, profile_slim) = use_player_skin(uuid);
         let (skin, slim) = self.skin.clone().unwrap_or((profile_skin, profile_slim));
 
         let player = use_hook(|| Rc::new(RefCell::new(Player::default())));
@@ -693,6 +699,9 @@ impl Component for PlayerModel {
         let draw_player = player.clone();
 
         let render_cb = RenderCallback::new(move |ctx: &mut FillRenderContext| {
+            if private {
+                return;
+            }
             let RenderTarget::Background { canvas, .. } = &ctx.target else {
                 return;
             };

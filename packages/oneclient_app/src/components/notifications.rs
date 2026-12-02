@@ -262,7 +262,11 @@ fn task_row(task: &crate::notifications::TaskView) -> impl IntoElement {
         })
         .child(
             label()
-                .text(format!("{percent}%"))
+                .text(if task.total == 0 {
+                    "Size unknown".to_string()
+                } else {
+                    format!("{}%", percent.min(100))
+                })
                 .font_size(text_size(10.))
                 .color(colors::fg_secondary()),
         )
@@ -379,7 +383,24 @@ fn row_extra(
     confirm_link: State<Option<String>>,
 ) -> impl IntoElement {
     if let Some((current, total)) = entry.progress.filter(|_| entry.is_loading) {
-        let frac = (current as f32 / total.max(1) as f32).clamp(0.0, 1.0);
+        if total == 0 {
+            return rect()
+                .vertical()
+                .width(Size::fill())
+                .spacing(5.)
+                .child(
+                    label()
+                        .text(format!(
+                            "{} downloaded · total size unknown",
+                            format_size(current)
+                        ))
+                        .font_size(text_size(11.))
+                        .color(colors::fg_secondary()),
+                )
+                .maybe_child(entry.transfer.map(transfer_footer))
+                .into_element();
+        }
+        let frac = (current as f32 / total as f32).clamp(0.0, 1.0);
         let bar = progress_track(
             frac * 100.0,
             6.,
@@ -540,5 +561,41 @@ fn level_color(level: &Level) -> Color {
     match level {
         Level::Info => colors::fg_primary(),
         Level::Error => colors::danger(),
+    }
+}
+
+/// A full-page view of the same real operation events used by the notification center.
+/// The inbox is session-local; completed entries can be dismissed by the user.
+#[derive(PartialEq)]
+pub struct SettingsDownloads;
+
+impl Component for SettingsDownloads {
+    fn render(&self) -> impl IntoElement {
+        let inbox = use_notifications_snapshot().inbox;
+        let mut entries: Vec<_> = inbox
+            .into_iter()
+            .filter(|entry| !entry.toast_only)
+            .collect();
+        entries.sort_by_key(|entry| (!entry.is_loading, std::cmp::Reverse(entry.id)));
+        let active = entries.iter().filter(|entry| entry.is_loading).count();
+        let mut page = crate::view::app::settings::settings_page()
+            .spacing(12.)
+            .child(label().text("Downloads & activity").font_size(text_size(26.)).font_weight(FontWeight::BOLD))
+            .child(label().text(format!("{active} active operations · Current launcher session"))
+                .color(colors::fg_secondary()))
+            .child(label().text("Live download and installation activity appears here. Retry a failed operation from its original install or launch action. History is kept for this session.")
+                .color(colors::fg_secondary()));
+        if entries.is_empty() {
+            page = page.child(
+                label()
+                    .text("No download or installation activity yet.")
+                    .color(colors::fg_secondary()),
+            );
+        }
+        for (index, entry) in entries.into_iter().enumerate() {
+            let id = entry.id;
+            page = page.child(NotifEntryRow::new(entry, index != 0).key(id));
+        }
+        page
     }
 }

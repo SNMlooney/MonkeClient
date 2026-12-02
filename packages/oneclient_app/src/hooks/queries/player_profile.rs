@@ -10,10 +10,17 @@ const PROFILE_CLEAN: Duration = Duration::from_secs(2 * 60 * 60);
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct FetchPlayerProfileQuery;
 
-#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+#[derive(Clone, PartialEq, Eq, Hash)]
 pub struct PlayerProfileQueryKeys {
     pub uuid: String,
     pub access_token: Option<String>,
+}
+
+impl std::fmt::Debug for PlayerProfileQueryKeys {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("PlayerProfileQueryKeys")
+            .finish_non_exhaustive()
+    }
 }
 
 impl QueryCapability for FetchPlayerProfileQuery {

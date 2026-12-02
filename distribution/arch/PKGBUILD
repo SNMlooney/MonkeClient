@@ -1,0 +1,18 @@
+# Local binary packaging recipe. Build scripts/build-linux.sh first, then copy
+# the files listed in source next to this recipe. No upstream binaries fetched.
+pkgname=monkeclient-local
+pkgver=0.1.0.alpha
+pkgrel=1
+pkgdesc='Independent free and open-source Minecraft launcher (alpha)'
+arch=('x86_64')
+license=('GPL-3.0-only')
+depends=('fontconfig' 'freetype2' 'libglvnd' 'libx11' 'libxcursor' 'libxi' 'libxrandr' 'libxkbcommon' 'libxkbcommon-x11' 'wayland' 'dbus' 'libdecor')
+source=('monkeclient' 'com.monkeclient.launcher.desktop' 'com.monkeclient.launcher.png' 'LICENSE' 'ATTRIBUTION.md')
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP') # local inputs; generate checksums before distribution
+package() {
+  install -Dm755 monkeclient "$pkgdir/usr/bin/monkeclient"
+  install -Dm644 com.monkeclient.launcher.desktop "$pkgdir/usr/share/applications/com.monkeclient.launcher.desktop"
+  install -Dm644 com.monkeclient.launcher.png "$pkgdir/usr/share/icons/hicolor/128x128/apps/com.monkeclient.launcher.png"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 ATTRIBUTION.md "$pkgdir/usr/share/licenses/$pkgname/ATTRIBUTION.md"
+}

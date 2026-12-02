@@ -39,9 +39,10 @@ pub fn validate_memory(validator: InputValidator) {
     let text = validator.text();
 
     let valid = text.is_empty()
-        || text
-            .parse::<u32>()
-            .is_ok_and(|mb| mb <= crate::utils::total_ram_mb());
+        || text.parse::<u32>().is_ok_and(|mb| {
+            oneclient_common::performance::validate_memory_mb(mb, crate::utils::total_ram_mb())
+                .is_ok()
+        });
 
     validator.set_valid(valid);
 }
@@ -322,9 +323,7 @@ impl Component for TextInput {
         card.style_mut().clone_from(&self.style);
 
         let sizer = self.max_grow.map(|max| {
-            card = card
-                .clone()
-                .height(Size::px(text_height().ceil().min(max)));
+            card = card.clone().height(Size::px(text_height().ceil().min(max)));
 
             let text = self.value.read().clone();
             rect()
@@ -525,9 +524,7 @@ mod tests {
     }
 
     fn paragraphs(test: &TestingRunner) -> Vec<Area> {
-        test.find_many(|node, element| {
-            Paragraph::try_downcast(element).map(|_| node.layout().area)
-        })
+        test.find_many(|node, element| Paragraph::try_downcast(element).map(|_| node.layout().area))
     }
 
     fn input_height(test: &TestingRunner) -> f32 {
@@ -605,11 +602,7 @@ mod tests {
         assert!((paragraphs(&test)[1].max_y() - 114.).abs() <= 1.);
 
         for _ in 0..25 {
-            press(
-                &mut test,
-                Key::Named(NamedKey::ArrowUp),
-                Modifiers::empty(),
-            );
+            press(&mut test, Key::Named(NamedKey::ArrowUp), Modifiers::empty());
         }
         assert_eq!(paragraphs(&test)[1].min_y(), 0.);
         enter(&mut test, Modifiers::SHIFT);

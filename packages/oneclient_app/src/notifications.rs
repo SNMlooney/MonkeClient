@@ -1044,7 +1044,7 @@ impl NotificationState {
     ) {
         let done = total > 0 && current >= total;
         let body = progress_body(&label, current, total);
-        let progress = Some((current, total.max(1)));
+        let progress = Some((current, total));
 
         let entry_id = if let Some(&entry_id) = self.progress_entries.get(&id) {
             entry_id
@@ -1737,5 +1737,31 @@ mod grouped_abort_tests {
         });
         assert!(aborted.iter().all(|entry| entry.body != "Complete"));
         assert!(aborted.is_empty());
+    }
+}
+
+#[cfg(test)]
+mod unknown_progress_tests {
+    use super::*;
+
+    #[test]
+    fn bytes_received_without_a_known_size_do_not_imply_completion() {
+        let mut state = NotificationState::default();
+        let mut inbox = Vec::new();
+        let id = Uuid::new_v4();
+        state.handle_progress(&mut inbox, id, "Downloading".into(), 8192, 0);
+        assert_eq!(inbox[0].progress, Some((8192, 0)));
+        assert!(inbox[0].is_loading);
+        assert!(!inbox[0].body.contains('%'));
+        state.handle_progress_complete(
+            &mut inbox,
+            id,
+            "Failed".into(),
+            "Network interrupted".into(),
+            Level::Error,
+        );
+        assert!(!inbox[0].is_loading);
+        assert_eq!(inbox[0].level, Level::Error);
+        assert!(inbox[0].progress.is_none());
     }
 }

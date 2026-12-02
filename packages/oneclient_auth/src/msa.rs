@@ -6,7 +6,6 @@ use base64::prelude::BASE64_URL_SAFE_NO_PAD;
 use chrono::Utc;
 use reqwest::Client;
 use serde::Deserialize;
-use serde::de::Error as DeError;
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -27,8 +26,16 @@ const TOKEN_URL: &str = "https://login.microsoftonline.com/consumers/oauth2/v2.0
 
 const AUTH_STEPS: u64 = 5;
 
+fn require_client_configuration() -> Result<(), MinecraftAuthError> {
+    if MICROSOFT_CLIENT_ID.trim().is_empty() {
+        return Err(MinecraftAuthError::ClientNotConfigured);
+    }
+    Ok(())
+}
+
 #[tracing::instrument(level = "debug", skip_all)]
 pub async fn begin_device_login(client: &Client) -> Result<DeviceCodeLogin, MinecraftAuthError> {
+    require_client_configuration()?;
     request_device_code(client).await
 }
 
@@ -103,6 +110,16 @@ pub struct PendingBrowserLogin {
 pub async fn begin_browser_login(
     page_copy: LoginPageCopy,
 ) -> Result<(BrowserLogin, PendingBrowserLogin), MinecraftAuthError> {
+    require_client_configuration()?;
+    prepare_browser_login(page_copy, MICROSOFT_CLIENT_ID).await
+}
+
+// Split the local PKCE/listener setup from registration policy so cancellation
+// tests can exercise real sockets without a registered production application.
+async fn prepare_browser_login(
+    page_copy: LoginPageCopy,
+    client_id: &str,
+) -> Result<(BrowserLogin, PendingBrowserLogin), MinecraftAuthError> {
     let listener = TcpListener::bind("127.0.0.1:0")
         .await
         .map_err(|err| MinecraftAuthError::LoopbackBind(err.to_string()))?;
@@ -118,7 +135,7 @@ pub async fn begin_browser_login(
 
     let mut url = Url::parse(AUTHORIZE_URL).expect("authorize url is valid");
     url.query_pairs_mut()
-        .append_pair("client_id", MICROSOFT_CLIENT_ID)
+        .append_pair("client_id", client_id)
         .append_pair("response_type", "code")
         .append_pair("redirect_uri", &redirect_uri)
         .append_pair("response_mode", "query")
@@ -186,21 +203,21 @@ async fn wait_for_redirect(pending: &PendingBrowserLogin) -> Result<String, Mine
                     "code" => code = Some(value.into_owned()),
                     "state" => state = Some(value.into_owned()),
                     "error" => error = Some(value.into_owned()),
-                    "error_description" => error = Some(value.into_owned()),
+                    // Provider descriptions can contain private values; only retain known codes.
                     _ => {}
                 }
             }
         }
 
-        if let Some(error) = error {
-            tracing::warn!(%error, "browser authorization failed");
-            respond(&mut stream, RedirectPage::Failed, &pending.page_copy).await;
-            return Err(MinecraftAuthError::BrowserAuthorizationFailed { error });
-        }
-
         if state.as_deref() != Some(pending.csrf_state.as_str()) {
             respond(&mut stream, RedirectPage::Failed, &pending.page_copy).await;
             continue;
+        }
+        if let Some(error) = error {
+            let error = safe_oauth_error(&error).to_string();
+            tracing::warn!(%error, "browser authorization failed");
+            respond(&mut stream, RedirectPage::Failed, &pending.page_copy).await;
+            return Err(MinecraftAuthError::BrowserAuthorizationFailed { error });
         }
 
         if let Some(code) = code {
@@ -258,7 +275,7 @@ fn redirect_page_html(page: RedirectPage, copy: &LoginPageCopy) -> String {
         r##"<!doctype html><html><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OneClient</title>
+<title>MonkeClient</title>
 <style>
 *{{box-sizing:border-box;margin:0;padding:0}}
 :root{{--accent:{accent}}}
@@ -351,6 +368,7 @@ pub async fn refresh_microsoft_account(
     client: &Client,
     creds: &MinecraftAccount,
 ) -> Result<MinecraftAccount, MinecraftAuthError> {
+    require_client_configuration()?;
     tracing::debug!("refreshing Microsoft account token");
     let msa = refresh_msa_token(client, &creds.refresh_token).await?;
     let mut account = account_from_msa_token(client, msa, |_, _, _| {}).await?;
@@ -423,14 +441,12 @@ async fn poll_device_token(
             })?;
 
         if status.is_success() {
-            let raw: MsaTokenResponse = serde_json::from_str(&text).map_err(|source| {
-                MinecraftAuthError::DeserializeError {
+            let raw: MsaTokenResponse =
+                serde_json::from_str(&text).map_err(|_| MinecraftAuthError::DeserializeError {
                     step: MinecraftAuthStep::DeviceCodePoll,
-                    raw: text,
-                    source,
+
                     status_code: status,
-                }
-            })?;
+                })?;
             return Ok(MsaToken::from_response(raw));
         }
 
@@ -448,7 +464,7 @@ async fn poll_device_token(
                 "expired_token" => return Err(MinecraftAuthError::DeviceAuthorizationExpired),
                 other => {
                     return Err(MinecraftAuthError::DeviceAuthorizationFailed {
-                        error: err.error_description.unwrap_or_else(|| other.to_string()),
+                        error: safe_oauth_error(other).to_string(),
                     });
                 }
             }
@@ -456,8 +472,7 @@ async fn poll_device_token(
 
         return Err(MinecraftAuthError::DeserializeError {
             step: MinecraftAuthStep::DeviceCodePoll,
-            raw: text,
-            source: DeError::custom("unexpected device code poll response"),
+
             status_code: status,
         });
     }
@@ -501,7 +516,7 @@ async fn refresh_msa_token(
         && let Ok(err) = serde_json::from_str::<OAuthErrorResponse>(&text)
         && is_revoked_refresh_error(&err.error)
     {
-        tracing::warn!(error = %err.error, description = ?err.error_description, "Microsoft rejected the refresh token");
+        tracing::warn!(error = %err.error, "Microsoft rejected the refresh token");
         return Err(MinecraftAuthError::RefreshTokenRevoked { error: err.error });
     }
 
@@ -510,6 +525,21 @@ async fn refresh_msa_token(
 
 /// `invalid_grant` covers expired revoked and password-changed tokens
 /// `interaction_required` is MFA or consent neither can be answered silently
+fn safe_oauth_error(code: &str) -> &'static str {
+    match code {
+        "access_denied" => "access_denied",
+        "authorization_declined" => "authorization_declined",
+        "invalid_request" => "invalid_request",
+        "invalid_client" => "invalid_client",
+        "invalid_grant" => "invalid_grant",
+        "invalid_scope" => "invalid_scope",
+        "interaction_required" => "interaction_required",
+        "server_error" => "server_error",
+        "temporarily_unavailable" => "temporarily_unavailable",
+        _ => "unrecognized_authentication_error",
+    }
+}
+
 fn is_revoked_refresh_error(error: &str) -> bool {
     matches!(error, "invalid_grant" | "interaction_required")
 }
@@ -604,8 +634,7 @@ async fn xbl_authenticate(
     Ok(XblUserToken {
         token: token.token.ok_or(MinecraftAuthError::DeserializeError {
             step: MinecraftAuthStep::XblAuthenticate,
-            raw: String::new(),
-            source: DeError::custom("missing Token"),
+
             status_code: reqwest::StatusCode::OK,
         })?,
     })
@@ -728,7 +757,6 @@ async fn minecraft_entitlements(
 #[derive(Deserialize)]
 struct OAuthErrorResponse {
     error: String,
-    error_description: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -814,10 +842,10 @@ fn parse_json_text<T: for<'de> Deserialize<'de>>(
     step: MinecraftAuthStep,
 ) -> Result<T, MinecraftAuthError> {
     if !status.is_success() {
-        tracing::error!(sentry = false, ?step, %status, body = %text, "MSA endpoint returned a non-success status");
+        tracing::error!(sentry = false, ?step, %status, "MSA endpoint returned a non-success status");
     }
 
-    serde_json::from_str(&text).map_err(|source| {
+    serde_json::from_str(&text).map_err(|_| {
         if !status.is_success() {
             MinecraftAuthError::ServiceError {
                 step,
@@ -826,8 +854,7 @@ fn parse_json_text<T: for<'de> Deserialize<'de>>(
         } else {
             MinecraftAuthError::DeserializeError {
                 step,
-                raw: text,
-                source,
+
                 status_code: status,
             }
         }
@@ -854,4 +881,86 @@ where
     }
 
     resp
+}
+
+#[cfg(test)]
+pub(crate) async fn prepare_test_browser_login(
+    copy: LoginPageCopy,
+) -> Result<(BrowserLogin, PendingBrowserLogin), MinecraftAuthError> {
+    prepare_browser_login(copy, "test-public-application-id").await
+}
+
+#[cfg(test)]
+mod fork_configuration_tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn an_unconfigured_build_fails_before_requesting_device_authorization() {
+        if MICROSOFT_CLIENT_ID.is_empty() {
+            assert!(matches!(
+                begin_device_login(&Client::new()).await,
+                Err(MinecraftAuthError::ClientNotConfigured)
+            ));
+        }
+    }
+}
+
+#[cfg(test)]
+mod diagnostic_safety_tests {
+    use super::*;
+
+    #[test]
+    fn token_like_response_values_are_absent_from_display_debug_and_error_chains() {
+        let err = parse_json_text::<u64>(
+            reqwest::StatusCode::OK,
+            "\"secret-response-token\"".into(),
+            MinecraftAuthStep::RefreshToken,
+        )
+        .unwrap_err();
+        assert!(!format!("{err:?} {err}").contains("secret-response-token"));
+        assert!(std::error::Error::source(&err).is_none());
+        assert_eq!(
+            safe_oauth_error("secret-response-token"),
+            "unrecognized_authentication_error"
+        );
+    }
+
+    #[tokio::test]
+    async fn an_error_callback_requires_matching_state_and_drops_provider_descriptions() {
+        let copy = LoginPageCopy {
+            waiting_heading: "".into(),
+            waiting_body: "".into(),
+            success_heading: "".into(),
+            success_body: "".into(),
+            failed_heading: "".into(),
+            failed_body: "".into(),
+        };
+        let (login, pending) = prepare_test_browser_login(copy).await.unwrap();
+        let state = login.state;
+        let redirect = login.redirect_uri;
+        let listener = tokio::spawn(async move { wait_for_redirect(&pending).await });
+        let client = Client::new();
+        let mut wrong = Url::parse(&redirect).unwrap();
+        wrong
+            .query_pairs_mut()
+            .extend_pairs([("state", "wrong"), ("error", "private-forged-error")]);
+        client.get(wrong).send().await.unwrap();
+        assert!(!listener.is_finished());
+        let mut valid = Url::parse(&redirect).unwrap();
+        valid.query_pairs_mut().extend_pairs([
+            ("state", state.as_str()),
+            ("error", "access_denied"),
+            ("error_description", "private-provider-detail"),
+        ]);
+        client.get(valid).send().await.unwrap();
+        let err = tokio::time::timeout(Duration::from_secs(2), listener)
+            .await
+            .unwrap()
+            .unwrap()
+            .unwrap_err();
+        assert!(
+            matches!(&err, MinecraftAuthError::BrowserAuthorizationFailed { error } if error == "access_denied")
+        );
+        assert!(!format!("{err:?} {err}").contains("private"));
+    }
 }

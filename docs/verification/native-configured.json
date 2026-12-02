@@ -1,0 +1,53 @@
+{
+  "artifacts": "$PROJECT/target/native-smoke/monkeclient-native-8jtmm0k7",
+  "scratch": "/tmp/monkeclient-native-8jtmm0k7",
+  "binary": "$PROJECT/target/debug/oneclient_app",
+  "scenario": "existing",
+  "windows": [
+    {
+      "found": true,
+      "pid": 538539,
+      "caption": "MonkeClient",
+      "active": true,
+      "width": 1280,
+      "height": 720,
+      "requested": [
+        1280,
+        720
+      ]
+    },
+    {
+      "found": true,
+      "pid": 538539,
+      "caption": "MonkeClient",
+      "active": true,
+      "width": 1366,
+      "height": 768,
+      "requested": [
+        1366,
+        768
+      ]
+    },
+    {
+      "found": true,
+      "pid": 538539,
+      "caption": "MonkeClient",
+      "active": true,
+      "width": 1920,
+      "height": 1080,
+      "requested": [
+        1920,
+        1080
+      ]
+    }
+  ],
+  "captures": [
+    "$PROJECT/target/native-smoke/monkeclient-native-8jtmm0k7/native-1280x720.png",
+    "$PROJECT/target/native-smoke/monkeclient-native-8jtmm0k7/native-1366x768.png",
+    "$PROJECT/target/native-smoke/monkeclient-native-8jtmm0k7/native-1920x1080.png"
+  ],
+  "pid": 538539,
+  "exit_code": 0,
+  "graceful_close": true,
+  "note": "Final owner-configured public client ID; no live account authentication attempted."
+}

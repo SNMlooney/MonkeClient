@@ -72,6 +72,9 @@ fn search_index() -> Vec<SearchItem> {
 
 #[derive(PartialEq, Clone, Copy)]
 pub enum SettingsTab {
+    Downloads,
+    About,
+    Performance,
     MinecraftSettings,
     Accounts,
     LauncherSettings,
@@ -90,6 +93,9 @@ impl SettingsTab {
             Self::MinecraftSettings => t("oneclient.layout.settings.tab.minecraft"),
             Self::Accounts => t("oneclient.layout.settings.tab.accounts"),
             Self::LauncherSettings => t("oneclient.layout.settings.tab.launcher"),
+            Self::Downloads => "Downloads & activity",
+            Self::About => "About",
+            Self::Performance => "Performance",
             Self::Java => "Java",
             Self::Storage => t("oneclient.layout.settings.tab.storage"),
             Self::Appearance => t("oneclient.layout.settings.tab.appearance"),
@@ -105,6 +111,9 @@ impl SettingsTab {
             Self::MinecraftSettings => IconType::Sliders04,
             Self::Accounts => IconType::Users01,
             Self::LauncherSettings => IconType::Rocket02,
+            Self::Downloads => IconType::Download01,
+            Self::About => IconType::InfoCircle,
+            Self::Performance => IconType::Sliders04,
             Self::Java => IconType::CodeSnippet02,
             Self::Storage => IconType::Database01,
             Self::Appearance => IconType::Brush01,
@@ -120,6 +129,9 @@ impl SettingsTab {
             Self::MinecraftSettings => Some(Route::SettingsMinecraft {}),
             Self::Accounts => Some(Route::SettingsAccounts {}),
             Self::LauncherSettings => Some(Route::SettingsLauncher {}),
+            Self::Downloads => Some(Route::SettingsDownloads {}),
+            Self::About => Some(Route::SettingsAbout {}),
+            Self::Performance => Some(Route::SettingsPerformance {}),
             Self::Java => Some(Route::SettingsJava {}),
             Self::Storage => Some(Route::SettingsStorage {}),
             Self::Appearance => Some(Route::SettingsAppearance {}),
@@ -144,6 +156,7 @@ fn groups() -> [SettingsGroup; 3] {
                 SettingsTab::LauncherSettings,
                 SettingsTab::Java,
                 SettingsTab::Storage,
+                SettingsTab::Downloads,
                 SettingsTab::Appearance,
                 SettingsTab::Apis,
                 SettingsTab::Language,
@@ -151,11 +164,19 @@ fn groups() -> [SettingsGroup; 3] {
         },
         SettingsGroup {
             label: t("oneclient.layout.settings.group.game"),
-            tabs: &[SettingsTab::MinecraftSettings, SettingsTab::Accounts],
+            tabs: &[
+                SettingsTab::Performance,
+                SettingsTab::MinecraftSettings,
+                SettingsTab::Accounts,
+            ],
         },
         SettingsGroup {
             label: t("oneclient.layout.settings.group.about"),
-            tabs: &[SettingsTab::DeveloperOptions, SettingsTab::Changelog],
+            tabs: &[
+                SettingsTab::About,
+                SettingsTab::DeveloperOptions,
+                SettingsTab::Changelog,
+            ],
         },
     ]
 }
@@ -165,6 +186,9 @@ pub struct SettingsShell;
 
 fn route_tab(route: &Route) -> SettingsTab {
     match route {
+        Route::SettingsDownloads {} => SettingsTab::Downloads,
+        Route::SettingsAbout {} => SettingsTab::About,
+        Route::SettingsPerformance {} => SettingsTab::Performance,
         Route::SettingsMinecraft {} => SettingsTab::MinecraftSettings,
         Route::SettingsAccounts {} => SettingsTab::Accounts,
         Route::SettingsLauncher {} => SettingsTab::LauncherSettings,

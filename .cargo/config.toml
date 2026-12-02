@@ -1,5 +1,10 @@
 # Linux and Macos by default have 8MB of stack storage.
 # Windows has 1MB, it isn't enough, so it's changed to 8MB also.
+[env]
+# Public application ID supplied by the project owner. Minecraft API approval
+# and live authentication remain unverified. An explicit environment override wins.
+MONKECLIENT_MICROSOFT_CLIENT_ID = { value = "a79857d1-874e-4788-990a-c5c484f896b0", force = false }
+
 [target.x86_64-pc-windows-msvc]
 rustflags = ["-C", "link-arg=/STACK:8388608"]
 

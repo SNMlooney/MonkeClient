@@ -317,7 +317,18 @@ fn build_update(
 
     let mem_max = match memory.trim() {
         "" => Patch::Clear,
-        m => m.parse::<u32>().map(Patch::Set).unwrap_or(Patch::Unchanged),
+        m => m
+            .parse::<u32>()
+            .ok()
+            .filter(|mb| {
+                oneclient_common::performance::validate_memory_mb(
+                    *mb,
+                    oneclient_common::total_ram_mb(),
+                )
+                .is_ok()
+            })
+            .map(Patch::Set)
+            .unwrap_or(Patch::Unchanged),
     };
 
     ProfileUpdate {

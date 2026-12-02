@@ -23,10 +23,15 @@ pub fn default_mem_max() -> u32 {
 
 #[must_use]
 pub fn default_mem_max_for_total(total_mb: u32) -> u32 {
-    match total_mb {
+    let suggested = match total_mb {
         0..EIGHT_GB_MB => 2048,
         EIGHT_GB_MB..TWELVE_GB_MB => 3072,
         _ => 4096,
+    };
+    if total_mb == 0 {
+        suggested
+    } else {
+        suggested.min(crate::performance::safe_memory_limit_mb(total_mb))
     }
 }
 
@@ -36,7 +41,7 @@ mod tests {
 
     #[test]
     fn the_default_heap_ramps_with_total_ram() {
-        assert_eq!(default_mem_max_for_total(3987), 2048); // 4GB
+        assert_eq!(default_mem_max_for_total(3987), 1994); // 4GB
         assert_eq!(default_mem_max_for_total(6060), 2048); // 6GB
         assert_eq!(default_mem_max_for_total(7167), 2048);
         assert_eq!(default_mem_max_for_total(7168), 3072);

@@ -1,0 +1,331 @@
+warning: unused workspace dependency `byteorder`
+  --> Cargo.toml:99:1
+   |
+99 | byteorder = {version = "=1.5.0"}
+   | ^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `byteorder`
+warning: unused workspace dependency `p256`
+   --> Cargo.toml:102:1
+    |
+102 | p256 = {version = "=0.14.0", features = ["ecdsa", "pkcs8"]}
+    | ^^^^
+    |
+help: consider removing the workspace dependency `p256`
+warning: unused field `rust-version` in `workspace.package`
+  --> Cargo.toml:18:1
+   |
+18 | rust-version = "1.97"
+   | ^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_package_fields` is set to `warn` by default
+help: consider removing the field `workspace.package.rust-version`
+warning: workspace (manifest) generated 3 warnings
+   Compiling aws-lc-rs v1.18.1
+    Checking aws-lc-sys v0.45.0
+   Compiling rustls v0.23.45
+    Checking zbus v5.19.0
+    Checking hyper-util v0.1.21
+   Compiling freya-skia-bindings v0.104.0
+    Checking x11rb v0.13.2
+    Checking pulp v0.22.3
+   Compiling zstd-safe v7.3.0
+    Checking binrw v0.15.2
+    Checking strum v0.28.0
+   Compiling digest v0.10.7
+   Compiling idna v1.1.0
+   Compiling tracing-core v0.1.36
+    Checking calloop v0.13.0
+   Compiling phf_codegen v0.13.1
+   Compiling string_cache_codegen v0.6.1
+   Compiling libsqlite3-sys v0.37.0
+    Checking interfrost v1.5.0
+    Checking avif-serialize v0.8.9
+    Checking phf_shared v0.13.1
+    Checking wayland-protocols-misc v0.3.12
+    Checking wayland-protocols-experimental v20250721.0.1
+   Compiling phf_shared v0.14.0
+    Checking zune-inflate v0.2.54
+    Checking xattr v1.6.1
+    Checking sysinfo v0.39.6
+    Checking lebe v0.5.3
+   Compiling subtle v2.6.1
+    Checking fax v0.2.7
+    Checking ttf-parser v0.25.1
+   Compiling parking v2.2.1
+    Checking arrayref v0.3.9
+   Compiling iana-time-zone v0.1.65
+   Compiling crc-catalog v2.5.0
+    Checking static_assertions v1.1.0
+    Checking strict-num v0.1.1
+   Compiling cpufeatures v0.2.17
+    Checking byteorder-lite v0.1.0
+    Checking rgb v0.8.53
+    Checking pxfm v0.1.30
+    Checking bit_field v0.10.3
+    Checking color_quant v1.1.0
+   Compiling openssl-probe v0.2.1
+    Checking gif v0.14.2
+    Checking tiny-skia-path v0.11.4
+   Compiling rustls-native-certs v0.8.4
+   Compiling sha2 v0.10.9
+    Checking image-webp v0.2.4
+    Checking ravif v0.13.0
+    Checking oneclient_common v2.14.0 (<workspace>/packages/oneclient_common)
+    Checking async_zip v0.0.19
+   Compiling chrono v0.4.45
+   Compiling event-listener v5.4.2
+   Compiling crc v3.4.0
+    Checking tiff v0.11.3
+    Checking smithay-client-toolkit v0.20.0
+   Compiling phf_generator v0.14.0
+    Checking astral-tokio-tar v0.7.0
+   Compiling web_atoms v0.2.6
+    Checking calloop-wayland-source v0.3.0
+   Compiling tracing v0.1.44
+    Checking rustls-webpki v0.103.15
+   Compiling url v2.5.8
+   Compiling crossbeam-queue v0.3.14
+    Checking x11-dl v2.21.0
+   Compiling futures-intrusive v0.5.0
+   Compiling thiserror v2.0.21
+    Checking owned_ttf_parser v0.25.1
+   Compiling tokio-stream v0.1.19
+    Checking sanitize-filename v0.6.0
+   Compiling spin v0.9.9
+   Compiling phf_macros v0.13.1
+    Checking sha1 v0.11.0
+   Compiling hashlink v0.11.1
+    Checking qoi v0.4.1
+    Checking async-tempfile v0.8.0
+    Checking debugid v0.8.0
+    Checking ab_glyph_rasterizer v0.1.10
+    Checking dpi v0.1.2
+    Checking exr v1.74.2
+    Checking urlencoding v2.1.3
+    Checking precomputed-hash v0.1.1
+    Checking polyio v2.14.0 (<workspace>/packages/polyio)
+    Checking sentry-types v0.49.3
+    Checking ab_glyph v0.2.32
+    Checking string_cache v0.9.0
+   Compiling flume v0.12.0
+    Checking smithay-clipboard v0.7.3
+   Compiling phf_macros v0.14.0
+    Checking smithay-client-toolkit v0.19.2
+    Checking x11-clipboard v0.9.3
+    Checking tiny-skia v0.11.4
+   Compiling futures-executor v0.3.32
+    Checking moxcms v0.8.1
+    Checking phf v0.13.1
+   Compiling atoi v2.0.0
+   Compiling futures-channel v0.3.34
+    Checking oneclient_events v2.14.0 (<workspace>/packages/oneclient_events)
+    Checking linux-raw-sys v0.9.4
+    Checking phf v0.14.0
+    Checking drm-sys v0.8.1
+    Checking copypasta v0.10.2
+    Checking ahash v0.8.12
+   Compiling zstd-sys v2.1.0+zstd.1.5.7
+    Checking sctk-adwaita v0.10.1
+    Checking xkbcommon-dl v0.4.2
+    Checking rand_core v0.9.5
+    Checking accesskit_consumer v0.39.2
+    Checking tendril v0.5.1
+   Compiling hybrid-array v0.4.15
+    Checking wayland-protocols-plasma v0.3.12
+    Checking ppv-lite86 v0.2.21
+   Compiling no_std_io2 v0.9.4
+   Compiling rle-decode-fast v1.0.3
+    Checking smol_str v0.2.2
+    Checking str_indices v0.4.4
+   Compiling hex v0.4.3
+    Checking rand_chacha v0.9.0
+   Compiling libflate_lz77 v2.3.0
+    Checking ropey v1.6.1
+    Checking markup5ever v0.38.0
+    Checking glutin_glx_sys v0.6.1
+    Checking drm-ffi v0.9.1
+    Checking glutin_egl_sys v0.7.1
+    Checking tokio-rustls v0.26.6
+    Checking rustls-platform-verifier v0.7.1
+   Compiling sqlx-core v0.9.0
+    Checking drm-fourcc v2.2.0
+   Compiling freya-router-macro v0.5.4
+    Checking hyper-rustls v0.27.10
+    Checking easer v0.3.0
+    Checking crossbeam-channel v0.5.17
+    Checking is-docker v0.2.0
+    Checking task-local v0.1.1
+    Checking reqwest v0.13.5
+    Checking reqwest v0.12.28
+    Checking ctor v0.10.1
+    Checking gimli v0.32.3
+   Compiling adler32 v1.2.0
+   Compiling dary_heap v0.3.9
+    Checking sentry-core v0.49.3
+   Compiling semver v1.0.28
+    Checking muda v0.21.2
+    Checking mundy v0.2.3
+    Checking atspi-common v0.13.0
+   Compiling rustc_version v0.4.1
+    Checking ksni v0.3.7
+   Compiling libflate v2.3.2
+    Checking image v0.25.10
+    Checking tiny-xlib v0.2.5
+    Checking is-wsl v0.4.0
+    Checking oneclient_net v2.14.0 (<workspace>/packages/oneclient_net)
+    Checking winit v0.30.13
+    Checking drm v0.14.1
+    Checking glutin v0.32.3
+   Compiling zstd v0.13.3
+    Checking rand v0.9.5
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+    Checking object v0.37.3
+    Checking ash v0.38.0+1.3.281
+    Checking sha1 v0.10.6
+    Checking addr2line v0.25.1
+   Compiling findshlibs v0.10.2
+   Compiling proc-macro-error-attr3 v3.1.1
+    Checking pollster v0.4.0
+    Checking utf-8 v0.7.6
+    Checking data-encoding v2.11.1
+    Checking rustc-demangle v0.1.28
+   Compiling const-oid v0.10.2
+   Compiling proc-macro-error3 v3.1.1
+    Checking tungstenite v0.28.0
+    Checking rfd v0.17.2
+    Checking softbuffer v0.4.8
+   Compiling include-flate-compress v0.3.4
+   Compiling digest v0.11.3
+    Checking gl v0.14.0
+    Checking open v5.4.4
+   Compiling sentry-contexts v0.49.3
+    Checking html5ever v0.38.0
+    Checking xml5ever v0.38.0
+   Compiling mime_guess v2.0.5
+   Compiling bstr v1.13.1
+    Checking lazy_static v1.5.0
+    Checking same-file v1.0.6
+   Compiling cpufeatures v0.3.1
+    Checking fixedbitset v0.5.7
+    Checking tray-icon v0.26.1
+   Compiling walkdir v2.5.0
+   Compiling globset v0.4.20
+    Checking petgraph v0.8.3
+   Compiling sha2 v0.11.0
+    Checking sharded-slab v0.1.7
+    Checking async-tungstenite v0.32.1
+    Checking markup5ever_rcdom v0.38.0+unofficial
+   Compiling include-flate-codegen v0.3.4
+    Checking glutin-winit v0.5.0
+    Checking md-5 v0.11.0
+    Checking matchers v0.2.0
+    Checking uuid v0.8.2
+    Checking toml_parser v1.1.3+spec-1.1.0
+    Checking tracing-serde v0.2.0
+    Checking serde_spanned v1.1.1
+    Checking toml_datetime v1.1.1+spec-1.1.0
+    Checking hostname v0.4.2
+    Checking uname v0.1.1
+    Checking tracing-log v0.2.0
+    Checking thread_local v1.1.10
+    Checking nu-ansi-term v0.50.3
+   Compiling mime v0.3.17
+    Checking unicode-width v0.2.2
+   Compiling rust-embed-utils v8.12.0
+    Checking discord-rich-presence v1.1.0
+    Checking include-flate v0.3.4
+    Checking tracing-subscriber v0.3.23
+    Checking toml v1.1.6+spec-1.1.0
+    Checking console v0.16.6
+    Checking sentry-debug-images v0.49.3
+    Checking oneclient_auth v2.14.0 (<workspace>/packages/oneclient_auth)
+    Checking htmd v0.5.5
+    Checking atspi-proxies v0.13.0
+    Checking accesskit_atspi_common v0.21.1
+    Checking reqwest-websocket v0.6.0
+    Checking pulldown-cmark v0.13.6
+    Checking inotify-sys v0.1.8
+    Checking trash v5.2.9
+    Checking dirs-sys v0.4.1
+    Checking phf_shared v0.11.3
+   Compiling ctor v0.2.9
+   Compiling async-stream-impl v0.3.6
+    Checking os_pipe v1.2.3
+    Checking httpdate v1.0.3
+    Checking unit-prefix v0.5.2
+    Checking tree_magic_mini v3.2.2
+    Checking indicatif v0.18.6
+    Checking phf v0.11.3
+    Checking backtrace v0.3.76
+    Checking dirs v5.0.1
+    Checking inotify v0.11.5
+   Compiling rust-embed-impl v8.12.0
+    Checking wl-clipboard-rs v0.9.4
+    Checking oneclient_discord v2.14.0 (<workspace>/packages/oneclient_discord)
+    Checking cargo-packager-utils v0.1.1
+    Checking oneclient_mc v2.14.0 (<workspace>/packages/oneclient_mc)
+    Checking oneclient_java v2.14.0 (<workspace>/packages/oneclient_java)
+    Checking sentry-backtrace v0.49.3
+    Checking tracing-futures v0.2.5
+    Checking async-stream v0.3.6
+    Checking tempfile v3.27.0
+    Checking notify-types v2.1.0
+    Checking minisign-verify v0.2.5
+    Checking sentry-panic v0.49.3
+    Checking sentry-tracing v0.49.3
+    Checking sentry v0.49.3
+    Checking arboard v3.6.1
+    Checking emojis v0.6.4
+    Checking notify v8.2.0
+    Checking plusrenderer v0.1.0 (https://github.com/Polyfrost/plusrenderer?tag=v1.3.1#036a879c)
+   Compiling oneclient_macro v2.14.0 (<workspace>/packages/oneclient_macro)
+    Checking sys-locale v0.3.2
+    Checking inventory v0.3.25
+    Checking rust-embed v8.12.0
+    Checking cargo-packager-updater v0.2.3
+   Compiling sqlx-sqlite v0.9.0
+    Checking oneclient_polyplus v2.14.0 (<workspace>/packages/oneclient_polyplus)
+    Checking atspi v0.29.0
+    Checking accesskit_unix v0.24.1
+   Compiling sqlx-macros-core v0.9.0
+    Checking accesskit_winit v0.34.2
+   Compiling sqlx-macros v0.9.0
+    Checking sqlx v0.9.0
+    Checking oneclient_db v2.14.0 (<workspace>/packages/oneclient_db)
+    Checking ash-window v0.13.0
+    Checking oneclient_cluster v2.14.0 (<workspace>/packages/oneclient_cluster)
+    Checking oneclient_content v2.14.0 (<workspace>/packages/oneclient_content)
+    Checking oneclient_core v2.14.0 (<workspace>/packages/oneclient_core)
+    Checking freya-skia-safe v0.104.0
+    Checking freya-engine v0.5.4
+    Checking freya-core v0.5.4
+    Checking freya-clipboard v0.5.4
+    Checking freya-animation v0.5.4
+    Checking freya-router v0.5.4
+    Checking freya-sdk v0.5.4
+    Checking freya-radio v0.5.4
+    Checking freya-query v0.5.4
+    Checking freya-edit v0.5.4
+    Checking freya-components v0.5.4
+    Checking freya-winit v0.5.4
+    Checking freya-metrics-plugin v0.5.4
+    Checking freya-borderless-plugin v0.5.4
+    Checking freya v0.5.4
+    Checking oneclient_app v2.14.0 (<workspace>/packages/oneclient_app)
+warning: unreachable call
+  --> packages/oneclient_app/src/routes.rs:33:10
+   |
+33 | #[derive(Routable, Debug, Clone, PartialEq)]
+   |          ^^^^^^^^
+   |          |
+   |          unreachable call
+   |          any code following this expression is unreachable
+   |
+   = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+   = note: this warning originates in the derive macro `Routable` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+warning: `oneclient_app` (lib) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 23s

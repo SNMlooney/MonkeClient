@@ -1,0 +1,288 @@
+Tracked changes (M modified, D archived/deleted original path):
+M	.cargo/config.toml
+M	.github/ISSUE_TEMPLATE/bug_report.yml
+M	.github/ISSUE_TEMPLATE/config.yml
+M	.github/ISSUE_TEMPLATE/enhancement.yml
+M	.github/PULL_REQUEST_TEMPLATE.md
+D	.github/workflows/aur_publish.yml
+D	.github/workflows/changelog_publish.yml
+D	.github/workflows/changeset_check.yml
+D	.github/workflows/copr_publish.yml
+D	.github/workflows/crowdin.yml
+D	.github/workflows/flatpak_publish.yml
+D	.github/workflows/nix-updater.yml
+D	.github/workflows/oneclient_nightly.yml
+D	.github/workflows/oneclient_release.yml
+M	.gitignore
+M	CHANGELOG.md
+M	CONTRIBUTING.md
+M	Cargo.lock
+M	Cargo.toml
+M	README.md
+D	distribution/aur/oneclient-bin/PKGBUILD
+D	distribution/aur/oneclient/PKGBUILD
+D	distribution/copr/oneclient-bin.spec
+D	distribution/flatpak/org.polyfrost.OneClient.metainfo.xml
+D	distribution/flatpak/org.polyfrost.OneClient.yml
+D	flake.lock
+D	flake.nix
+M	knope.toml
+D	nix/package.nix
+M	packages/oneclient_app/Cargo.toml
+M	packages/oneclient_app/assets/icons/icon-logo.svg
+M	packages/oneclient_app/assets/icons/pixel/icon-logo.svg
+M	packages/oneclient_app/assets/themes/dark.json
+M	packages/oneclient_app/assets/themes/light.json
+M	packages/oneclient_app/build.rs
+M	packages/oneclient_app/distribution/Info.plist
+M	packages/oneclient_app/distribution/linux/org.polyfrost.oneclient.template
+M	packages/oneclient_app/icons/128x128.png
+M	packages/oneclient_app/icons/128x128@2x.png
+M	packages/oneclient_app/icons/32x32.png
+M	packages/oneclient_app/icons/512x512.png
+M	packages/oneclient_app/icons/64x64.png
+M	packages/oneclient_app/icons/StoreLogo.png
+M	packages/oneclient_app/icons/icon.icns
+M	packages/oneclient_app/icons/icon.ico
+M	packages/oneclient_app/icons/icon.png
+M	packages/oneclient_app/icons/tray.png
+M	packages/oneclient_app/lang/en_us.json
+M	packages/oneclient_app/src/chat.rs
+M	packages/oneclient_app/src/components/account_switcher.rs
+M	packages/oneclient_app/src/components/active_cluster_panel.rs
+M	packages/oneclient_app/src/components/avatar.rs
+M	packages/oneclient_app/src/components/button.rs
+M	packages/oneclient_app/src/components/cluster_menu.rs
+M	packages/oneclient_app/src/components/context_menu.rs
+M	packages/oneclient_app/src/components/control_center.rs
+M	packages/oneclient_app/src/components/crash_dialog/mod.rs
+M	packages/oneclient_app/src/components/home_stack.rs
+M	packages/oneclient_app/src/components/instance_row.rs
+M	packages/oneclient_app/src/components/invite_join_popup.rs
+M	packages/oneclient_app/src/components/lobby/dialogs.rs
+M	packages/oneclient_app/src/components/lobby/mod.rs
+M	packages/oneclient_app/src/components/lobby/panel.rs
+M	packages/oneclient_app/src/components/lobby/widgets.rs
+M	packages/oneclient_app/src/components/log_viewer.rs
+M	packages/oneclient_app/src/components/microsoft_login.rs
+M	packages/oneclient_app/src/components/mod.rs
+M	packages/oneclient_app/src/components/navbar/app_navbar.rs
+M	packages/oneclient_app/src/components/notifications.rs
+M	packages/oneclient_app/src/components/package_row.rs
+M	packages/oneclient_app/src/components/package_update_popup.rs
+M	packages/oneclient_app/src/components/player_model.rs
+M	packages/oneclient_app/src/components/text_input.rs
+M	packages/oneclient_app/src/components/unpublished_import_popup.rs
+M	packages/oneclient_app/src/constants.rs
+M	packages/oneclient_app/src/file_content.rs
+M	packages/oneclient_app/src/hooks/actions.rs
+M	packages/oneclient_app/src/hooks/actions/external_import.rs
+M	packages/oneclient_app/src/hooks/actions/modpacks.rs
+M	packages/oneclient_app/src/hooks/chat.rs
+M	packages/oneclient_app/src/hooks/mod.rs
+M	packages/oneclient_app/src/hooks/queries/auth.rs
+M	packages/oneclient_app/src/hooks/queries/bundles.rs
+M	packages/oneclient_app/src/hooks/queries/import_screening.rs
+M	packages/oneclient_app/src/hooks/queries/mod.rs
+M	packages/oneclient_app/src/hooks/queries/player_profile.rs
+M	packages/oneclient_app/src/hooks/queries/versions.rs
+M	packages/oneclient_app/src/i18n.rs
+M	packages/oneclient_app/src/invite_join.rs
+M	packages/oneclient_app/src/ipc.rs
+M	packages/oneclient_app/src/keyboard_shortcuts.rs
+M	packages/oneclient_app/src/layout/animated_outlet.rs
+M	packages/oneclient_app/src/layout/cluster_shell.rs
+M	packages/oneclient_app/src/layout/root_layout.rs
+M	packages/oneclient_app/src/layout/settings_shell.rs
+M	packages/oneclient_app/src/lib.rs
+M	packages/oneclient_app/src/main.rs
+M	packages/oneclient_app/src/notifications.rs
+M	packages/oneclient_app/src/platform.rs
+M	packages/oneclient_app/src/protocol/linux.rs
+M	packages/oneclient_app/src/protocol/mod.rs
+M	packages/oneclient_app/src/routes.rs
+M	packages/oneclient_app/src/shortcut/linux.rs
+M	packages/oneclient_app/src/shortcut/mod.rs
+M	packages/oneclient_app/src/state.rs
+M	packages/oneclient_app/src/theme/colors.rs
+M	packages/oneclient_app/src/theme/mod.rs
+M	packages/oneclient_app/src/ui.rs
+M	packages/oneclient_app/src/updater.rs
+M	packages/oneclient_app/src/view/app/cluster/bisect.rs
+M	packages/oneclient_app/src/view/app/cluster/cluster_settings.rs
+M	packages/oneclient_app/src/view/app/cluster/logs.rs
+M	packages/oneclient_app/src/view/app/cluster/mods.rs
+M	packages/oneclient_app/src/view/app/cluster/package_manager/mod.rs
+M	packages/oneclient_app/src/view/app/cluster/package_manager/views.rs
+M	packages/oneclient_app/src/view/app/cluster/process_logs.rs
+M	packages/oneclient_app/src/view/app/clusters/instance/copy.rs
+M	packages/oneclient_app/src/view/app/clusters/instance/create.rs
+M	packages/oneclient_app/src/view/app/clusters/instance/data.rs
+M	packages/oneclient_app/src/view/app/clusters/instance/mod.rs
+M	packages/oneclient_app/src/view/app/clusters/instance/model.rs
+M	packages/oneclient_app/src/view/app/clusters/instance/steps.rs
+M	packages/oneclient_app/src/view/app/clusters/mod.rs
+M	packages/oneclient_app/src/view/app/clusters/page.rs
+M	packages/oneclient_app/src/view/app/debug.rs
+M	packages/oneclient_app/src/view/app/home/index.rs
+M	packages/oneclient_app/src/view/app/mod.rs
+M	packages/oneclient_app/src/view/app/settings/accounts.rs
+M	packages/oneclient_app/src/view/app/settings/appearance_picker.rs
+M	packages/oneclient_app/src/view/app/settings/launcher.rs
+M	packages/oneclient_app/src/view/app/settings/minecraft.rs
+M	packages/oneclient_app/src/view/app/settings/mod.rs
+M	packages/oneclient_app/src/view/app/wardrobe/parts.rs
+M	packages/oneclient_app/src/view/chat/common.rs
+M	packages/oneclient_app/src/view/chat/list.rs
+M	packages/oneclient_app/src/view/chat/mod.rs
+M	packages/oneclient_app/src/view/chat/thread.rs
+M	packages/oneclient_app/src/view/chat/window.rs
+M	packages/oneclient_app/src/view/mod.rs
+M	packages/oneclient_app/src/view/onboarding/account.rs
+M	packages/oneclient_app/src/view/onboarding/bundle_picker.rs
+M	packages/oneclient_app/src/view/onboarding/language.rs
+M	packages/oneclient_app/src/view/onboarding/mod.rs
+M	packages/oneclient_app/src/view/onboarding/selection.rs
+M	packages/oneclient_app/src/view/startup.rs
+M	packages/oneclient_auth/Cargo.toml
+M	packages/oneclient_auth/src/data.rs
+M	packages/oneclient_auth/src/diagnostics.rs
+M	packages/oneclient_auth/src/error.rs
+M	packages/oneclient_auth/src/msa.rs
+M	packages/oneclient_auth/src/service.rs
+M	packages/oneclient_auth/src/store.rs
+M	packages/oneclient_cluster/Cargo.toml
+M	packages/oneclient_cluster/src/manager.rs
+M	packages/oneclient_cluster/src/naming.rs
+M	packages/oneclient_common/Cargo.toml
+M	packages/oneclient_common/src/constants.rs
+M	packages/oneclient_common/src/lib.rs
+M	packages/oneclient_common/src/memory.rs
+M	packages/oneclient_common/src/paths.rs
+M	packages/oneclient_content/Cargo.toml
+M	packages/oneclient_content/src/bundles/install.rs
+M	packages/oneclient_content/src/bundles/manager.rs
+M	packages/oneclient_content/src/bundles/mod.rs
+M	packages/oneclient_content/src/bundles/overrides.rs
+M	packages/oneclient_content/src/modpacks/duplicates.rs
+M	packages/oneclient_content/src/modpacks/install.rs
+M	packages/oneclient_content/src/modpacks/mod.rs
+M	packages/oneclient_content/src/modpacks/remove.rs
+M	packages/oneclient_content/src/packages/bad_modpacks.rs
+M	packages/oneclient_content/src/packages/bad_mods.rs
+M	packages/oneclient_content/src/packages/dependents.rs
+M	packages/oneclient_content/src/packages/metadata_cache.rs
+M	packages/oneclient_content/src/packages/mod.rs
+M	packages/oneclient_content/src/packages/release_migration.rs
+M	packages/oneclient_content/src/packages/store/mod.rs
+M	packages/oneclient_core/Cargo.toml
+M	packages/oneclient_core/src/bisect/meta.rs
+M	packages/oneclient_core/src/bisect/mod.rs
+M	packages/oneclient_core/src/bisect/resolve.rs
+M	packages/oneclient_core/src/changelog.rs
+M	packages/oneclient_core/src/game/error.rs
+M	packages/oneclient_core/src/game/launch.rs
+M	packages/oneclient_core/src/lib.rs
+M	packages/oneclient_core/src/reporting.rs
+M	packages/oneclient_core/src/settings/data_dir.rs
+M	packages/oneclient_core/src/settings/launcher.rs
+M	packages/oneclient_core/src/settings/store.rs
+M	packages/oneclient_core/src/sharing/code.rs
+M	packages/oneclient_core/tests/bundle_updates.rs
+M	packages/oneclient_core/tests/cluster_share.rs
+M	packages/oneclient_db/Cargo.toml
+M	packages/oneclient_db/src/dao/artifact.rs
+M	packages/oneclient_db/src/dao/cluster_bisect.rs
+M	packages/oneclient_db/src/models/artifact.rs
+M	packages/oneclient_db/src/models/mod.rs
+M	packages/oneclient_discord/Cargo.toml
+M	packages/oneclient_discord/src/lib.rs
+M	packages/oneclient_events/Cargo.toml
+M	packages/oneclient_java/Cargo.toml
+M	packages/oneclient_macro/Cargo.toml
+M	packages/oneclient_mc/Cargo.toml
+M	packages/oneclient_mc/src/arguments.rs
+M	packages/oneclient_net/Cargo.toml
+M	packages/oneclient_net/src/config.rs
+M	packages/oneclient_net/src/error.rs
+M	packages/oneclient_net/src/service.rs
+M	packages/oneclient_polyplus/Cargo.toml
+M	packages/oneclient_polyplus/src/api.rs
+M	packages/oneclient_polyplus/src/lib.rs
+M	packages/oneclient_polyplus/src/models.rs
+M	packages/oneclient_polyplus/src/party.rs
+M	packages/oneclient_polyplus/src/rest.rs
+M	packages/oneclient_polyplus/src/session.rs
+M	packages/polyio/Cargo.toml
+M	packages/polyio/src/archive.rs
+M	packages/polyio/src/file.rs
+
+New project files:
+.github/workflows/check.yml
+DEVELOPMENT_PLAN.md
+DEVELOPMENT_REPORT.md
+PROGRESS.md
+SECURITY.md
+distribution/arch/PKGBUILD
+distribution/linux/com.monkeclient.launcher.desktop
+docs/ALPHA_CHANGELOG.md
+docs/BUILDING.md
+docs/COMPANION_MOD_PLAN.md
+docs/MODIFIED_FILES.txt
+docs/PERFORMANCE_MOD_RESEARCH.md
+docs/QA.md
+docs/SERVICES.md
+docs/UPSTREAM_AUDIT.md
+docs/qa/about-1280x720.png
+docs/qa/downloads-1280x720.png
+docs/qa/native-configured-1280x720.png
+docs/qa/native-first-run-1280x720.png
+docs/qa/native-home-1280x720.png
+docs/qa/performance-1280x720.png
+docs/qa/wowstudio-first-run-1280x720.png
+docs/upstream-packaging/distribution-aur/oneclient-bin/PKGBUILD
+docs/upstream-packaging/distribution-aur/oneclient/PKGBUILD
+docs/upstream-packaging/distribution-copr/oneclient-bin.spec
+docs/upstream-packaging/distribution-flatpak/org.polyfrost.OneClient.metainfo.xml
+docs/upstream-packaging/distribution-flatpak/org.polyfrost.OneClient.yml
+docs/upstream-packaging/flake.lock
+docs/upstream-packaging/flake.nix
+docs/upstream-packaging/nix-package.nix
+docs/upstream-workflows/aur_publish.yml.disabled
+docs/upstream-workflows/changelog_publish.yml.disabled
+docs/upstream-workflows/changeset_check.yml.disabled
+docs/upstream-workflows/copr_publish.yml.disabled
+docs/upstream-workflows/crowdin.yml.disabled
+docs/upstream-workflows/flatpak_publish.yml.disabled
+docs/upstream-workflows/nix-updater.yml.disabled
+docs/upstream-workflows/oneclient_nightly.yml.disabled
+docs/upstream-workflows/oneclient_release.yml.disabled
+docs/verification/archive-tests.txt
+docs/verification/clippy-final.txt
+docs/verification/debug-package.txt
+docs/verification/format-final.txt
+docs/verification/headless-render-final.txt
+docs/verification/headless-render.txt
+docs/verification/native-configured.json
+docs/verification/native-first-run.json
+docs/verification/native-home.json
+docs/verification/upstream-check.txt
+docs/verification/wayland-startup.txt
+docs/verification/workspace-tests-checkpoint.txt
+docs/verification/workspace-tests-configured.txt
+docs/verification/workspace-tests-final.txt
+docs/verification/wowstudio-native.json
+packages/oneclient_app/assets/monke-mark.svg
+packages/oneclient_app/src/monke_tests.rs
+packages/oneclient_app/src/view/app/settings/about.rs
+packages/oneclient_app/src/view/app/settings/performance.rs
+packages/oneclient_common/src/performance.rs
+scripts/build-linux.sh
+scripts/check.sh
+scripts/common.sh
+scripts/dev.sh
+scripts/generate-icons.py
+scripts/install-user.py
+scripts/native-smoke.py
+scripts/package-linux.sh
+scripts/package-source.sh

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=MonkeClient
+Comment=Free and open-source Minecraft launcher
+Exec=monkeclient %u
+Icon=com.monkeclient.launcher
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.monkeclient.launcher
+Categories=Game;
+Keywords=Minecraft;Launcher;Mods;
+MimeType=x-scheme-handler/monkeclient;

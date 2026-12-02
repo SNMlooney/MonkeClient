@@ -59,7 +59,10 @@ impl CredentialsStore {
     }
 
     #[tracing::instrument(level = "debug", skip_all, fields(username = %account.username))]
-    pub async fn commit_account(&mut self, account: MinecraftAccount) -> AuthResult<MinecraftAccount> {
+    pub async fn commit_account(
+        &mut self,
+        account: MinecraftAccount,
+    ) -> AuthResult<MinecraftAccount> {
         self.users.insert(account.id, account.clone());
 
         if self.default_user.is_none() {

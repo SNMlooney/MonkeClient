@@ -24,7 +24,24 @@ pub fn source() -> &'static HashMap<String, String> {
 }
 
 pub fn install(table: Option<HashMap<String, String>>) {
-    let table = table.map(|table| &*Box::leak(Box::new(table)));
+    // Upstream translations must not overwrite fork-owned branding or refer
+    // users to upstream support for this independently maintained launcher.
+    let table = table.map(|mut table| {
+        for key in [
+            "oneclient.layout.onboarding.copyright",
+            "oneclient.actions.tos_accepted.body",
+            "oneclient.components.status_bar.polyfrost_down",
+            "oneclient.microsoft_java.not_switched.body",
+            "oneclient.onboarding.terms.decline_modal.description",
+            "oneclient.onboarding.terms.subtitle",
+            "oneclient.onboarding.terms.title",
+            "oneclient.onboarding.terms.updated.subtitle",
+            "oneclient.onboarding.terms.updated.title",
+        ] {
+            table.remove(key);
+        }
+        &*Box::leak(Box::new(table))
+    });
     *ACTIVE.write().unwrap_or_else(|e| e.into_inner()) = table;
 }
 

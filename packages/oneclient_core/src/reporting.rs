@@ -51,15 +51,17 @@ pub fn init(enabled: bool) -> Option<ClientInitGuard> {
         return None;
     }
 
-    if cfg!(debug_assertions) && option_env!("ONECLIENT_SENTRY_DSN").is_none() {
-        tracing::debug!("crash reporting skipped: debug build without an explicit DSN");
+    if SENTRY_DSN.is_empty() {
+        tracing::debug!(
+            "crash reporting unavailable: no MonkeClient reporting destination configured"
+        );
         return None;
     }
 
     let guard = sentry::init((
         SENTRY_DSN,
         ClientOptions::new()
-            .release(format!("oneclient@{}", env!("CARGO_PKG_VERSION")))
+            .release(format!("monkeclient@{}", env!("CARGO_PKG_VERSION")))
             .environment(ENVIRONMENT)
             .attach_stacktrace(true)
             .send_default_pii(false)

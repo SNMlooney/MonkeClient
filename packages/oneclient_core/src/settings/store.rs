@@ -24,11 +24,11 @@ fn env_overrides() -> Vec<(String, String)> {
         .collect()
 }
 
-/// Any `settings.json` key can be overridden with `ONECLIENT_SETTING_<KEY>`
-pub const ENV_PREFIX: &str = "ONECLIENT_SETTING_";
+/// Any `settings.json` key can be overridden with `MONKECLIENT_SETTING_<KEY>`
+pub const ENV_PREFIX: &str = "MONKECLIENT_SETTING_";
 
 /// Values are read as JSON and fall back to a plain string, so
-/// `ONECLIENT_SETTING_THEME=light` and `ONECLIENT_SETTING_MAX_CONCURRENT_REQUESTS=10` both work
+/// `MONKECLIENT_SETTING_THEME=light` and `MONKECLIENT_SETTING_MAX_CONCURRENT_REQUESTS=10` both work
 fn with_overrides(
     settings: LauncherSettings,
     overrides: impl IntoIterator<Item = (String, String)>,
@@ -72,6 +72,9 @@ async fn load_settings_file(notify: Option<&EventBus>) -> LauncherSettings {
         Ok::<LauncherSettings, LauncherError>(if !exists {
             LauncherSettings::default()
         } else {
+            if let Err(err) = polyio::set_owner_only(&path) {
+                tracing::warn!("could not restrict settings file permissions: {err}");
+            }
             let data = polyio::read(&path).await?;
             let mut settings =
                 salvaged_settings(serde_json::from_slice::<serde_json::Value>(&data)?);
@@ -179,8 +182,8 @@ async fn write_settings(settings: &LauncherSettings) -> LauncherResult<()> {
             .ok()
             .and_then(|data| serde_json::from_slice(&data).ok())
     };
-    let data = serde_json::to_string_pretty(&without_overrides(settings, stored, overridden)?)?;
-    polyio::write_atomic(path, data).await?;
+    let data = without_overrides(settings, stored, overridden)?;
+    polyio::write_json_atomic_private(path, &data).await?;
     Ok(())
 }
 

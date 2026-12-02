@@ -50,7 +50,13 @@ impl ContainerSizeExt for Avatar {}
 
 impl Component for Avatar {
     fn render(&self) -> impl IntoElement {
-        let (skin_bytes, _is_slim) = use_player_skin(self.uuid.clone());
+        let private = crate::use_settings_snapshot().settings.streamer_mode;
+        let uuid = if private {
+            uuid::Uuid::nil().to_string()
+        } else {
+            self.uuid.clone()
+        };
+        let (skin_bytes, _is_slim) = use_player_skin(uuid);
 
         let scale_factor = *Platform::get().current_window().scale_factor.read() as f32;
         let texel = texel_px(self.size, scale_factor);
@@ -70,6 +76,7 @@ impl Component for Avatar {
             }
         };
 
+        let head = if private { None } else { head };
         let radius = rounded(self.radius.unwrap_or(self.size / 4.));
         let mut nudge = use_state(|| (0f32, 0f32));
         let inset = (self.size - face) / 2.;

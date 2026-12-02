@@ -1,0 +1,31 @@
+2026-12-02T10:41:26.360018Z  INFO oneclient_core::logger: MonkeClient v0.1.0-alpha (debug) on linux x86_64
+2026-12-02T10:41:26.506665Z  INFO oneclient_app::protocol::linux: registered the url scheme scheme="monkeclient-dev"
+2026-12-02T10:41:26.718872Z  INFO freya_winit::drivers: Selecting graphics renderer preference=Auto renderer=Auto
+2026-12-02T10:41:26.750501Z  WARN sctk_adwaita::buttons: Ignoring unknown button type: icon
+2026-12-02T10:41:26.752599Z  INFO freya_winit::drivers::wayland_gpu: Wayland compositor's preferred DRM device major=226 minor=128
+2026-12-02T10:41:26.752647Z  INFO freya_winit::drivers::vulkan: Selecting Vulkan GPU gpu_preference=Auto compositor_device=Some(DrmDevice(226, 128))
+2026-12-02T10:41:26.962929Z  INFO freya_winit::drivers::vulkan: Considering Vulkan GPU gpu="Intel(R) Graphics (ADL GT2)" device_type=INTEGRATED_GPU
+2026-12-02T10:41:26.963032Z  INFO freya_winit::drivers::vulkan: Considering Vulkan GPU gpu="NVIDIA GeForce RTX 4050 Laptop GPU" device_type=DISCRETE_GPU
+2026-12-02T10:41:26.963071Z  INFO freya_winit::drivers::vulkan: Skipping Vulkan GPU that does not match Wayland's preferred device gpu="NVIDIA GeForce RTX 4050 Laptop GPU"
+2026-12-02T10:41:26.963087Z  INFO freya_winit::drivers::vulkan: Selected Vulkan GPU gpu=Intel(R) Graphics (ADL GT2) device_type=INTEGRATED_GPU
+2026-12-02T10:41:26.976417Z  INFO freya_winit::drivers: Selected Vulkan renderer gpu=Intel(R) Graphics (ADL GT2)
+2026-12-02T10:41:26.977047Z  INFO freya_winit::window: Using the Vulkan graphics driver on Intel(R) Graphics (ADL GT2), transparency is disabled
+2026-12-02T10:41:26.998916Z  INFO freya_core::animation_clock: Animation clock speed enabled
+2026-12-02T10:41:34.375024Z  INFO new:connect{database_path=/tmp/monkeclient-desktop-check/data/MonkeClient/MonkeClient-dev/user_data.db}: oneclient_db::pool: database ready
+2026-12-02T10:41:34.441609Z  INFO oneclient_app::updater: no update available
+2026-12-02T10:41:34.550937Z  INFO oneclient_core::game::crashdata: loaded crash data fixes=173 changed=true
+2026-12-02T10:41:37.252878Z  INFO ensure_from_versions: oneclient_cluster::manager: created cluster cluster_id=1 name=1.8.9 Fabric
+2026-12-02T10:41:37.253201Z  INFO ensure_from_versions: oneclient_core::clusters::provision: created cluster from versions manifest cluster_id=1 mc_version=1.8.9 loader=Fabric
+2026-12-02T10:41:37.254893Z  INFO ensure_from_versions: oneclient_cluster::manager: created cluster cluster_id=2 name=1.21.1 Fabric
+2026-12-02T10:41:37.255306Z  INFO ensure_from_versions: oneclient_core::clusters::provision: created cluster from versions manifest cluster_id=2 mc_version=1.21.1 loader=Fabric
+2026-12-02T10:41:37.256840Z  INFO ensure_from_versions: oneclient_cluster::manager: created cluster cluster_id=3 name=1.21.10 Fabric
+2026-12-02T10:41:37.257084Z  INFO ensure_from_versions: oneclient_core::clusters::provision: created cluster from versions manifest cluster_id=3 mc_version=1.21.10 loader=Fabric
+2026-12-02T10:41:37.258631Z  INFO ensure_from_versions: oneclient_cluster::manager: created cluster cluster_id=4 name=1.21.11 Fabric
+2026-12-02T10:41:37.258881Z  INFO ensure_from_versions: oneclient_core::clusters::provision: created cluster from versions manifest cluster_id=4 mc_version=1.21.11 loader=Fabric
+2026-12-02T10:41:37.260508Z  INFO ensure_from_versions: oneclient_cluster::manager: created cluster cluster_id=5 name=26.1.2 Fabric
+2026-12-02T10:41:37.260764Z  INFO ensure_from_versions: oneclient_core::clusters::provision: created cluster from versions manifest cluster_id=5 mc_version=26.1.2 loader=Fabric
+2026-12-02T10:41:37.262391Z  INFO ensure_from_versions: oneclient_cluster::manager: created cluster cluster_id=6 name=26.2 Fabric
+2026-12-02T10:41:37.262665Z  INFO ensure_from_versions: oneclient_core::clusters::provision: created cluster from versions manifest cluster_id=6 mc_version=26.2 loader=Fabric
+2026-12-02T10:41:37.265106Z  INFO ensure_from_versions: oneclient_cluster::manager: created cluster cluster_id=7 name=26.3 Fabric
+2026-12-02T10:41:37.265421Z  INFO ensure_from_versions: oneclient_core::clusters::provision: created cluster from versions manifest cluster_id=7 mc_version=26.3 loader=Fabric
+2026-12-02T10:41:37.481575Z  INFO oneclient_content::packages::release_migration: checking the release migration waitlist for new builds entries=0 expired=0

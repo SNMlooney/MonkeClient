@@ -110,8 +110,15 @@ impl Component for AccountHeader {
             .as_ref()
             .map(|account| account.id.to_string())
             .unwrap_or_else(|| uuid::Uuid::nil().to_string());
+        let private = crate::use_settings_snapshot().settings.streamer_mode;
         let username = match account.as_ref() {
-            Some(account) => account.username.clone(),
+            Some(account) => {
+                if private {
+                    "Hidden account".into()
+                } else {
+                    account.username.clone()
+                }
+            }
             None if loading => t("oneclient.components.control_center.loading").to_string(),
             None => t("oneclient.components.control_center.not_signed_in").to_string(),
         };
@@ -300,11 +307,14 @@ impl Component for QuickSettings {
                 }),
             )
             .child(
-                QuickTile::new(
-                    IconType::Discord,
-                    t("oneclient.components.control_center.discord_rpc"),
-                    discord_on,
-                )
+                QuickTile {
+                    enabled: !oneclient_common::constants::DISCORD_CLIENT_ID.is_empty(),
+                    ..QuickTile::new(
+                        IconType::Discord,
+                        t("oneclient.components.control_center.discord_rpc"),
+                        discord_on,
+                    )
+                }
                 .on_press(toggle_discord),
             )
     }
@@ -452,10 +462,17 @@ impl Component for PanelFooter {
             .or_else(|| oneclient_core::settings::data_dir::default_path().ok());
 
         let account = try_default_account(&current);
+        let private = settings.streamer_mode;
         let account_id = account.as_ref().map(|account| account.id);
         let username = account
             .as_ref()
-            .map(|account| account.username.clone())
+            .map(|account| {
+                if private {
+                    "Hidden account".into()
+                } else {
+                    account.username.clone()
+                }
+            })
             .unwrap_or_default();
 
         let confirm_sign_out = move |_| {

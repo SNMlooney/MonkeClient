@@ -425,7 +425,7 @@ mod tests {
             failed_heading: "".into(),
             failed_body: "".into(),
         };
-        let (browser, pending) = msa::begin_browser_login(page_copy)
+        let (browser, pending) = msa::prepare_test_browser_login(page_copy)
             .await
             .expect("loopback bind");
 

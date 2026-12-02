@@ -6,6 +6,7 @@ resolver = "3"
 
 [workspace.package]
 authors = [
+  "MonkeClient contributors",
   "Polyfrost",
   "Polyfrost Contributors",
 ]
@@ -16,7 +17,7 @@ license = "GPL-3.0-only"
 readme = "README.md"
 repository = "https://github.com/Polyfrost/OneLauncher"
 rust-version = "1.97"
-version = "2.14.0"
+version = "0.1.0-alpha"
 
 [workspace.dependencies]
 # core

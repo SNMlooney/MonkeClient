@@ -1,9 +1,10 @@
 [package]
 name = "oneclient_app"
-description = "OneClient Freya App"
+description = "MonkeClient Minecraft launcher"
 version = { workspace = true }
 license = { workspace = true }
 edition = { workspace = true }
+rust-version = { workspace = true }
 repository = { workspace = true }
 documentation = { workspace = true }
 readme = { workspace = true }
@@ -98,13 +99,12 @@ windows = { version = "=0.62.2", features = [
 winresource = "=0.1.31"
 
 [package.metadata.packager]
-product-name = "OneClient"
-identifier = "org.polyfrost.OneClient"
+product-name = "MonkeClient"
+identifier = "com.monkeclient.launcher"
 category = "Game"
-publisher = "Polyfrost Inc."
+publisher = "MonkeClient contributors"
 copyright = "© 2026 Polyfrost Inc."
-homepage = "https://polyfrost.org/projects/oneclient"
-long-description = "Next-generation open source Minecraft launcher"
+long-description = "Independent free and open-source Minecraft launcher based on Polyfrost OneLauncher"
 formats = ["nsis", "app", "dmg", "deb", "appimage"]
 binaries = [{ path = "oneclient_app", main = true }]
 icons = [
@@ -112,11 +112,10 @@ icons = [
   "icons/64x64.png",
   "icons/128x128.png",
   "icons/128x128@2x.png",
-  "icons/icon.icns",
   "icons/icon.ico",
+  "icons/icon.icns",
 ]
 resources = [
-  { src = "icons/generated/Assets.car", target = "Assets.car" },
   # >>> CRT_RESOURCES >>>
   # <<< CRT_RESOURCES <<<
 ]
@@ -158,13 +157,7 @@ Section "-OneClientWaitForExit"
   ${EndIf}
 SectionEnd
 
-Section "-OneClientTauriMigration"
-  ; Stale Tauri root start-menu shortcut (this build only writes the sub-folder one).
-  Delete "$SMPROGRAMS\\${PRODUCTNAME}.lnk"
-  ; Old Tauri main binary (renamed OneClient.exe -> oneclient_app.exe). Locked while
-  ; the outdated app is running during an auto-update, so fall back to reboot removal.
-  Delete /REBOOTOK "$INSTDIR\\OneClient.exe"
-SectionEnd
+
 
 ; >>> VC_REDIST_SECTION >>>
 Section "-VCRedist"
@@ -179,7 +172,7 @@ Section "-VCRedist"
   ${EndIf}
 
   ${If} $PassiveMode != 1
-    MessageBox MB_OK|MB_ICONEXCLAMATION "This build of OneClient needs the Microsoft Visual C++ Redistributable (x64) 14.40 or newer. Install it from https://aka.ms/vs/17/release/vc_redist.x64.exe, then run this installer again."
+    MessageBox MB_OK|MB_ICONEXCLAMATION "This build of MonkeClient needs the Microsoft Visual C++ Redistributable (x64) 14.40 or newer. Install it from https://aka.ms/vs/17/release/vc_redist.x64.exe, then run this installer again."
   ${EndIf}
 
   vcredist_done:

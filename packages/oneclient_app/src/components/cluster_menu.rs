@@ -101,6 +101,8 @@ pub struct ClusterContextMenu {
 impl Component for ClusterContextMenu {
     fn render(&self) -> impl IntoElement {
         let game = use_game_snapshot();
+        let favorites = crate::use_settings_snapshot().settings.favorite_instances;
+        let dispatch = crate::use_dispatch();
         let mut deleting = use_state(|| false);
         let mut position = self.position;
         let target = self.target.clone();
@@ -121,6 +123,30 @@ impl Component for ClusterContextMenu {
                     let _ = RouterContext::get().push(route.clone());
                 });
             }
+            let pinned = favorites.contains(&cluster_id);
+            let actions = dispatch.clone();
+            context = context.separator().action(
+                if pinned {
+                    IconType::Check
+                } else {
+                    IconType::Plus
+                },
+                if pinned {
+                    "Remove favorite"
+                } else {
+                    "Favorite instance"
+                },
+                move |()| {
+                    position.set(None);
+                    actions.edit_settings(|settings| {
+                        if pinned {
+                            settings.favorite_instances.remove(&cluster_id);
+                        } else {
+                            settings.favorite_instances.insert(cluster_id);
+                        }
+                    });
+                },
+            );
             if can_delete {
                 context = context.separator().danger_action(
                     IconType::Trash01,

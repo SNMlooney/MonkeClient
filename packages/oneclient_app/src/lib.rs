@@ -9,12 +9,12 @@ pub mod cli;
 mod components;
 pub mod disable;
 pub mod essential;
-pub mod invite_join;
 pub mod events;
 pub(crate) mod file_content;
 pub mod hooks;
 pub(crate) mod i18n;
 mod install;
+pub mod invite_join;
 pub mod ipc;
 mod keyboard_shortcuts;
 mod launcher;
@@ -46,3 +46,6 @@ pub use hooks::*;
 pub use routes::{Route, router};
 pub use state::{AppChannel, AppState};
 pub use view::chat::close_chat_window;
+
+#[cfg(test)]
+mod monke_tests;

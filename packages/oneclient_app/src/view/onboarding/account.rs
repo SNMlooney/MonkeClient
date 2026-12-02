@@ -2,12 +2,12 @@ use freya::prelude::*;
 use oneclient_auth::MinecraftAccount;
 
 use crate::components::{Avatar, Button, Icon, IconType, use_microsoft_login};
-use crate::hooks::{try_default_account, use_current_account};
+use crate::hooks::{try_default_account, use_current_account, use_dispatch};
 use crate::i18n::t;
 use crate::routes::Route;
 use crate::theme::{colors, text_size};
 use crate::view::onboarding::{
-    onboarding_illustration, onboarding_nav, onboarding_page, step_heading,
+    onboarding_illustration, onboarding_nav, onboarding_nav_action, onboarding_page, step_heading,
 };
 
 #[derive(PartialEq)]
@@ -20,6 +20,27 @@ impl Component for OnboardingAccount {
 
         let account = try_default_account(&account_query);
         let has_account = account.is_some();
+        let configured = crate::components::MicrosoftLogin::available();
+        let dispatch = use_dispatch();
+        let navigation = if configured {
+            onboarding_nav(
+                Some(Route::OnboardingLanguage {}),
+                Route::OnboardingBundlePicker {},
+                has_account,
+            )
+            .into_element()
+        } else {
+            onboarding_nav_action(
+                Some(Route::OnboardingLanguage {}),
+                "Explore launcher",
+                true,
+                move |()| {
+                    dispatch.mark_onboarding_seen();
+                    let _ = freya::router::RouterContext::get().replace(Route::Home {});
+                },
+            )
+            .into_element()
+        };
 
         let content = rect()
             .vertical()
@@ -29,6 +50,8 @@ impl Component for OnboardingAccount {
                 t("oneclient.onboarding.account.title"),
                 t("oneclient.onboarding.account.subtitle"),
             ))
+            .maybe_child((!configured).then(|| label().text("Explore instances and settings now. Starting Minecraft still requires a valid signed-in account.")
+                .color(colors::fg_secondary()).into_element()))
             .child(match &account {
                 Some(account) => account_preview(account).into_element(),
                 None => {
@@ -42,11 +65,7 @@ impl Component for OnboardingAccount {
         let page = onboarding_page(
             onboarding_illustration(IconType::OnboardingAccount),
             content,
-            onboarding_nav(
-                Some(Route::OnboardingLanguage {}),
-                Route::OnboardingBundlePicker {},
-                has_account,
-            ),
+            navigation,
         );
 
         rect()
@@ -107,7 +126,7 @@ fn sign_in_card(
             Button::new()
                 .primary()
                 .large()
-                .enabled(!pending)
+                .enabled(!pending && crate::components::MicrosoftLogin::available())
                 .on_press(on_add)
                 .child(Icon::new(IconType::Globe01).size(16.))
                 .text(if pending {

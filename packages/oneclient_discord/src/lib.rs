@@ -102,6 +102,7 @@ struct Worker {
 
 impl Worker {
     fn new(enabled: bool) -> Self {
+        let enabled = enabled && !DISCORD_CLIENT_ID.is_empty();
         Self {
             client: DiscordIpcClient::new(DISCORD_CLIENT_ID),
             enabled,
@@ -160,6 +161,7 @@ impl Worker {
     }
 
     fn set_enabled(&mut self, enabled: bool) {
+        let enabled = enabled && !DISCORD_CLIENT_ID.is_empty();
         if self.enabled == enabled {
             return;
         }

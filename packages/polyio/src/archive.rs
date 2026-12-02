@@ -1,7 +1,7 @@
 #![allow(deprecated)]
 
 use std::borrow::Cow;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use async_zip::StoredZipEntry;
 use async_zip::base::read::seek::ZipFileReader;
@@ -170,6 +170,50 @@ pub async fn extract_zip_limited(
     .await
 }
 
+fn archive_relative_path(name: &str) -> PolyIOResult<PathBuf> {
+    let normalized = name.replace('\\', "/");
+    if normalized.starts_with('/')
+        || normalized.contains(['\0', ':'])
+        || normalized.split('/').any(|part| part == "..")
+    {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "archive entry has an absolute, parent-traversing or invalid path",
+        )
+        .into());
+    }
+    Ok(crate::sanitize_path(normalized))
+}
+
+/// Reject links in existing destinations, including Windows junction/reparse points.
+/// The selected root itself is trusted and canonicalized before checking descendants.
+async fn reject_archive_links(root: &Path, relative: &Path) -> PolyIOResult<()> {
+    let mut path = root.to_path_buf();
+    for component in relative.components() {
+        path.push(component);
+        match tokio::fs::symlink_metadata(&path).await {
+            Ok(metadata) => {
+                let linked = metadata.file_type().is_symlink();
+                #[cfg(windows)]
+                let linked = {
+                    use std::os::windows::fs::MetadataExt;
+                    linked || metadata.file_attributes() & 0x400 != 0
+                };
+                if linked {
+                    return Err(std::io::Error::new(
+                        std::io::ErrorKind::InvalidData,
+                        "archive destination contains a symbolic link or reparse point",
+                    )
+                    .into());
+                }
+            }
+            Err(err) if err.kind() == std::io::ErrorKind::NotFound => {}
+            Err(err) => return Err(err.into()),
+        }
+    }
+    Ok(())
+}
+
 async fn extract_entries<R: AsyncBufRead + AsyncSeek + Unpin>(
     mut reader: ZipFileReader<R>,
     dest_path: &Path,
@@ -178,6 +222,8 @@ async fn extract_entries<R: AsyncBufRead + AsyncSeek + Unpin>(
     max_bytes: Option<u64>,
 ) -> PolyIOResult<()> {
     let entries = reader.file().entries().to_vec();
+    crate::create_dir_all(dest_path).await?;
+    let root = tokio::fs::canonicalize(dest_path).await?;
     let mut written = 0u64;
 
     for (index, entry) in entries.iter().enumerate() {
@@ -193,7 +239,29 @@ async fn extract_entries<R: AsyncBufRead + AsyncSeek + Unpin>(
             .as_ref()
             .map_or_else(|| old_name.to_string(), |modify| modify(&old_name));
 
-        let path = dest_path.join(crate::sanitize_path(name));
+        let relative = archive_relative_path(&name)?;
+        if relative.as_os_str().is_empty() {
+            if old_name.ends_with('/') {
+                continue;
+            }
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                "archive file has an empty name",
+            )
+            .into());
+        }
+        if entry
+            .unix_permissions()
+            .is_some_and(|mode| mode & 0o170000 == 0o120000)
+        {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                "symbolic links in ZIP archives are not supported",
+            )
+            .into());
+        }
+        reject_archive_links(&root, &relative).await?;
+        let path = root.join(&relative);
 
         if old_name.ends_with('/') {
             crate::create_dir_all(&path).await?;
@@ -202,15 +270,18 @@ async fn extract_entries<R: AsyncBufRead + AsyncSeek + Unpin>(
                 crate::create_dir_all(parent).await?;
             }
 
-            let file = tokio::fs::File::create(&path).await?;
-            let writer = tokio::io::BufWriter::new(file);
+            // Never truncate an existing file or hard link until the entry succeeds.
+            let mut scratch = async_tempfile::TempFile::new_in(path.parent().unwrap()).await?;
+            let writer = tokio::io::BufWriter::new(&mut scratch);
+            let mut writer = writer.compat_write();
             let entry_reader = reader.reader_without_entry(index).await?;
 
             match max_bytes {
                 Some(max) => {
                     let remaining = max.saturating_sub(written);
-                    let limited = futures_lite::AsyncReadExt::take(entry_reader, remaining + 1);
-                    written += futures_lite::io::copy(limited, &mut writer.compat_write()).await?;
+                    let limited =
+                        futures_lite::AsyncReadExt::take(entry_reader, remaining.saturating_add(1));
+                    written += futures_lite::io::copy(limited, &mut writer).await?;
                     if written > max {
                         return Err(IOError::IOError(std::io::Error::other(format!(
                             "the archive unpacks to more than the {max} bytes it declares"
@@ -218,10 +289,12 @@ async fn extract_entries<R: AsyncBufRead + AsyncSeek + Unpin>(
                     }
                 }
                 None => {
-                    futures_lite::io::copy(entry_reader, &mut writer.compat_write()).await?;
+                    futures_lite::io::copy(entry_reader, &mut writer).await?;
                 }
             }
 
+            futures_lite::AsyncWriteExt::flush(&mut writer).await?;
+            drop(writer);
             #[cfg(unix)]
             if let Some(mode) = entry
                 .unix_permissions()
@@ -231,8 +304,14 @@ async fn extract_entries<R: AsyncBufRead + AsyncSeek + Unpin>(
                 use std::os::unix::fs::PermissionsExt;
 
                 let mode = (mode & 0o777) | 0o600;
-                tokio::fs::set_permissions(&path, std::fs::Permissions::from_mode(mode)).await?;
+                tokio::fs::set_permissions(
+                    scratch.file_path(),
+                    std::fs::Permissions::from_mode(mode),
+                )
+                .await?;
             }
+            reject_archive_links(&root, &relative).await?;
+            crate::rename(scratch.file_path(), &path).await?;
         }
     }
 
@@ -352,9 +431,7 @@ pub async fn read_zip_bytes_entries(
         let Ok(name) = entry.filename().as_str() else {
             continue;
         };
-        if !name.ends_with('/')
-            && filter(name)
-            && entry.uncompressed_size() <= MAX_ZIP_ENTRY_BYTES
+        if !name.ends_with('/') && filter(name) && entry.uncompressed_size() <= MAX_ZIP_ENTRY_BYTES
         {
             entries.push((name.to_string(), index));
         }
@@ -625,5 +702,103 @@ mod limit_tests {
         assert!(!dir.join("only-a/b.bin").exists());
 
         std::fs::remove_dir_all(&dir).ok();
+    }
+}
+
+#[cfg(test)]
+mod extraction_safety_tests {
+    use super::*;
+
+    async fn zip(root: &Path, name: &str, body: &[u8]) -> PathBuf {
+        let path = root.join("test.zip");
+        let file = tokio::fs::File::create(&path).await.unwrap();
+        let mut writer = async_zip::tokio::write::ZipFileWriter::with_tokio(file);
+        writer
+            .write_entry_whole(
+                async_zip::ZipEntryBuilder::new(
+                    name.to_string().into(),
+                    async_zip::Compression::Deflate,
+                ),
+                body,
+            )
+            .await
+            .unwrap();
+        writer.close().await.unwrap();
+        path
+    }
+
+    #[test]
+    fn absolute_and_parent_paths_are_rejected_on_every_platform() {
+        for name in [
+            "../escape",
+            "a/../../escape",
+            "/absolute",
+            "C:/absolute",
+            "C:relative",
+            "a\\..\\escape",
+            "a\0b",
+        ] {
+            assert!(archive_relative_path(name).is_err(), "{name:?}");
+        }
+        assert_eq!(
+            archive_relative_path("mods/nested/example.jar").unwrap(),
+            PathBuf::from("mods/nested/example.jar")
+        );
+    }
+
+    #[tokio::test]
+    async fn a_failed_entry_preserves_the_original_file() {
+        let root = async_tempfile::TempDir::new().await.unwrap();
+        let dest = root.dir_path().join("instance");
+        tokio::fs::create_dir(&dest).await.unwrap();
+        tokio::fs::write(dest.join("settings.txt"), b"original")
+            .await
+            .unwrap();
+        let archive = zip(root.dir_path(), "settings.txt", b"oversized replacement").await;
+        assert!(
+            extract_zip_limited(archive, &dest, 2, |_| true)
+                .await
+                .is_err()
+        );
+        assert_eq!(
+            tokio::fs::read(dest.join("settings.txt")).await.unwrap(),
+            b"original"
+        );
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn an_existing_symlink_cannot_redirect_extraction() {
+        let root = async_tempfile::TempDir::new().await.unwrap();
+        let outside = root.dir_path().join("outside");
+        let dest = root.dir_path().join("instance");
+        tokio::fs::create_dir(&outside).await.unwrap();
+        tokio::fs::create_dir(&dest).await.unwrap();
+        tokio::fs::symlink(&outside, dest.join("mods"))
+            .await
+            .unwrap();
+        let archive = zip(root.dir_path(), "mods/payload.jar", b"payload").await;
+        assert!(extract_zip(archive, &dest).await.is_err());
+        assert!(!outside.join("payload.jar").exists());
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn replacing_a_hard_link_does_not_modify_its_other_target() {
+        let root = async_tempfile::TempDir::new().await.unwrap();
+        let original = root.dir_path().join("original");
+        let dest = root.dir_path().join("instance");
+        tokio::fs::create_dir(&dest).await.unwrap();
+        tokio::fs::write(&original, b"original").await.unwrap();
+        tokio::fs::hard_link(&original, dest.join("settings.txt"))
+            .await
+            .unwrap();
+        let archive = zip(root.dir_path(), "settings.txt", b"replacement").await;
+        extract_zip(archive, &dest).await.unwrap();
+        assert_eq!(tokio::fs::read(original).await.unwrap(), b"original");
+        assert_eq!(
+            tokio::fs::read(dest.join("settings.txt")).await.unwrap(),
+            b"replacement"
+        );
     }
 }

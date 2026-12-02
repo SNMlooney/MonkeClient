@@ -1,0 +1,6 @@
+
+running 1 test
+test monke_tests::monke_pages_render_at_laptop_and_desktop_resolutions ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 407 filtered out; finished in 3.01s
+

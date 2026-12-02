@@ -198,7 +198,12 @@ impl AccountRow {
 impl Component for AccountRow {
     fn render(&self) -> impl IntoElement {
         let id = self.account.id;
-        let username = self.account.username.clone();
+        let private = crate::use_settings_snapshot().settings.streamer_mode;
+        let username = if private {
+            "Hidden account".to_string()
+        } else {
+            self.account.username.clone()
+        };
         let active = self.active;
 
         let dispatch = use_dispatch();

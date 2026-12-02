@@ -12,7 +12,10 @@ use crate::routes::Route;
 use crate::theme::{colors, text_size};
 use crate::ui::entrance_motion_layer;
 use crate::view::app::ExportInstanceModal;
-use crate::view::app::{launch_button_state, launch_syncing, use_shared_dir_taken};
+use crate::view::app::{
+    account_launch_state, launch_button_state, launch_syncing, use_launch_account_ready,
+    use_shared_dir_taken,
+};
 
 const HEADER_HEIGHT: f32 = 64.;
 const TABS_HEIGHT: f32 = 38.;
@@ -116,6 +119,7 @@ impl Component for ClusterShell {
         let dispatch = use_dispatch();
         let game = use_game_snapshot();
         let launcher = use_launcher();
+        let account_ready = use_launch_account_ready();
         let cluster = use_cluster(cluster_id);
         let syncing = launch_syncing(&launcher, cluster.as_ref().is_none_or(|c| c.uses_bundles()));
         let shared_dir_taken = use_shared_dir_taken(cluster_id);
@@ -125,7 +129,13 @@ impl Component for ClusterShell {
             .as_ref()
             .is_none_or(|c| crate::view::app::cluster::supports_datapacks(&c.mc_version));
         let show_mod_tabs = cluster.as_ref().is_none_or(|c| !c.lacks_mod_loader());
-        let launch_state = launch_button_state(&game, cluster_id, syncing, shared_dir_taken);
+        let launch_state = account_launch_state(
+            launch_button_state(&game, cluster_id, syncing, shared_dir_taken),
+            account_ready,
+            !oneclient_common::constants::MICROSOFT_CLIENT_ID
+                .trim()
+                .is_empty(),
+        );
         let bisecting = use_bisect(cluster_id).is_some();
         let mut question_hidden = use_state(|| false);
         let mut sharing = use_state(|| false);

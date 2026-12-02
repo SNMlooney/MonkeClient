@@ -1,4 +1,4 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
@@ -51,13 +51,15 @@ pub struct ViewState {
 
 pub const CURRENT_SETTINGS_VERSION: u32 = 2;
 
-#[derive(Debug, Serialize, Deserialize, Clone)]
+#[derive(Serialize, Deserialize, Clone)]
 #[serde(default)]
 pub struct LauncherSettings {
     pub settings_version: u32,
     pub log_debug: bool,
     pub auto_update: bool,
     pub crash_reporting: bool,
+    pub streamer_mode: bool,
+    pub favorite_instances: BTreeSet<i64>,
     pub discord_enabled: bool,
     pub max_concurrent_requests: usize,
     pub global_game_settings: GameSettingsProfile,
@@ -123,9 +125,11 @@ impl Default for LauncherSettings {
         Self {
             settings_version: CURRENT_SETTINGS_VERSION,
             log_debug: false,
-            auto_update: true,
-            crash_reporting: true,
-            discord_enabled: true,
+            auto_update: false,
+            crash_reporting: false,
+            streamer_mode: false,
+            favorite_instances: BTreeSet::new(),
+            discord_enabled: false,
             max_concurrent_requests: 25,
             global_game_settings: GameSettingsProfile::default_global_profile(),
             allow_parallel_running_clusters: true,
@@ -161,5 +165,37 @@ impl Default for LauncherSettings {
             data_dir: None,
             previous_data_dir: None,
         }
+    }
+}
+
+impl std::fmt::Debug for LauncherSettings {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("LauncherSettings")
+            .field("settings_version", &self.settings_version)
+            .field("theme", &self.theme)
+            .finish_non_exhaustive()
+    }
+}
+
+#[cfg(test)]
+mod fork_defaults_tests {
+    use super::*;
+
+    #[test]
+    fn old_settings_acquire_safe_fork_defaults_and_privacy_persists() {
+        let mut settings: LauncherSettings = serde_json::from_str("{}").unwrap();
+        assert!(!settings.auto_update);
+        assert!(!settings.crash_reporting);
+        assert!(!settings.discord_enabled);
+        assert!(!settings.streamer_mode);
+        assert!(settings.favorite_instances.is_empty());
+        settings.favorite_instances.insert(42);
+        settings.streamer_mode = true;
+        settings.modrinth_api_key = Some("private-provider-key".into());
+        assert!(!format!("{settings:?}").contains("private-provider-key"));
+        let loaded: LauncherSettings =
+            serde_json::from_str(&serde_json::to_string(&settings).unwrap()).unwrap();
+        assert!(loaded.streamer_mode);
+        assert!(loaded.favorite_instances.contains(&42));
     }
 }

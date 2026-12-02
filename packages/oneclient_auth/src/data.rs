@@ -9,7 +9,7 @@ pub enum AccountKind {
     Offline,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 pub struct MinecraftAccount {
     pub id: Uuid,
     pub username: String,
@@ -46,7 +46,7 @@ impl MinecraftAccount {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct DeviceCodeLogin {
     pub user_code: String,
     pub device_code: String,
@@ -56,7 +56,7 @@ pub struct DeviceCodeLogin {
     pub message: String,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[derive(Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct BrowserLogin {
     pub auth_url: String,
     pub state: String,
@@ -96,4 +96,81 @@ pub struct LoginPageCopy {
     pub success_body: String,
     pub failed_heading: String,
     pub failed_body: String,
+}
+
+// Serialization is required for local credential storage; diagnostic formatting must
+// never include account identity, access/refresh tokens, device codes or PKCE state.
+impl std::fmt::Debug for MinecraftAccount {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("MinecraftAccount")
+            .field("kind", &self.kind)
+            .field("signed_out", &self.signed_out)
+            .finish_non_exhaustive()
+    }
+}
+
+impl std::fmt::Debug for DeviceCodeLogin {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("DeviceCodeLogin")
+            .field("expires_in", &self.expires_in)
+            .finish_non_exhaustive()
+    }
+}
+
+impl std::fmt::Debug for BrowserLogin {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("BrowserLogin").finish_non_exhaustive()
+    }
+}
+
+#[cfg(test)]
+mod privacy_tests {
+    use super::*;
+
+    #[test]
+    fn credentials_and_identity_do_not_appear_in_debug_output() {
+        let account = MinecraftAccount {
+            id: Uuid::nil(),
+            username: "private-player".into(),
+            access_token: "secret-access".into(),
+            refresh_token: "secret-refresh".into(),
+            expires: Utc::now(),
+            kind: AccountKind::Microsoft,
+            signed_out: false,
+        };
+        let debug = format!("{account:?}");
+        for private in [
+            "private-player",
+            "secret-access",
+            "secret-refresh",
+            &Uuid::nil().to_string(),
+        ] {
+            assert!(!debug.contains(private));
+        }
+        // Storage must still retain the real credentials for legitimate refresh.
+        assert_eq!(
+            serde_json::to_value(account).unwrap()["refresh_token"],
+            "secret-refresh"
+        );
+    }
+
+    #[test]
+    fn login_session_debug_omits_device_codes_and_browser_state() {
+        let session = MicrosoftLoginSession {
+            browser: BrowserLogin {
+                auth_url: "https://example.test/?code=private".into(),
+                state: "private-state".into(),
+                redirect_uri: "private-redirect".into(),
+            },
+            device: DeviceCodeLogin {
+                user_code: "private-code".into(),
+                device_code: "private-device".into(),
+                verification_uri: "https://example.test".into(),
+                expires_in: 900,
+                interval: 5,
+                message: "private-message".into(),
+            },
+        };
+        assert!(!format!("{session:?}").contains("private"));
+    }
 }

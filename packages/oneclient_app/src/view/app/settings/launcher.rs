@@ -29,6 +29,10 @@ impl Component for SettingsLauncher {
         let defaults = LauncherSettings::default();
         let dispatch = use_dispatch();
 
+        let streamer_mode = use_state({
+            let v = settings.streamer_mode;
+            move || v
+        });
         let discord_rpc = use_state({
             let v = settings.discord_enabled;
             move || v
@@ -66,6 +70,7 @@ impl Component for SettingsLauncher {
 
         let mut first = use_state(|| true);
         use_side_effect(move || {
+            let privacy = *streamer_mode.read();
             let discord = *discord_rpc.read();
             let crash = *crash_reporting.read();
             let maximized = *start_maximized.read();
@@ -78,6 +83,7 @@ impl Component for SettingsLauncher {
                 return;
             }
             dispatch.edit_settings(|next| {
+                next.streamer_mode = privacy;
                 next.discord_enabled = discord;
                 next.crash_reporting = crash;
                 next.start_maximized = maximized;
@@ -103,6 +109,11 @@ impl Component for SettingsLauncher {
             .text(t("oneclient.settings.launcher.terms.review"));
 
         settings_page()
+            .child(settings_row(
+                IconType::Eye, "Streamer Mode: account privacy",
+                "Hide account details in the account menu, avatars and account-management page. Launch credentials are unchanged. Logs, chat, server addresses, file paths and Minecraft itself are not hidden.",
+                toggle(streamer_mode),
+            ))
             .child(section_header(t(
                 "oneclient.settings.launcher.section.general",
             )))
@@ -110,17 +121,21 @@ impl Component for SettingsLauncher {
                 IconType::Link03,
                 t("oneclient.settings.launcher.discord_rpc.title"),
                 t("oneclient.settings.launcher.discord_rpc.description"),
-                resettable(toggle(discord_rpc), discord_rpc, defaults.discord_enabled),
+                if oneclient_common::constants::DISCORD_CLIENT_ID.is_empty() {
+                    label().text("Not configured").into_element()
+                } else {
+                    resettable(toggle(discord_rpc), discord_rpc, defaults.discord_enabled).into_element()
+                },
             ))
             .child(settings_row(
                 IconType::AlertTriangle,
                 t("oneclient.settings.launcher.crash_reporting.title"),
                 t("oneclient.settings.launcher.crash_reporting.description"),
-                resettable(
-                    toggle(crash_reporting),
-                    crash_reporting,
-                    defaults.crash_reporting,
-                ),
+                if oneclient_common::constants::SENTRY_DSN.is_empty() {
+                    label().text("Not configured").into_element()
+                } else {
+                    resettable(toggle(crash_reporting), crash_reporting, defaults.crash_reporting).into_element()
+                },
             ))
             .child(settings_row(
                 IconType::Maximize01,
@@ -209,7 +224,11 @@ fn launch_behaviour_field(mut selected: State<LaunchBehaviour>) -> impl IntoElem
 fn close_behaviour_field(mut background: State<bool>) -> impl IntoElement {
     let exit = t("oneclient.settings.launcher.close_behaviour.exit");
     let to_background = t("oneclient.settings.launcher.close_behaviour.background");
-    let current = if *background.read() { to_background } else { exit };
+    let current = if *background.read() {
+        to_background
+    } else {
+        exit
+    };
 
     Dropdown::new(current, vec![exit.to_string(), to_background.to_string()])
         .width(Size::px(220.))
