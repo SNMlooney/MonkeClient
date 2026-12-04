@@ -35,13 +35,13 @@ The ID is read at compile time. Setting it after building an archive does not en
 - Translation distribution: upstream optional language downloads remain; new pages currently use English. Local translation keys are retained for compatibility. Remote translations can retain upstream product wording.
 - Crash reporting: default off; `MONKECLIENT_SENTRY_DSN` has no fallback. An explicit destination plus user opt-in is required. Reports still require a payload-redaction audit before production enablement.
 - Discord rich presence: default off and inert unless an independent `MONKECLIENT_DISCORD_CLIENT_ID` is compiled in. Retained asset names/links need independent service configuration before enabling.
-- Application updater: `UPDATE_SOURCE` is None. It performs no update request. The changelog is bundled locally. No official fork release URL or signing key exists.
+- Application updater: Windows release builds check the owner-controlled `SNMlooney/MonkeClient` GitHub update channel and require the fork’s embedded public-key signature before running an NSIS installer. New Windows settings enable automatic installation; saved preferences remain respected. Linux/Mac have no automatic update endpoint. A missing/offline channel leaves the current app usable. Publication and a real Windows update still require successful native CI and runtime verification. See [desktop releases](DESKTOP_RELEASE.md).
 
 Diagnostics redact account/token-bearing Debug representations. Account credentials and settings are private atomic JSON, not encrypted OS-keyring storage. User-local filesystem access remains sensitive. Logs, custom endpoints, JVM arguments and imported mod output require review before sharing; never automatically upload them.
 
 ## Future secure releases
 
-Establish an independently controlled repository and signing identity only after owner approval. Build each target in CI from reviewed, pinned source and dependencies. Run tests, archive traversal checks, platform launch tests and ownership verification. Sign update metadata and packages with separate protected release credentials; verify integrity before install. Provide matching GPL source and notices. Enable updater endpoints only after a real signed channel is tested. A versioned SHA256 sidecar alone is not an authenticated update protocol.
+The owner has requested public GitHub releases and automatic Windows updates; the repository, embedded public key, signing helper and native publication workflow are now prepared. Keep the private signing key outside the source tree and protect the GitHub release secret. Build each target in CI from reviewed, pinned source and dependencies. Run tests, archive traversal checks, platform launch tests and ownership verification. Sign update metadata and packages with separate protected release credentials; verify integrity before install. Provide matching GPL source and notices. Verify a real signed channel and a Windows version increase before claiming the update flow is tested. A versioned SHA256 sidecar alone is not an authenticated update protocol.
 
 ## Friend lookup and session recovery follow-up
 

@@ -24,7 +24,7 @@ MonkeClient is under active development. It is **not ready for a public alpha re
 - Streamer Mode for account details in launcher menus and account management; does not hide logs, paths, chat, server addresses or Minecraft itself.
 - Downloads & activity page backed by real launcher events and transfer measurements.
 - Existing local playtime statistics record actual sessions, rather than fabricated historical playtime.
-- About page and bundled alpha changelog; automatic launcher updating disabled until an independent signed update service exists.
+- About page and bundled alpha changelog; Windows releases support signed automatic updates from the MonkeClient release channel. Linux and Mac releases use manual downloads.
 
 Existing launcher features are inherited implementations, not claims that all provider, game-version and platform combinations have been verified. See [development report](DEVELOPMENT_REPORT.md) for actual results.
 
@@ -54,7 +54,7 @@ The internal executable and Cargo crate remain `oneclient_app` to preserve upstr
 
 ## Desktop test packages
 
-Native Windows x64, Linux x64, Intel Mac and Apple Silicon Mac builds are prepared through the manually run **Build desktop test packages** GitHub workflow. The portable packages include matching source, credits, setup instructions and checksums. Native builds and live chat/gameplay must pass before these are treated as verified releases. See [desktop delivery and test steps](docs/DESKTOP_RELEASE.md).
+Native Windows x64, Linux x64, Intel Mac and Apple Silicon Mac builds are prepared through the **Build desktop test packages** GitHub workflow (manual, or when the prepared installer branch is pushed). The portable packages include matching source, credits, setup instructions and checksums. Native builds and live chat/gameplay must pass before these are treated as verified releases. See [desktop delivery and test steps](docs/DESKTOP_RELEASE.md).
 
 ## Microsoft accounts
 

@@ -38,8 +38,8 @@ impl Component for SettingsAbout {
                     "An independent application ID was supplied at build time. End-to-end ownership verification and Minecraft launch still require runtime testing."
                 }, label().text("Legitimate sign-in only")))
             .child(settings_row(IconType::RefreshCcw02, "Application updates",
-                "Automatic launcher updates are unavailable. This alpha cannot replace itself with an upstream OneClient release.",
-                label().text("Disabled")))
+                "Windows installers check MonkeClient releases and verify the release signature before installing. Automatic installation follows your update setting. Linux and macOS currently use manual downloads.",
+                label().text("Signed Windows updates")))
             .child(settings_row(IconType::AlertTriangle, "Privacy and services",
                 "Crash reporting is off by default and has no default destination. Minecraft, mod providers, and retained optional third-party integrations contact their own services. Accounts are stored locally with private file permissions.",
                 label().text("Local data")))

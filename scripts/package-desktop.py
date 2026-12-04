@@ -127,9 +127,9 @@ Sign in with your own Microsoft account. Enter the code from MonkeClient on the 
 Chat and adding friends
 Open Polyfrost community. Both people should sign in and explicitly accept that third-party service's terms/privacy documents. Add the other person's current Minecraft JAVA profile name (not their Xbox gamertag or email). The recipient accepts under Friends / Requests. Open their chat to send a message. Service restrictions remain controlled by Polyfrost.
 
-This is a release candidate for testing. Successful compilation does not verify live login, chat delivery or gameplay on your computer. Automatic launcher updates are disabled. Linux archives require compatible host graphics/system libraries; they are not universal AppImages. No account files, game worlds, passwords or settings are bundled.
+This is a release candidate for testing. Successful compilation does not verify live login, chat delivery or gameplay on your computer. Windows releases use signed automatic updates; existing update preferences are preserved. Linux and macOS use manual downloads. Linux archives require compatible host graphics/system libraries; they are not universal AppImages. No account files, game worlds, passwords or settings are bundled.
 
-LICENSE and ATTRIBUTION.md preserve GPL and upstream credits. The exact corresponding project source is included in the source/ folder. BUILD-INFO.json identifies the binary and source hashes. SHA256 files detect accidental corruption; this build is not signed.
+LICENSE and ATTRIBUTION.md preserve GPL and upstream credits. The exact corresponding project source is included in the source/ folder. BUILD-INFO.json identifies the binary and source hashes. SHA256 files detect accidental corruption. Published Windows installers additionally have a separate updater signature; this is not an Authenticode certificate.
 '''
 
 

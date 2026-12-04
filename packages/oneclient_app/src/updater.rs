@@ -143,17 +143,17 @@ fn can_self_update() -> bool {
 
 fn check_for_update() -> anyhow::Result<Option<Update>> {
     let Some((endpoint, public_key)) = UPDATE_SOURCE else {
-        tracing::debug!("MonkeClient automatic updates are unavailable in this alpha");
+        tracing::debug!("No update channel is configured for this platform");
         return Ok(None);
     };
     let current: cargo_packager_updater::semver::Version = env!("CARGO_PKG_VERSION").parse()?;
     let config = Config {
         endpoints: vec![endpoint.parse()?],
-        pubkey: public_key.into(),
+        pubkey: public_key.trim().into(),
         // The NSIS installer recreates the desktop and start menu shortcuts on every passive
         // install unless told not to, which brings back a shortcut the user deleted
         windows: Some(WindowsConfig {
-            installer_args: Some(vec!["/NS".into()]),
+            installer_args: Some(windows_installer_args()?),
             ..Default::default()
         }),
     };
@@ -175,6 +175,23 @@ fn check_for_update() -> anyhow::Result<Option<Update>> {
     }
 
     Ok(check_update(current, config)?)
+}
+
+fn windows_installer_args() -> anyhow::Result<Vec<String>> {
+    let mut args = vec!["/NS".into()];
+    // The library invokes PowerShell Start-Process. Quote its string literal, and
+    // put NSIS's special /D argument last so custom installation paths survive.
+    if cfg!(target_os = "windows") {
+        let exe = std::env::current_exe()?;
+        let directory = exe
+            .parent()
+            .ok_or_else(|| anyhow::anyhow!("No install directory"))?;
+        args.push(format!(
+            "'/D={}'",
+            directory.display().to_string().replace('\'', "''")
+        ));
+    }
+    Ok(args)
 }
 
 fn native_update_target(built_for: HostTarget, native: HostArch) -> Option<&'static str> {
@@ -236,9 +253,108 @@ mod tests {
     use super::*;
 
     #[test]
-    fn independent_alpha_has_no_update_source() {
-        assert!(check_for_update().unwrap().is_none());
-        assert!(UPDATE_SOURCE.is_none());
+    fn independent_channel_configuration() {
+        use base64::Engine;
+        let pinned = base64::engine::general_purpose::STANDARD
+            .decode(include_str!("../../../distribution/update-public-key.txt").trim())
+            .unwrap();
+        minisign_verify::PublicKey::decode(std::str::from_utf8(&pinned).unwrap()).unwrap();
+        assert_eq!(UPDATE_SOURCE.is_some(), cfg!(target_os = "windows"));
+        if let Some((endpoint, key)) = UPDATE_SOURCE {
+            assert_eq!(
+                endpoint,
+                "https://github.com/SNMlooney/MonkeClient/releases/download/monkeclient-updates/latest.json"
+            );
+            use base64::Engine;
+            let decoded = base64::engine::general_purpose::STANDARD
+                .decode(key.trim())
+                .unwrap();
+            minisign_verify::PublicKey::decode(std::str::from_utf8(&decoded).unwrap()).unwrap();
+        }
+    }
+
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn release_signer_matches_updater_and_rejects_tampering() {
+        use base64::{Engine, engine::general_purpose::STANDARD};
+        use minisign_verify::{PublicKey, Signature};
+        use std::{fs, process::Command};
+
+        let directory = std::env::temp_dir().join(format!("monke-update-test-{}", Uuid::new_v4()));
+        fs::create_dir(&directory).unwrap();
+        let key = directory.join("private.pem");
+        let public = directory.join("public.txt");
+        let payload = directory.join("setup.exe");
+        let script =
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../scripts/sign-update.py");
+        let run = |command: &str| {
+            let mut process = Command::new("python3");
+            process
+                .arg(&script)
+                .arg(command)
+                .arg("--key")
+                .arg(&key)
+                .arg("--public")
+                .arg(&public);
+            if command == "sign" {
+                process.arg("--file").arg(&payload);
+            }
+            assert!(process.status().unwrap().success());
+        };
+        run("keygen");
+        let data = b"MZ MonkeClient signed update fixture";
+        fs::write(&payload, data).unwrap();
+        run("sign");
+        let decode = |path: &std::path::Path| {
+            String::from_utf8(
+                STANDARD
+                    .decode(fs::read_to_string(path).unwrap().trim())
+                    .unwrap(),
+            )
+            .unwrap()
+        };
+        let public_text = decode(&public);
+        let signature_text = decode(&directory.join("setup.exe.sig"));
+        let verifier = PublicKey::decode(&public_text).unwrap();
+        let signature = Signature::decode(&signature_text).unwrap();
+        verifier.verify(data, &signature, true).unwrap();
+        assert!(
+            verifier
+                .verify(b"MZ modified installer", &signature, true)
+                .is_err()
+        );
+        let altered_comment = signature_text.replace(
+            "trusted comment: MonkeClient release",
+            "trusted comment: altered release",
+        );
+        assert!(
+            verifier
+                .verify(data, &Signature::decode(&altered_comment).unwrap(), true)
+                .is_err()
+        );
+        fs::remove_file(&key).unwrap();
+        fs::remove_file(&public).unwrap();
+        run("keygen");
+        let other_key = PublicKey::decode(&decode(&public)).unwrap();
+        assert!(other_key.verify(data, &signature, true).is_err());
+        // A wrong key cannot accidentally sign a release for the pinned channel.
+        fs::write(&public, STANDARD.encode(public_text)).unwrap();
+        assert!(
+            !Command::new("python3")
+                .arg(script)
+                .arg("sign")
+                .arg("--key")
+                .arg(key)
+                .arg("--public")
+                .arg(public)
+                .arg("--file")
+                .arg(payload)
+                .output()
+                .unwrap()
+                .status
+                .success()
+        );
+        fs::remove_dir_all(directory).unwrap();
     }
 
     #[test]
