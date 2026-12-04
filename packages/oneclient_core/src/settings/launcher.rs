@@ -125,7 +125,7 @@ impl Default for LauncherSettings {
         Self {
             settings_version: CURRENT_SETTINGS_VERSION,
             log_debug: false,
-            auto_update: false,
+            auto_update: cfg!(target_os = "windows"),
             crash_reporting: false,
             streamer_mode: false,
             favorite_instances: BTreeSet::new(),
@@ -184,7 +184,10 @@ mod fork_defaults_tests {
     #[test]
     fn old_settings_acquire_safe_fork_defaults_and_privacy_persists() {
         let mut settings: LauncherSettings = serde_json::from_str("{}").unwrap();
-        assert!(!settings.auto_update);
+        assert_eq!(settings.auto_update, cfg!(target_os = "windows"));
+        let opted_out: LauncherSettings =
+            serde_json::from_str(r#"{"auto_update": false}"#).unwrap();
+        assert!(!opted_out.auto_update);
         assert!(!settings.crash_reporting);
         assert!(!settings.discord_enabled);
         assert!(!settings.streamer_mode);

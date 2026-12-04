@@ -24,7 +24,7 @@ MonkeClient is under active development. It is **not ready for a public alpha re
 - Streamer Mode for account details in launcher menus and account management; does not hide logs, paths, chat, server addresses or Minecraft itself.
 - Downloads & activity page backed by real launcher events and transfer measurements.
 - Existing local playtime statistics record actual sessions, rather than fabricated historical playtime.
-- About page and bundled alpha changelog; automatic launcher updating disabled until an independent signed update service exists.
+- About page and bundled alpha changelog; Windows releases support signed automatic updates from the MonkeClient release channel. Linux and Mac releases use manual downloads.
 
 Existing launcher features are inherited implementations, not claims that all provider, game-version and platform combinations have been verified. See [development report](DEVELOPMENT_REPORT.md) for actual results.
 

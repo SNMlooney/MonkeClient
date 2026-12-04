@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['monkeclient/game-branding-installer']
+    tags: ['v*']
 
 permissions:
   contents: read
@@ -78,6 +79,9 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Packaging privacy and integrity tests
         run: python scripts/test-desktop-packaging.py
+      - name: Release integrity and publication ordering tests
+        if: runner.os == 'Linux'
+        run: python scripts/test-release-publishing.py
       - name: In-game branding JVM verification
         run: python scripts/test-game-branding.py
       - name: In-game branding launch argument tests
@@ -110,6 +114,12 @@ jobs:
           $zip = @(Get-ChildItem target/desktop-candidates/*-windows-x86_64.zip)
           if ($zip.Count -ne 1) { throw "Expected one native Windows ZIP" }
           ./scripts/build-windows-installer.ps1 -Archive $zip[0].FullName
+      - name: Linux AppImage with bundled dependencies and source
+        if: runner.os == 'Linux'
+        run: python scripts/build-appimage.py target/desktop-candidates/*-linux-x86_64.tar.gz
+      - name: Keep standalone source only in Linux artifact
+        if: runner.os != 'Linux'
+        run: python -c "from pathlib import Path; [p.unlink() for p in Path('target/desktop-candidates').glob('MonkeClient-source-*')]"
       - uses: actions/upload-artifact@v7
         with:
           name: MonkeClient-${{ matrix.platform }}-${{ matrix.arch }}
@@ -117,3 +127,31 @@ jobs:
           if-no-files-found: error
           retention-days: 30
           compression-level: 0
+
+  publish:
+    name: Publish complete release and signed Windows channel
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: desktop
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: monkeclient-update-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: MonkeClient-*
+          merge-multiple: true
+          path: target/release-assets
+      - name: Publish only after every native build succeeds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONKECLIENT_UPDATE_KEY: ${{ secrets.MONKECLIENT_UPDATE_KEY }}
+        run: python scripts/publish-release.py target/release-assets
