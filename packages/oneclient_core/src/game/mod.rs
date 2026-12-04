@@ -1,4 +1,5 @@
 mod analytics;
+mod branding;
 mod error;
 pub mod fabric;
 mod folder_packs;

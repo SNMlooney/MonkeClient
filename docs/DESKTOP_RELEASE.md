@@ -4,18 +4,18 @@ MonkeClient's current delivery target is a private test candidate for Windows, L
 
 ## Native builds on GitHub
 
-Run **Actions → Build desktop test packages → Run workflow** in the owner-controlled `SNMlooney/MonkeClient` repository after uploading the current source changes. This workflow runs only when requested, has read-only repository permissions, and uploads downloadable artifacts. It does not create a public release, publish a tag or enable automatic application updates.
+Push the prepared `monkeclient/game-branding-installer` branch from GitHub Desktop to the owner-controlled `SNMlooney/MonkeClient` repository. That branch push starts **Build desktop test packages** automatically. The workflow also supports **Run workflow** after it is registered on the default branch. It has read-only repository permissions and uploads downloadable artifacts. It does not create a public release, publish a tag or enable automatic application updates.
 
 The native matrix produces:
 
 | Artifact | Computer | Contents |
 | --- | --- | --- |
-| `MonkeClient-windows-x86_64` | Windows x64 | ZIP with `MonkeClient.exe`, documents and source |
+| `MonkeClient-windows-x86_64` | Windows x64 | ZIP with `MonkeClient.exe`, plus an NSIS `-setup.exe` installer, documents and source |
 | `MonkeClient-linux-x86_64` | Linux x64 | tar.gz with `MonkeClient`, documents and source |
 | `MonkeClient-macos-x86_64` | Intel Mac | ZIP containing `MonkeClient.app`, documents and source |
 | `MonkeClient-macos-aarch64` | Apple Silicon Mac | ZIP containing `MonkeClient.app`, documents and source |
 
-The workflow uses native GitHub runners, optimized ThinLTO builds, a static Microsoft CRT target setting for Windows, and local ad-hoc signing/verification for Mac app bundles. Mac packages do not have a Developer ID signature or notarization. The Linux runner is Ubuntu 24.04; a package made locally on CachyOS can require newer system libraries. These are portable test archives, not universal Linux AppImages or native installers.
+The workflow uses native GitHub runners, optimized ThinLTO builds, a static Microsoft CRT target setting for Windows, and local ad-hoc signing/verification for Mac app bundles. Mac packages do not have a Developer ID signature or notarization. The Linux runner is Ubuntu 24.04; a package made locally on CachyOS can require newer system libraries. The Windows setup executable installs for the current user, creates shortcuts and an uninstaller, and registers `monkeclient:` links. Its uninstaller deletes only shipped files and keeps game/account data. Windows installer compilation must pass on its native job. Linux/Mac outputs are portable test archives, not universal Linux AppImages or notarized Mac installers.
 
 References for the native runner labels and artifact workflow: [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners), [artifact upload](https://github.com/actions/upload-artifact).
 

@@ -483,6 +483,8 @@ async fn start(
         java.major,
     )?;
 
+    crate::game::branding::apply(cluster.mc_loader, &mut jvm_args).await?;
+
     let mods_dir = paths::cluster_mods_dir(&cluster.folder_name)?;
     if let Some(arg) = crate::game::mods_folder_argument(
         cluster.mc_loader,
