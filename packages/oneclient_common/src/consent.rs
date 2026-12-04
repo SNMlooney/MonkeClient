@@ -16,6 +16,11 @@ pub fn init(declined: bool) {
     DECLINED.store(declined, Ordering::SeqCst);
 }
 
+/// Called after the user explicitly accepts the third-party documents.
+pub fn accept() {
+    DECLINED.store(false, Ordering::SeqCst);
+}
+
 pub fn decline() {
     DECLINED.store(true, Ordering::SeqCst);
 }

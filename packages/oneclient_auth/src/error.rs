@@ -62,6 +62,13 @@ pub enum MinecraftAuthError {
     BrowserLoginNotFound,
     #[error("browser authorization failed: {error}")]
     BrowserAuthorizationFailed { error: String },
+    #[error(
+        "Microsoft rejected sign-in during {step:?} ({error}). Check the application's Microsoft registration or try signing in again."
+    )]
+    OAuthRejected {
+        step: MinecraftAuthStep,
+        error: String,
+    },
     #[error("failed to read user hash from Xbox token")]
     HashError,
     #[error("{message}")]

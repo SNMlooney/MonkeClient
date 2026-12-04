@@ -170,12 +170,10 @@ impl PlusClient {
         &self,
         player: Uuid,
     ) -> Result<Option<FriendRequest>, PlusError> {
-        self.json(
-            Method::POST,
-            self.url(&format!("/social/requests/{player}"))?,
-            None,
-        )
-        .await
+        let account = self.account().await?;
+        let url = self.url(&format!("/social/requests/{player}"))?;
+        let response = send_to(&account, Method::POST, url.as_str(), None).await?;
+        decode_friend_request(&response.bytes().await?)
     }
 
     pub async fn accept_request(&self, request_id: i32) -> Result<(), PlusError> {
@@ -357,4 +355,36 @@ impl PlusClient {
 
 fn serialize<T: serde::Serialize>(value: &T) -> Result<serde_json::Value, PlusError> {
     serde_json::to_value(value).map_err(|err| PlusError::Request(RequestError::SerializeError(err)))
+}
+
+fn decode_friend_request(body: &[u8]) -> Result<Option<FriendRequest>, PlusError> {
+    if body.iter().all(u8::is_ascii_whitespace) {
+        return Ok(None);
+    }
+    serde_json::from_slice(body).map_err(|_| PlusError::InvalidResponse("friend request"))
+}
+
+#[cfg(test)]
+mod friend_request_tests {
+    use super::*;
+
+    #[test]
+    fn successful_empty_and_null_friend_responses_are_accepted() {
+        for body in [b"".as_slice(), b"  \n", b"null"] {
+            assert!(decode_friend_request(body).unwrap().is_none());
+        }
+    }
+
+    #[test]
+    fn a_returned_friend_request_is_preserved() {
+        let body = br#"{"id":7,"player":"00000000-0000-0000-0000-000000000001","created_at":"2026-12-03T12:00:00Z"}"#;
+        assert_eq!(decode_friend_request(body).unwrap().unwrap().id, 7);
+    }
+
+    #[test]
+    fn malformed_friend_responses_do_not_report_success_or_echo_content() {
+        let error = decode_friend_request(b"private-response").unwrap_err();
+        assert!(matches!(error, PlusError::InvalidResponse(_)));
+        assert!(!error.to_string().contains("private-response"));
+    }
 }

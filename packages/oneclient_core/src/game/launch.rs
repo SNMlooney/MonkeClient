@@ -576,7 +576,7 @@ async fn start(
         None => cluster.mc_loader.to_string(),
     };
     let header = format!(
-        "OneClient {} ({})\nOS: {} {}\nGame Version: {}\nGame Loader: {loader}\nJava: {} ({java_name})\nPWD: {}\nCommand: {}\n\n",
+        "MonkeClient {} ({})\nOS: {} {}\nGame Version: {}\nGame Loader: {loader}\nJava: {} ({java_name})\nPWD: {}\nCommand: {}\n\n",
         env!("CARGO_PKG_VERSION"),
         if cfg!(debug_assertions) {
             "debug"

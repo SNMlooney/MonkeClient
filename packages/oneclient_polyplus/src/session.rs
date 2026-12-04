@@ -64,14 +64,12 @@ pub(crate) fn spawn(client: Arc<PlusClient>) {
         };
 
         let mut delay = RECONNECT_DELAY;
+        let mut restart = client.restart_signal();
 
         loop {
-            if plus_blocked() {
-                tracing::info!("[plus] ending the session: terms and privacy policy declined");
+            if !wait_until_allowed(&mut restart, || !plus_blocked() && social_allowed()).await {
                 return;
             }
-
-            let mut restart = client.restart_signal();
 
             let outcome = session(&client, &socket, &mut restart).await;
             let restarted = matches!(outcome, Outcome::Restart);
@@ -88,6 +86,18 @@ pub(crate) fn spawn(client: Arc<PlusClient>) {
             }
         }
     });
+}
+
+async fn wait_until_allowed(
+    restart: &mut tokio::sync::watch::Receiver<u64>,
+    allowed: impl Fn() -> bool,
+) -> bool {
+    while !allowed() {
+        if restart.changed().await.is_err() {
+            return false;
+        }
+    }
+    true
 }
 
 pub(crate) fn build_socket_client() -> Result<reqwest::Client, reqwest::Error> {
@@ -926,5 +936,44 @@ mod tests {
         );
 
         assert!(receiver.try_recv().is_err());
+    }
+}
+
+#[cfg(test)]
+mod consent_resume_tests {
+    use super::*;
+    use std::sync::atomic::{AtomicBool, Ordering};
+
+    #[tokio::test]
+    async fn the_idle_worker_resumes_only_after_explicit_enablement() {
+        let allowed = AtomicBool::new(false);
+        let (signal, mut restart) = tokio::sync::watch::channel(0);
+        let waiting = wait_until_allowed(&mut restart, || allowed.load(Ordering::SeqCst));
+        tokio::pin!(waiting);
+        assert!(
+            tokio::time::timeout(Duration::from_millis(20), &mut waiting)
+                .await
+                .is_err()
+        );
+        signal.send(1).unwrap();
+        assert!(
+            tokio::time::timeout(Duration::from_millis(20), &mut waiting)
+                .await
+                .is_err()
+        );
+        allowed.store(true, Ordering::SeqCst);
+        signal.send(2).unwrap();
+        assert!(
+            tokio::time::timeout(Duration::from_secs(1), waiting)
+                .await
+                .unwrap()
+        );
+    }
+
+    #[tokio::test]
+    async fn an_idle_worker_stops_when_its_controller_disappears() {
+        let (signal, mut restart) = tokio::sync::watch::channel(0);
+        drop(signal);
+        assert!(!wait_until_allowed(&mut restart, || false).await);
     }
 }

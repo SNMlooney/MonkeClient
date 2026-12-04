@@ -27,8 +27,19 @@ pub fn install(table: Option<HashMap<String, String>>) {
     // Upstream translations must not overwrite fork-owned branding or refer
     // users to upstream support for this independently maintained launcher.
     let table = table.map(|mut table| {
+        // Product copy belongs to this fork; downloaded upstream wording must
+        // not restore OneClient labels after a language refresh.
+        table.retain(|key, _| {
+            !EN_US
+                .get(key)
+                .is_some_and(|text| text.contains("MonkeClient"))
+        });
         for key in [
             "oneclient.layout.onboarding.copyright",
+            "oneclient.components.microsoft_login.enter_code",
+            "oneclient.components.navbar.social",
+            "oneclient.chat.errors.no_player",
+            "oneclient.chat.friends.username_placeholder",
             "oneclient.actions.tos_accepted.body",
             "oneclient.components.status_bar.polyfrost_down",
             "oneclient.microsoft_java.not_switched.body",

@@ -43,16 +43,22 @@ pub async fn begin_device_login(client: &Client) -> Result<DeviceCodeLogin, Mine
 pub async fn finish_dual_login(
     client: &Client,
     pending: PendingBrowserLogin,
-    device: &DeviceCodeLogin,
+    device: Option<&DeviceCodeLogin>,
     on_progress: impl Fn(&str, u64, u64),
 ) -> Result<MinecraftAccount, MinecraftAuthError> {
     tracing::info!("waiting for Microsoft sign-in (browser or device code)");
     on_progress("Waiting for sign-in", 0, AUTH_STEPS);
 
-    let deadline = Duration::from_secs(device.expires_in);
+    let deadline = Duration::from_secs(device.map_or(900, |device| device.expires_in));
     let msa = tokio::time::timeout(deadline, race_msa_token(client, &pending, device))
         .await
-        .map_err(|_| MinecraftAuthError::DeviceAuthorizationExpired)??;
+        .map_err(|_| {
+            if device.is_some() {
+                MinecraftAuthError::DeviceAuthorizationExpired
+            } else {
+                MinecraftAuthError::BrowserAuthorizationExpired
+            }
+        })??;
 
     account_from_msa_token(client, msa, on_progress).await
 }
@@ -61,8 +67,11 @@ pub async fn finish_dual_login(
 async fn race_msa_token(
     client: &Client,
     pending: &PendingBrowserLogin,
-    device: &DeviceCodeLogin,
+    device: Option<&DeviceCodeLogin>,
 ) -> Result<MsaToken, MinecraftAuthError> {
+    let Some(device) = device else {
+        return browser_msa_token(client, pending).await;
+    };
     let browser = browser_msa_token(client, pending);
     let device = poll_device_token(client, device);
     tokio::pin!(browser, device);
@@ -179,11 +188,11 @@ async fn wait_for_redirect(pending: &PendingBrowserLogin) -> Result<String, Mine
             .await
             .map_err(|err| MinecraftAuthError::LoopbackBind(err.to_string()))?;
 
-        let mut buf = [0u8; 2048];
-        let read = stream.read(&mut buf).await.unwrap_or(0);
-        let request = String::from_utf8_lossy(&buf[..read]);
-        let Some(target) = request.split_whitespace().nth(1) else {
-            respond(&mut stream, RedirectPage::Waiting, &pending.page_copy).await;
+        // Browsers may split the request line across TCP packets. Bound both
+        // the read time and size so a stale connection cannot block sign-in.
+        let Ok(Some(target)) =
+            tokio::time::timeout(Duration::from_secs(5), read_callback_target(&mut stream)).await
+        else {
             continue;
         };
 
@@ -227,6 +236,28 @@ async fn wait_for_redirect(pending: &PendingBrowserLogin) -> Result<String, Mine
 
         respond(&mut stream, RedirectPage::Waiting, &pending.page_copy).await;
     }
+}
+
+async fn read_callback_target(reader: &mut (impl tokio::io::AsyncRead + Unpin)) -> Option<String> {
+    let mut line = Vec::new();
+    let mut chunk = [0; 512];
+    while line.len() < 8192 {
+        let read = reader.read(&mut chunk).await.ok()?;
+        if read == 0 {
+            return None;
+        }
+        line.extend_from_slice(&chunk[..read]);
+        if let Some(end) = line.windows(2).position(|pair| pair == b"\r\n") {
+            let request = std::str::from_utf8(&line[..end]).ok()?;
+            let mut parts = request.split_whitespace();
+            if parts.next()? != "GET" {
+                return None;
+            }
+            let target = parts.next()?;
+            return target.starts_with('/').then(|| target.to_string());
+        }
+    }
+    None
 }
 
 #[derive(Clone, Copy)]
@@ -531,6 +562,9 @@ fn safe_oauth_error(code: &str) -> &'static str {
         "authorization_declined" => "authorization_declined",
         "invalid_request" => "invalid_request",
         "invalid_client" => "invalid_client",
+        "unauthorized_client" => "unauthorized_client",
+        "unsupported_grant_type" => "unsupported_grant_type",
+        "consent_required" => "consent_required",
         "invalid_grant" => "invalid_grant",
         "invalid_scope" => "invalid_scope",
         "interaction_required" => "interaction_required",
@@ -843,21 +877,27 @@ fn parse_json_text<T: for<'de> Deserialize<'de>>(
 ) -> Result<T, MinecraftAuthError> {
     if !status.is_success() {
         tracing::error!(sentry = false, ?step, %status, "MSA endpoint returned a non-success status");
+        if matches!(
+            step,
+            MinecraftAuthStep::DeviceCodeRequest
+                | MinecraftAuthStep::AuthCodeExchange
+                | MinecraftAuthStep::RefreshToken
+        ) && let Ok(response) = serde_json::from_str::<OAuthErrorResponse>(&text)
+        {
+            return Err(MinecraftAuthError::OAuthRejected {
+                step,
+                error: safe_oauth_error(&response.error).to_string(),
+            });
+        }
+        return Err(MinecraftAuthError::ServiceError {
+            step,
+            status_code: status,
+        });
     }
 
-    serde_json::from_str(&text).map_err(|_| {
-        if !status.is_success() {
-            MinecraftAuthError::ServiceError {
-                step,
-                status_code: status,
-            }
-        } else {
-            MinecraftAuthError::DeserializeError {
-                step,
-
-                status_code: status,
-            }
-        }
+    serde_json::from_str(&text).map_err(|_| MinecraftAuthError::DeserializeError {
+        step,
+        status_code: status,
     })
 }
 
@@ -962,5 +1002,73 @@ mod diagnostic_safety_tests {
             matches!(&err, MinecraftAuthError::BrowserAuthorizationFailed { error } if error == "access_denied")
         );
         assert!(!format!("{err:?} {err}").contains("private"));
+    }
+}
+
+#[cfg(test)]
+mod login_regression_tests {
+    use super::*;
+
+    #[test]
+    fn rejected_oauth_configuration_keeps_only_a_known_error_code() {
+        let err = parse_json_text::<MsaTokenResponse>(
+            reqwest::StatusCode::BAD_REQUEST,
+            r#"{"error":"unauthorized_client","error_description":"private-email-and-code"}"#
+                .into(),
+            MinecraftAuthStep::AuthCodeExchange,
+        )
+        .err()
+        .unwrap();
+        assert!(
+            matches!(&err, MinecraftAuthError::OAuthRejected { error, .. } if error == "unauthorized_client")
+        );
+        assert!(!format!("{err:?} {err}").contains("private"));
+        assert!(
+            crate::diagnose_auth_error(&err)
+                .unwrap()
+                .what_happened
+                .contains("configuration")
+        );
+    }
+
+    #[test]
+    fn an_error_status_cannot_be_accepted_as_a_successful_token() {
+        let result = parse_json_text::<MsaTokenResponse>(
+            reqwest::StatusCode::UNAUTHORIZED,
+            r#"{"access_token":"must-not-accept","refresh_token":"must-not-accept"}"#.into(),
+            MinecraftAuthStep::AuthCodeExchange,
+        );
+        assert!(matches!(
+            result,
+            Err(MinecraftAuthError::ServiceError { .. })
+        ));
+    }
+
+    #[tokio::test]
+    async fn callback_accepts_a_request_line_split_across_reads() {
+        let (mut writer, mut reader) = tokio::io::duplex(16);
+        let writing = tokio::spawn(async move {
+            writer
+                .write_all(b"GET /?code=test&state=test HTTP/1.1\r\n")
+                .await
+                .unwrap();
+        });
+        assert_eq!(
+            read_callback_target(&mut reader).await.as_deref(),
+            Some("/?code=test&state=test")
+        );
+        writing.await.unwrap();
+    }
+
+    #[tokio::test]
+    async fn malformed_and_oversized_callbacks_are_ignored() {
+        let mut post = b"POST /?code=test HTTP/1.1\r\n".as_slice();
+        assert!(read_callback_target(&mut post).await.is_none());
+        let oversized = vec![b'x'; 8192];
+        assert!(
+            read_callback_target(&mut oversized.as_slice())
+                .await
+                .is_none()
+        );
     }
 }

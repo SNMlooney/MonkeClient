@@ -410,6 +410,9 @@ impl Actions {
     }
 
     pub fn accept_tos(&self, terms_version: u32, privacy_version: u32) {
+        if terms_version == 0 || privacy_version == 0 {
+            return;
+        }
         let mut was_declined = false;
 
         if self
@@ -424,6 +427,7 @@ impl Actions {
             return;
         }
 
+        oneclient_common::consent::accept();
         self.persist();
 
         if was_declined {

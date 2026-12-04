@@ -52,6 +52,16 @@ impl Icon {
 
 impl Component for Icon {
     fn render(&self) -> impl IntoElement {
+        // Keep the supplied full-color brand image in every icon/theme mode.
+        if self.icon == IconType::IconLogo {
+            return ImageViewer::new((
+                "monke-icon.png",
+                AppAssets::get_bytes("monke-icon.png").unwrap_or_default(),
+            ))
+            .width(Size::px(self.size_px))
+            .height(Size::px(self.size_px))
+            .into_element();
+        }
         let (path, size): (Cow<'static, str>, f32) = match theme::pixel_icon(self.icon.path()) {
             Some((pixel, cells)) => (pixel.into(), theme::pixel_icon_size(self.size_px, cells)),
             None => (self.icon.path().into(), self.size_px),
@@ -80,6 +90,7 @@ impl Component for Icon {
             .height(Size::px(size))
             .color(color)
             .map(self.rotation, |svg, degrees| svg.rotation(degrees))
+            .into_element()
     }
 }
 

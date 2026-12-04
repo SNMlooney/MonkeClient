@@ -68,7 +68,20 @@ impl AuthService {
         let client = self.net.http();
 
         let (browser, pending) = msa::begin_browser_login(page_copy).await?;
-        let device = msa::begin_device_login(client).await?;
+        // Device authorization is an optional alternative. A registration without
+        // public device flows must still be able to use browser PKCE sign-in.
+        let device = match tokio::time::timeout(
+            std::time::Duration::from_secs(8),
+            msa::begin_device_login(client),
+        )
+        .await
+        {
+            Ok(Ok(device)) => Some(device),
+            _ => {
+                tracing::warn!("device sign-in unavailable; continuing with browser sign-in");
+                None
+            }
+        };
 
         let mut logins = self.pending_logins.lock().await;
         // A login cancelled before its flow ever started has nobody left to remove
@@ -126,7 +139,7 @@ impl AuthService {
         let flow = msa::finish_dual_login(
             self.net.http(),
             pending,
-            &session.device,
+            session.device.as_ref(),
             |label, current, total| {
                 events.progress(MICROSOFT_LOGIN_PROGRESS, label, current, total);
             },
@@ -148,8 +161,16 @@ impl AuthService {
 
         // Drives the card to 100% so the front-end can clear it a cancelled flow
         // needs this as much as a successful one
-        self.events
-            .progress(MICROSOFT_LOGIN_PROGRESS, "Signed in", 1, 1);
+        self.events.progress(
+            MICROSOFT_LOGIN_PROGRESS,
+            if result.is_ok() {
+                "Signed in"
+            } else {
+                "Sign-in ended"
+            },
+            1,
+            1,
+        );
 
         // Re-read rather than trusting `result` the last handshake step can
         // complete in the same breath as a cancel
@@ -439,14 +460,14 @@ mod tests {
 
         MicrosoftLoginSession {
             browser,
-            device: DeviceCodeLogin {
+            device: Some(DeviceCodeLogin {
                 user_code: "ABCD-EFGH".to_string(),
                 device_code: "device-code".to_string(),
                 verification_uri: "https://microsoft.com/link".to_string(),
                 expires_in: 900,
                 interval: 5,
                 message: String::new(),
-            },
+            }),
         }
     }
 

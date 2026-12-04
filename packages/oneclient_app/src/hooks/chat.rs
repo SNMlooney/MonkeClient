@@ -908,6 +908,7 @@ async fn deliver(station: Station, group_id: i32, key: Uuid, content: String) {
             .write_channel(AppChannel::Chat)
             .chat
             .fail_send(group_id, key);
+        fail(station, t("oneclient.chat.errors.unavailable").to_string());
         return;
     };
 
@@ -931,6 +932,7 @@ async fn deliver(station: Station, group_id: i32, key: Uuid, content: String) {
                 .write_channel(AppChannel::Chat)
                 .chat
                 .fail_send(group_id, key);
+            report(station, &err);
         }
     }
 
@@ -947,6 +949,43 @@ fn apply_special(station: Station, special: oneclient_polyplus::SpecialChatStatu
     guard.chat.special_target = special.is_special_chat_target;
     guard.chat.special_group = special.group_id;
     guard.chat.special_cooldown = special.cooldown_until;
+}
+
+fn valid_friend_username(username: &str) -> bool {
+    !username.is_empty()
+        && username.len() <= 16
+        && username
+            .bytes()
+            .all(|c| c.is_ascii_alphanumeric() || c == b'_')
+}
+
+async fn resolve_friend_with_fallback(
+    community: Result<Option<Uuid>, PlusError>,
+    minecraft: impl std::future::Future<Output = Result<Option<Uuid>, String>>,
+) -> Result<Option<Uuid>, String> {
+    match community {
+        Ok(Some(player)) => Ok(Some(player)),
+        Ok(None) => minecraft.await,
+        Err(error) => Err(error.to_string()),
+    }
+}
+
+async fn find_friend_target(client: &PlusClient, username: &str) -> Result<Option<Uuid>, String> {
+    resolve_friend_with_fallback(client.lookup_username(username).await, async {
+        let state =
+            launcher::state().map_err(|_| t("oneclient.chat.errors.unavailable").to_string())?;
+        match oneclient_mc::resolve_username(&state.services.requester, username).await {
+            Ok((id, _)) => Uuid::parse_str(&id)
+                .map(Some)
+                .map_err(|_| t("oneclient.chat.errors.profile_lookup_failed").to_string()),
+            Err(error) if error.http_status() == Some(404) => Ok(None),
+            Err(oneclient_mc::McError::Request(
+                oneclient_net::RequestError::DeserializeError { status: 204, .. },
+            )) => Ok(None),
+            Err(_) => Err(t("oneclient.chat.errors.profile_lookup_failed").to_string()),
+        }
+    })
+    .await
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -1087,8 +1126,21 @@ impl ChatJob {
                     );
                     return;
                 };
-
-                let outcome = match client.lookup_username(&username).await {
+                let owner = owner_of(station);
+                let target = find_friend_target(&client, &username).await;
+                if owner_of(station) != owner {
+                    return;
+                }
+                let player = match target {
+                    Ok(Some(player)) if Some(player) == owner => {
+                        settle_friend_request(
+                            station,
+                            FriendRequestStatus::Failed(
+                                t("oneclient.chat.errors.self_request").into(),
+                            ),
+                        );
+                        return;
+                    }
                     Ok(Some(player)) if station.peek().chat.is_friend(player) => {
                         settle_friend_request(
                             station,
@@ -1099,7 +1151,7 @@ impl ChatJob {
                         );
                         return;
                     }
-                    Ok(Some(player)) => client.send_friend_request(player).await.map(drop),
+                    Ok(Some(player)) => player,
                     Ok(None) => {
                         settle_friend_request(
                             station,
@@ -1110,20 +1162,28 @@ impl ChatJob {
                         );
                         return;
                     }
-                    Err(err) => Err(err),
+                    Err(error) => {
+                        settle_friend_request(station, FriendRequestStatus::Failed(error));
+                        return;
+                    }
                 };
-
+                let outcome = client.send_friend_request(player).await;
+                if owner_of(station) != owner {
+                    return;
+                }
                 match outcome {
-                    Ok(()) => {
+                    Ok(_) => {
                         settle_friend_request(station, FriendRequestStatus::Sent(username));
                         load_roster(station).await;
                     }
-                    Err(err) => {
-                        tracing::error!("could not send a friend request: {err:#}");
-                        settle_friend_request(
-                            station,
-                            FriendRequestStatus::Failed(err.to_string()),
-                        );
+                    Err(error) => {
+                        tracing::error!("could not send a friend request: {error:#}");
+                        let message = if error.is_not_found() {
+                            t("oneclient.chat.errors.community_unavailable").to_string()
+                        } else {
+                            error.to_string()
+                        };
+                        settle_friend_request(station, FriendRequestStatus::Failed(message));
                     }
                 }
             }
@@ -1592,10 +1652,19 @@ impl Actions {
 
     pub fn add_friend(&self, username: impl Into<String>) {
         let username = username.into().trim().to_string();
-        if username.is_empty() {
+        if !valid_friend_username(&username) {
+            settle_friend_request(
+                self.station(),
+                FriendRequestStatus::Failed(t("oneclient.chat.errors.invalid_username").into()),
+            );
             return;
         }
-
+        if matches!(
+            self.station().peek().chat.friend_request,
+            FriendRequestStatus::Sending(_)
+        ) {
+            return;
+        }
         settle_friend_request(
             self.station(),
             FriendRequestStatus::Sending(username.clone()),
@@ -1826,5 +1895,62 @@ mod tests {
 
         save_chat_draft(owner, 1, String::new());
         assert_eq!(chat_draft(owner, 1), "");
+    }
+}
+
+#[cfg(test)]
+mod friend_lookup_tests {
+    use super::*;
+
+    #[test]
+    fn java_names_are_accepted_but_emails_and_gamertags_are_rejected() {
+        assert!(valid_friend_username("Player_123"));
+        for name in [
+            "",
+            "person@example.com",
+            "Xbox Gamertag",
+            "@Player",
+            "way_too_long_a_name",
+        ] {
+            assert!(!valid_friend_username(name));
+        }
+    }
+
+    #[tokio::test]
+    async fn a_community_directory_miss_can_still_find_a_minecraft_player() {
+        let id = Uuid::new_v4();
+        assert_eq!(
+            resolve_friend_with_fallback(Ok(None), async { Ok(Some(id)) })
+                .await
+                .unwrap(),
+            Some(id)
+        );
+    }
+
+    #[tokio::test]
+    async fn an_existing_community_player_needs_no_second_lookup() {
+        let id = Uuid::new_v4();
+        assert_eq!(
+            resolve_friend_with_fallback(Ok(Some(id)), async {
+                panic!("unexpected Minecraft lookup")
+            })
+            .await
+            .unwrap(),
+            Some(id)
+        );
+    }
+
+    #[tokio::test]
+    async fn network_and_auth_failures_are_not_reported_as_missing_players() {
+        assert!(
+            resolve_friend_with_fallback(Ok(None), async { Err("network unavailable".into()) })
+                .await
+                .is_err()
+        );
+        let result = resolve_friend_with_fallback(Err(PlusError::ConsentRequired), async {
+            panic!("must not bypass service consent")
+        })
+        .await;
+        assert!(result.is_err());
     }
 }

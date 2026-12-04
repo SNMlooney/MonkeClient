@@ -86,7 +86,7 @@ impl Filter {
         match self {
             Filter::All => t("oneclient.clusters.page.filter.all"),
             Filter::Favorites => "Favorites",
-            Filter::OneClient => "OneClient",
+            Filter::OneClient => "MonkeClient",
             Filter::Custom => t("oneclient.clusters.page.filter.custom"),
             Filter::Modpacks => t("oneclient.clusters.page.filter.modpacks"),
         }
@@ -458,7 +458,7 @@ impl Component for Clusters {
                                     .spacing(22.)
                                     .append_children((!shown_lines.is_empty()).then(|| {
                                         section(
-                                            "OneClient",
+                                            "MonkeClient",
                                             t("oneclient.clusters.page.section.oneclient"),
                                             fixed_grid(line_cards, columns, item_height, gap),
                                         )
@@ -760,7 +760,7 @@ impl Sidebar {
             cluster_id: cluster.id,
             uses_bundles: cluster.uses_bundles(),
             art: DynamicArt::for_cluster(cluster).max_edge(ART_PREVIEW_EDGE),
-            type_label: "OneClient",
+            type_label: "MonkeClient",
             title: cluster.name.clone(),
             subtitle: cluster_caption(cluster),
             description: None,

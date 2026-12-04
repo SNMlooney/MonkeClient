@@ -196,6 +196,17 @@ impl Component for SocialPanel {
                 username,
                 connected: chat.connected,
             })
+            .child(
+                rect().vertical().width(Size::fill())
+                    .padding(Gaps::new(0., 16., 12., 16.))
+                    .spacing(4.)
+                    .child(label().text("Polyfrost community")
+                        .font_size(text_size(14.)).font_weight(FontWeight::SEMI_BOLD)
+                        .color(colors::fg_primary()))
+                    .child(label().text("Third-party community and support for Polyfrost's OneClient. MonkeClient is independently maintained by WOWStudio.")
+                        .font_size(text_size(11.)).color(colors::fg_secondary())
+                        .width(Size::fill())),
+            )
             .child(social_tabs(social_tab))
             .child(
                 rect()

@@ -113,10 +113,17 @@ pub fn use_microsoft_login() -> MicrosoftLogin {
     });
 
     // True once the flow reports progress ensuring the user has seen the popup
-    let locked = status.as_ref().is_some_and(|s| s.current > 0);
+    let locked = finish.read().state().is_loading()
+        && status
+            .as_ref()
+            .is_some_and(|s| s.current > 0 && s.current < s.total);
     let in_flight = begin.read().state().is_loading() || finish.read().state().is_loading();
     let pending = in_flight && !*cancelled.read();
-    let error_info = mutation_err_info(&finish).or_else(|| mutation_err_info(&begin));
+    let error_info = if in_flight {
+        None
+    } else {
+        mutation_err_info(&finish).or_else(|| mutation_err_info(&begin))
+    };
     let (error, error_guidance) = match error_info {
         Some(info) => (Some(info.message), info.guidance),
         None if !MicrosoftLogin::available() => (Some("Microsoft sign-in is disabled in this alpha build. An independently approved application registration is required.".into()), None),
@@ -234,9 +241,21 @@ pub(crate) fn login_dialog(
                                         .width(Size::fill())
                                         .cross_align(Alignment::Center)
                                         .spacing(18.)
-                                        .child(browser_dialog_body(auth_url))
-                                        .child(dialog_divider())
-                                        .child(device_code_dialog_body(user_code, verification_uri))
+                                        .maybe_child(
+                                            user_code
+                                                .is_empty()
+                                                .then(|| browser_dialog_body(auth_url)),
+                                        )
+                                        .maybe_child((!user_code.is_empty()).then(|| {
+                                            rect()
+                                                .vertical()
+                                                .width(Size::fill())
+                                                .spacing(18.)
+                                                .child(device_code_dialog_body(
+                                                    user_code,
+                                                    verification_uri,
+                                                ))
+                                        }))
                                         .child(status_row(status, error))
                                         .maybe_child(guidance.map(guidance_block)),
                                 ),
@@ -249,34 +268,6 @@ pub(crate) fn login_dialog(
                                 .into_element()
                         })),
                 ),
-        )
-        .into_element()
-}
-
-fn dialog_divider() -> impl IntoElement {
-    rect()
-        .horizontal()
-        .width(Size::fill())
-        .cross_align(Alignment::Center)
-        .content(Content::Flex)
-        .spacing(10.)
-        .child(
-            rect()
-                .width(Size::flex(1.0))
-                .height(Size::px(1.))
-                .background(colors::component_border()),
-        )
-        .child(
-            label()
-                .text(t("oneclient.components.microsoft_login.or"))
-                .font_size(text_size(11.))
-                .color(colors::fg_secondary()),
-        )
-        .child(
-            rect()
-                .width(Size::flex(1.0))
-                .height(Size::px(1.))
-                .background(colors::component_border()),
         )
         .into_element()
 }

@@ -17,6 +17,7 @@ enum Page {
     About,
     Performance,
     Downloads,
+    MicrosoftLogin,
 }
 
 fn fixture() -> impl IntoElement {
@@ -45,6 +46,17 @@ fn fixture() -> impl IntoElement {
                             Page::About => SettingsAbout.into_element(),
                             Page::Performance => SettingsPerformance.into_element(),
                             Page::Downloads => SettingsDownloads.into_element(),
+                            Page::MicrosoftLogin => crate::components::login_dialog(
+                                "https://microsoft.com/devicelogin".into(),
+                                "ABCD-EFGH".into(),
+                                "https://microsoft.com/devicelogin".into(),
+                                false,
+                                None,
+                                None,
+                                None,
+                                || {},
+                            )
+                            .into_element(),
                         }),
                 ),
         )
@@ -75,6 +87,7 @@ fn monke_pages_render_at_laptop_and_desktop_resolutions() {
             (Page::About, "MonkeClient"),
             (Page::Performance, "Memory allocation"),
             (Page::Downloads, "Downloads & activity"),
+            (Page::MicrosoftLogin, "Sign in to Microsoft"),
         ] {
             let mut runner = render(page, width, height);
             let heading = runner
@@ -97,6 +110,7 @@ fn monke_pages_render_at_laptop_and_desktop_resolutions() {
                     Page::About => "about",
                     Page::Performance => "performance",
                     Page::Downloads => "downloads",
+                    Page::MicrosoftLogin => "microsoft-login",
                 };
                 runner.render_to_file(dir.join(format!("{name}-{width:.0}x{height:.0}.png")));
             }

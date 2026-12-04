@@ -1,5 +1,5 @@
 <div align="center">
-<img src="packages/oneclient_app/assets/monke-mark.svg" width="112" alt="MonkeClient monkey logo" />
+<img src="packages/oneclient_app/assets/monke-icon.png" width="112" alt="MonkeClient monkey logo" />
 
 # MonkeClient
 
@@ -14,7 +14,7 @@ MonkeClient is under active development. It is **not ready for a public alpha re
 
 ## Features
 
-- Original monkey logo and Monke Dark theme; existing theme editor, light mode and accessibility controls retained.
+- Supplied purple monkey icon and Monke Dark theme; existing theme editor, light mode and accessibility controls retained.
 - Separate launcher data, URL handlers and desktop identity from upstream OneClient.
 - Persistent instance favorites, a Favorites filter, and favorites-first ordering within instance groups.
 - Existing instance creation, editing, copying, deletion confirmation, import/export, Java selection, named settings profiles, repair, mods, resource packs, shaders and logs.
@@ -52,6 +52,10 @@ cargo build --locked --release -p oneclient_app
 
 The internal executable and Cargo crate remain `oneclient_app` to preserve upstream integration. The packaged local archive calls its executable `monkeclient`. No binary downloads or official MonkeClient release URLs exist yet.
 
+## Desktop test packages
+
+Native Windows x64, Linux x64, Intel Mac and Apple Silicon Mac builds are prepared through the manually run **Build desktop test packages** GitHub workflow. The portable packages include matching source, credits, setup instructions and checksums. Native builds and live chat/gameplay must pass before these are treated as verified releases. See [desktop delivery and test steps](docs/DESKTOP_RELEASE.md).
+
 ## Microsoft accounts
 
 The legitimate Microsoft/Xbox/Minecraft authentication and ownership checks are preserved. The upstream public application ID has been removed; authorization to reuse it has not been established. The project owner has supplied a public application ID in `.cargo/config.toml`. Its Minecraft API approval and live sign-in remain unverified. You can override it at compile time:
@@ -60,13 +64,15 @@ The legitimate Microsoft/Xbox/Minecraft authentication and ownership checks are 
 MONKECLIENT_MICROSOFT_CLIENT_ID='<your-approved-public-application-id>' cargo run --locked -p oneclient_app
 ```
 
+Sign-in opens the Microsoft device verification page automatically. Enter the code displayed in MonkeClient; **Open in browser** reopens that same page. Browser PKCE remains a fallback when device authorization is unavailable and requires a matching registered redirect URI.
+
 No application secret belongs in a native launcher. Supplying an ID alone does not establish Minecraft API approval or prove the sign-in flow works. Missing configuration produces an explicit error. See [service configuration](docs/SERVICES.md).
 
 ## Data safety and privacy
 
 Linux debug data defaults to `$XDG_DATA_HOME/MonkeClient/MonkeClient-dev` (normally `~/.local/share/MonkeClient/MonkeClient-dev`), and release data to `MonkeClient/MonkeClient`. Accounts and settings use private atomic files. No upstream data is automatically adopted. Existing user-selected game directories and Minecraft installations must not be pointed at for destructive tests.
 
-Crash reporting is off by default and has no default destination. Optional retained Polyfrost integrations still depend on Polyfrost services and their terms. Do not enable or distribute a service configuration without authorization. Settings may be overridden with `MONKECLIENT_SETTING_<KEY>`; overrides do not overwrite saved preferences.
+Crash reporting is off by default and has no default destination. Optional upstream chat is clearly labeled **Polyfrost community**, with a notice identifying Polyfrost's support service and WOWStudio's independent maintenance. Other optional retained Polyfrost integrations still depend on Polyfrost services and their terms. Do not enable or distribute a service configuration without authorization. Settings may be overridden with `MONKECLIENT_SETTING_<KEY>`; overrides do not overwrite saved preferences.
 
 ## Platforms and limitations
 

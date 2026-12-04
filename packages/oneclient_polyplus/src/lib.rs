@@ -54,6 +54,9 @@ pub enum PlusError {
     #[error("Poly+ request failed (HTTP {status}): {body}")]
     Api { status: u16, body: String },
 
+    #[error("Polyfrost community returned an invalid {0} response. Please retry.")]
+    InvalidResponse(&'static str),
+
     #[error("the Poly+ session isn't connected")]
     NotConnected,
 
@@ -180,11 +183,9 @@ pub fn start(auth: Arc<oneclient_auth::AuthService>, events: EventBus) -> Arc<Pl
     let client = CLIENT.get_or_init(|| Arc::new(PlusClient::new(auth, events)));
 
     if !STARTED.swap(true, Ordering::SeqCst) {
-        if plus_blocked() {
-            tracing::info!("[plus] session stays off: terms and privacy policy declined");
-        } else {
-            session::spawn(Arc::clone(client));
-        }
+        // The worker waits without making requests while consent/social is off,
+        // then wakes when the user explicitly enables the service.
+        session::spawn(Arc::clone(client));
     }
 
     Arc::clone(client)

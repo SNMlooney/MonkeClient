@@ -1,0 +1,94 @@
+name: Build desktop test packages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-candidates-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_BUILD_JOBS: '2'
+  # Optimized builds with a smaller link-memory requirement on hosted Macs.
+  CARGO_PROFILE_RELEASE_LTO: thin
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16'
+  # Avoid requiring a separately installed MSVC runtime in the portable ZIP.
+  CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: '-C target-feature=+crt-static -C link-arg=/STACK:8388608'
+
+jobs:
+  desktop:
+    name: ${{ matrix.platform }}-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux
+            arch: x86_64
+            target: x86_64-unknown-linux-gnu
+            executable: oneclient_app
+          - runner: windows-2025
+            platform: windows
+            arch: x86_64
+            target: x86_64-pc-windows-msvc
+            executable: oneclient_app.exe
+          - runner: macos-15-intel
+            platform: macos
+            arch: x86_64
+            target: x86_64-apple-darwin
+            executable: oneclient_app
+          - runner: macos-15
+            platform: macos
+            arch: aarch64
+            target: aarch64-apple-darwin
+            executable: oneclient_app
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: ./.github/actions/setup-rust
+        with:
+          target: ${{ matrix.target }}
+          cache-namespace: monke-desktop-thin-v1
+          save-cache: 'true'
+      - name: Linux native libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config clang python3 libfontconfig-dev libfreetype-dev libgl1-mesa-dev libx11-dev libxcursor-dev libxi-dev libxrandr-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libdbus-1-dev
+      - name: Formatting
+        run: cargo fmt --all -- --check
+      - name: Packaging privacy and integrity tests
+        run: python scripts/test-desktop-packaging.py
+      - name: Native launcher, login and chat tests
+        run: cargo test --locked --release --target '${{ matrix.target }}' -p oneclient_app -p oneclient_auth -p oneclient_common -p oneclient_polyplus --lib
+      - name: Native optimized executable
+        run: cargo build --locked --release --target '${{ matrix.target }}' -p oneclient_app
+      - name: Portable archive with exact source and checksums
+        run: >-
+          python scripts/package-desktop.py
+          --binary 'target/${{ matrix.target }}/release/${{ matrix.executable }}'
+          --platform '${{ matrix.platform }}'
+          --arch '${{ matrix.arch }}'
+          --output target/desktop-candidates
+      - name: Validate archive manifest and contents
+        run: python scripts/verify-desktop-package.py target/desktop-candidates
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MonkeClient-${{ matrix.platform }}-${{ matrix.arch }}
+          path: target/desktop-candidates/*
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

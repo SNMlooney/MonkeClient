@@ -1435,7 +1435,7 @@ fn removal_notice(disabled: &[String], shared: bool) -> (&'static str, String) {
         return (
             "Content disabled",
             format!(
-                "{names} is gone from {where_from}, so it has been switched off{scope}. Turn it back on in OneClient to restore it."
+                "{names} is gone from {where_from}, so it has been switched off{scope}. Turn it back on in MonkeClient to restore it."
             ),
         );
     }
@@ -1443,7 +1443,7 @@ fn removal_notice(disabled: &[String], shared: bool) -> (&'static str, String) {
     (
         "Content disabled",
         format!(
-            "{names} are gone from {where_from}, so they have been switched off{scope}. Turn them back on in OneClient to restore them."
+            "{names} are gone from {where_from}, so they have been switched off{scope}. Turn them back on in MonkeClient to restore them."
         ),
     )
 }
@@ -1456,7 +1456,7 @@ fn unrestored_notice(unrestored: &[String]) -> (&'static str, String) {
             "Missing from the game",
             format!(
                 "{names} could not be downloaded again, so the game starts without it. \
-                Reinstall it in OneClient once you are back online."
+                Reinstall it in MonkeClient once you are back online."
             ),
         );
     }
@@ -1465,7 +1465,7 @@ fn unrestored_notice(unrestored: &[String]) -> (&'static str, String) {
         "Missing from the game",
         format!(
             "{names} could not be downloaded again, so the game starts without them. \
-            Reinstall them in OneClient once you are back online."
+            Reinstall them in MonkeClient once you are back online."
         ),
     )
 }
@@ -2760,7 +2760,7 @@ async fn ensure_links_note(dir: &Path) {
         format!(
             "PLEASE READ CAREFULLY!!!!\n\
             \n\
-            OneClient SPLITS your {noun} folder per version/cluster, so that you can have \
+            MonkeClient SPLITS your {noun} folder per version/cluster, so that you can have \
             separate {noun} in each.\n\
             \n\
             Add / remove {noun} IN THESE FOLDERS!!!\n\
@@ -2968,11 +2968,11 @@ async fn ensure_note(dir: &Path, content_type: ContentType) {
         format!(
             "It's empty here, but nothing is broken!\n\
         \n\
-        OneClient keeps your {noun} safe somewhere else (specifically in the global launcher cache)\
+        MonkeClient keeps your {noun} safe somewhere else (specifically in the global launcher cache)\
 		and only puts them here while you play. When you close the game, it tidies them away again.\n\
         \n\
-        Want to add {noun}? The best way is to do it right inside OneClient. Or you can drop \
-        files in this folder, and OneClient will pick them up the next time you play.\n"
+        Want to add {noun}? The best way is to do it right inside MonkeClient. Or you can drop \
+        files in this folder, and MonkeClient will pick them up the next time you play.\n"
         )
     })
     .await

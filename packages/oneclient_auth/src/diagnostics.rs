@@ -24,6 +24,26 @@ impl AuthErrorGuidance {
 #[must_use]
 pub fn diagnose_auth_error(err: &MinecraftAuthError) -> Option<AuthErrorGuidance> {
     match err {
+        MinecraftAuthError::OAuthRejected { error, .. }
+        | MinecraftAuthError::BrowserAuthorizationFailed { error }
+        | MinecraftAuthError::DeviceAuthorizationFailed { error }
+            if matches!(
+                error.as_str(),
+                "invalid_client"
+                    | "unauthorized_client"
+                    | "invalid_scope"
+                    | "unsupported_grant_type"
+            ) =>
+        {
+            Some(AuthErrorGuidance::new(
+                "Microsoft rejected MonkeClient's application configuration. Changing your password will not fix this.",
+                &[
+                    "The project owner needs to check the public application ID and personal Microsoft account support in Microsoft Entra",
+                    "For browser sign-in, check the registered desktop loopback redirect; for device-code sign-in, enable public client flows",
+                    "After updating the registration, close this dialog and try signing in again",
+                ],
+            ))
+        }
         MinecraftAuthError::XboxError { error_code, .. } => guidance_for_xerr(*error_code),
 
         MinecraftAuthError::ServiceError { step, status_code } => {

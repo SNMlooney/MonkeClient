@@ -66,7 +66,7 @@ pub struct BrowserLogin {
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct MicrosoftLoginSession {
     pub browser: BrowserLogin,
-    pub device: DeviceCodeLogin,
+    pub device: Option<DeviceCodeLogin>,
 }
 
 impl MicrosoftLoginSession {
@@ -74,16 +74,26 @@ impl MicrosoftLoginSession {
         &self.browser.state
     }
 
+    /// Prefer device authorization: it does not need a registered loopback
+    /// redirect and uses the same Microsoft page as the manual code button.
     pub fn auth_url(&self) -> &str {
-        &self.browser.auth_url
+        self.device
+            .as_ref()
+            .map_or(self.browser.auth_url.as_str(), |device| {
+                device.verification_uri.as_str()
+            })
     }
 
     pub fn user_code(&self) -> &str {
-        &self.device.user_code
+        self.device
+            .as_ref()
+            .map_or("", |device| device.user_code.as_str())
     }
 
     pub fn verification_uri(&self) -> &str {
-        &self.device.verification_uri
+        self.device
+            .as_ref()
+            .map_or("", |device| device.verification_uri.as_str())
     }
 }
 
@@ -162,15 +172,40 @@ mod privacy_tests {
                 state: "private-state".into(),
                 redirect_uri: "private-redirect".into(),
             },
-            device: DeviceCodeLogin {
+            device: Some(DeviceCodeLogin {
                 user_code: "private-code".into(),
                 device_code: "private-device".into(),
                 verification_uri: "https://example.test".into(),
                 expires_in: 900,
                 interval: 5,
                 message: "private-message".into(),
-            },
+            }),
         };
+        assert_eq!(session.auth_url(), "https://example.test");
+        assert!(!session.auth_url().contains("code="));
         assert!(!format!("{session:?}").contains("private"));
+    }
+}
+
+#[cfg(test)]
+mod browser_only_tests {
+    use super::*;
+
+    #[test]
+    fn browser_only_session_has_no_device_code() {
+        let session = MicrosoftLoginSession {
+            browser: BrowserLogin {
+                auth_url: "https://example.test".into(),
+                state: "state".into(),
+                redirect_uri: "http://127.0.0.1:1234".into(),
+            },
+            device: None,
+        };
+        assert!(session.user_code().is_empty());
+        assert!(session.verification_uri().is_empty());
+        assert_eq!(session.auth_url(), "https://example.test");
+        let encoded = serde_json::to_string(&session).unwrap();
+        let decoded: MicrosoftLoginSession = serde_json::from_str(&encoded).unwrap();
+        assert_eq!(decoded, session);
     }
 }

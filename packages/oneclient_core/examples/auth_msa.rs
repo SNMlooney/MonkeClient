@@ -18,13 +18,14 @@ async fn main() -> LauncherResult<()> {
     };
     let session = state.auth.begin_microsoft_login(page_copy).await?;
 
-    println!("Sign in with EITHER method:\n");
-    println!("  Browser: opening {}", session.browser.auth_url);
-    try_open_browser(&session.browser.auth_url);
-    println!(
-        "  Device code: go to {} and enter {}\n",
-        session.device.verification_uri, session.device.user_code
-    );
+    println!("Opening Microsoft sign-in: {}", session.auth_url());
+    try_open_browser(session.auth_url());
+    if let Some(device) = &session.device {
+        println!(
+            "Enter {} at {}\n",
+            device.user_code, device.verification_uri
+        );
+    }
 
     println!("Waiting for you to sign in...");
     let account = state.auth.finish_microsoft_login(session).await?;
